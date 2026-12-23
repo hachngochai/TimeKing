@@ -10,7 +10,8 @@ const media=matchMedia('(max-width:710px)');
 let view=media.matches?'list':'grid',manualView=false;
 let database,selected,filename,sample,pins,prefs,result,planIndex=0,week=0;
 let toastId,dialogId=0;
-const chosenPlan=()=>result.plans[planIndex]||[];
+let fix=null;
+const chosenPlan=()=>fix?fix.steps[fix.at].plan:result.plans[planIndex]||[];
 const sessions=()=>chosenPlan().flatMap(o=>o.meetings).filter(m=>!week||!m.weeks.length||m.weeks.includes(week));
 const byCode=code=>database.courses.get(code);
 const savedKey='timeking:plans:v1';
@@ -47,7 +48,8 @@ function setSource(db,name,isDemo=false){
   home();compute();
 }
 function demo(){setSource(catalog([demoRows]),'Lịch mẫu',true);}
-function compute(keepPlan){
+function compute(keepPlan,requestedWeek=0){
+  if(fix)leaveFix();
   result=planClasses(database.courses,selected,pins,prefs);
   planIndex=0;
   if(keepPlan){
@@ -58,7 +60,7 @@ function compute(keepPlan){
       if(prior.plans.length)result.plans.unshift(prior.plans[0]);
     }
   }
-  week=0; render();
+  week=requestedWeek; render();
 }
 function render(){
   const credits=selected.map(code=>byCode(code).credits);
@@ -82,7 +84,8 @@ function render(){
   $('config').classList.toggle('on',JSON.stringify(prefs)!==JSON.stringify(defaultPrefs()));
   $('run').disabled=!selected.length;
   const n=result.plans.length;
-  $('save').disabled=$('export').disabled=!n;
+  $('save').disabled=$('export').disabled=$('fixToggle').disabled=!n;
+  updateFixBar();
   $('prev').disabled=$('next').disabled=n<2;
   $('planNo').disabled=!n;
   $('planNo').innerHTML=`Phương án ${n?planIndex+1:0} <span>/ ${n}</span>`;
@@ -99,6 +102,18 @@ function render(){
 function emptyBlock(title,detail,action,label){
   return `<div class="empty">${icon('calendar',42)}<h2>${esc(title)}</h2><p>${esc(detail)}</p>${button(action,label,'btn primary')}</div>`;
 }
+function layOutDay(ms){
+  // Các buổi cùng giờ, khác tuần hiển thị cạnh nhau khi xem tổng quan.
+  let maxEnd=0,lanes=[],cluster=[];
+  return ms.map(m=>{
+    if(m.start>=maxEnd){lanes=[];cluster=[];}
+    let lane=lanes.findIndex(end=>end<=m.start);
+    if(lane<0)lane=lanes.length;
+    lanes[lane]=m.end; maxEnd=Math.max(maxEnd,m.end);
+    const item={m,lane};cluster.push(item);cluster.forEach(x=>x.width=lanes.length);
+    return item;
+  });
+}
 function renderCalendar(){
   for(const mode of ['grid','list']){
     $(mode).classList.toggle('active',mode===view);$(mode).setAttribute('aria-pressed',mode===view);
@@ -111,7 +126,7 @@ function renderCalendar(){
       emptyBlock('Tuần '+week+' không có buổi học','Các lớp của bạn học vào những tuần khác.','all','Xem tất cả tuần');
     return;
   }
-  const days=Array.from({length:events.some(m=>m.day===8)?7:6},(_,i)=>i+2);
+  const days=Array.from({length:(fix?fix.sunday:events.some(m=>m.day===8))?7:6},(_,i)=>i+2);
   if(view==='list'){
     cal.innerHTML='<div class="agenda">'+days.map(d=>{
       const ms=events.filter(m=>m.day===d);
@@ -120,7 +135,8 @@ function renderCalendar(){
       </button>`).join('');
     }).join('')+'</div>';return;
   }
-  const start=Math.min(405,...events.map(m=>m.start)),end=Math.max(1050,...events.map(m=>m.end));
+  const start=fix?fix.start:Math.min(405,...events.map(m=>m.start));
+  const end=fix?fix.end:Math.max(1050,...events.map(m=>m.end));
   const ticks=[405,450,505,560,615,660,705,750,795,850,905,960,1005,1050];
   for(let m=405-50;m>start;m-=50)ticks.unshift(m);
   for(let m=1050+50;m<end;m+=50)ticks.push(m);
@@ -134,23 +150,14 @@ function renderCalendar(){
     <div class="hours" style="min-height:${minHeight}">${ticks.map(t=>`<span style="top:${percent(t)}">${clock(t)}</span>`).join('')}</div>
     ${days.map(day=>{
       const ms=events.filter(m=>m.day===day);
-      // Các buổi cùng giờ, khác tuần hiển thị cạnh nhau khi xem tổng quan.
-      let maxEnd=0,lanes=[],cluster=[];
-      const layout=ms.map(m=>{
-        if(m.start>=maxEnd){lanes=[];cluster=[];}
-        let lane=lanes.findIndex(end=>end<=m.start);
-        if(lane<0)lane=lanes.length;
-        lanes[lane]=m.end; maxEnd=Math.max(maxEnd,m.end);
-        const item={m,lane};cluster.push(item);cluster.forEach(x=>x.width=lanes.length);
-        return item;
-      });
-      return `<div class="daycol" style="min-height:${minHeight}">${rules}<div class="midday" style="top:${percent(705)};height:${45/span*100}%">${day===4?icon('coffee',15)+'Nghỉ trưa':''}</div>`+
+      const layout=layOutDay(ms);
+      return `<div class="daycol" data-day="${day}" style="min-height:${minHeight}">${rules}<div class="midday" style="top:${percent(705)};height:${45/span*100}%">${day===4?icon('coffee',15)+'Nghỉ trưa':''}</div>`+
         layout.map(({m,lane,width})=>{
           const c=byCode(m.code),len=m.end-m.start;
           const name=escTitle(m,c);
-          return `<button data-id="${m.code}" data-act="course" title="${name}" aria-label="${name}" class="event ${len<80?'tiny':len<123?'short':''} ${width>1?'narrow':''}"
+          return `<button data-id="${m.code}" data-act="${fix?'pickFix':'course'}" title="${name}" aria-label="${fix?'Đổi lớp · ':''}${name}" class="event ${len<80?'tiny':len<123?'short':''} ${width>1?'narrow':''}"
            style="${tones(selected.indexOf(m.code))};top:calc(${percent(m.start)} + 4px);height:calc(${len/span*100}% - 7px);left:calc(${lane*100/width}% + 4px);width:calc(${100/width}% - 8px)">
-           <span class="code">${m.code}</span><strong>${esc(c.title)}</strong>
+           <span class="code">${m.code}${fix?icon('grip',16):''}</span><strong>${esc(c.title)}</strong>
            <span class="loc">${icon('pin',13)}${esc(m.room||'Chưa rõ phòng')}</span>
            <span class="etime">${clock(m.start)} – ${clock(m.end)}</span>
           </button>`;

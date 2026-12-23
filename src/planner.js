@@ -27,6 +27,34 @@ const demoRows=[
   ['CH3010','Hóa lý I','156979','LT',5,'0920-1145','1-8,10-17','C2-205',3]
 ];
 const defaultPrefs=()=>({off:[],start:0,end:1440,rank:'standard'});
+function allowedTime(m,prefs) {
+  return !prefs.off.includes(m.day) && m.start>=prefs.start && m.end<=prefs.end;
+}
+// Một vị trí có thể đại diện cho nhiều nhóm lớp. Kiểm tra cả các buổi kèm.
+function moveSlots(course,plan,prefs) {
+  const current=plan.find(o=>o.code===course.code);
+  if(!current)return [];
+  const slots=new Map();
+  for(const option of course.options) {
+    if(option.label===current.label)continue;
+    const blocked=option.meetings.find(m=>!allowedTime(m,prefs));
+    const conflict=plan.find(o=>o.code!==course.code && collide(o,option));
+    let reason='';
+    if(blocked)reason=dayName(blocked.day)+' · '+clock(blocked.start)+' ngoài thời gian đã chọn';
+    else if(conflict)reason='Trùng với '+conflict.code;
+    const changed=option.meetings.filter(m=>!current.meetings.some(old=>old.id===m.id &&
+      old.day===m.day && old.start===m.start && old.end===m.end && old.raw===m.raw));
+    for(const m of changed.length?changed:option.meetings){
+      const key=[m.day,m.start,m.end].join('/');
+      if(!slots.has(key))slots.set(key,{day:m.day,start:m.start,end:m.end,choices:[],reasons:[]});
+      const slot=slots.get(key);
+      if(reason){
+        if(!slot.reasons.includes(reason))slot.reasons.push(reason);
+      }else if(!slot.choices.includes(option))slot.choices.push(option);
+    }
+  }
+  return [...slots.values()].sort((a,b)=>a.day-b.day||a.start-b.start||a.end-b.end);
+}
 function rankPlan(plan,mode) {
   const items=plan.flatMap(x=>x.meetings).sort((a,b)=>a.day-b.day||a.start-b.start);
   const days=new Set(items.map(m=>m.day)).size;
@@ -51,7 +79,7 @@ function planClasses(courses,selected,pins={},prefs=defaultPrefs(),maxVisits=800
     const c=courses.get(code);
     if(!c?.options.length) return {plans,count:0,why:code+' chưa có nhóm lớp hợp lệ. Kiểm tra giờ học và mã lớp kèm trong tệp.'};
     const choices=c.options.filter(o=>(!pins[code] || pins[code]===o.label) &&
-      o.meetings.every(m=>!prefs.off.includes(m.day) && m.start>=prefs.start && m.end<=prefs.end));
+      o.meetings.every(m=>allowedTime(m,prefs)));
     if(!choices.length) return {plans,count:0,why:code+' không còn lớp phù hợp. Thử bỏ ghim hoặc nới điều kiện thời gian.'};
     list.push({code,choices});
   }

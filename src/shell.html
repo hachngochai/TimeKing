@@ -41,6 +41,7 @@
         <div id="stats" class="stats"></div>
       </div>
       <div class="row actions">
+        <button class="btn" id="fixToggle" data-act="fix" aria-pressed="false" title="Kéo thả để đổi lớp"><i data-icon="move"></i>Tự fix</button>
         <button class="btn" id="export" data-act="export"><i data-icon="download"></i>Xuất lịch<i data-icon="down"></i></button>
         <button class="btn primary" id="save" data-act="save"><i data-icon="bookmark"></i>Lưu lịch</button>
       </div>
@@ -69,7 +70,18 @@
         </section>
       </aside>
       <section class="panel board">
-        <div class="toolbar">
+        <div id="fixTools" hidden>
+          <div class="fixHelp">
+            <strong id="fixHint" role="status" aria-live="polite"></strong>
+            <small id="fixSub"></small>
+          </div>
+          <div class="row">
+            <button id="fixUndo" class="smallbtn" data-act="undo" aria-label="Hoàn tác" title="Hoàn tác (Ctrl + Z)"><i data-icon="undo"></i></button>
+            <button id="fixRedo" class="smallbtn" data-act="redo" aria-label="Làm lại" title="Làm lại (Ctrl + Y)"><i data-icon="redo"></i></button>
+            <button class="btn primary" data-act="fix">Xong</button>
+          </div>
+        </div>
+        <div class="toolbar" id="planTools">
           <div class="pager">
             <button class="smallbtn" data-act="prev" id="prev" aria-label="Phương án trước"><i data-icon="left"></i></button>
             <button id="planNo" data-act="plans"></button>

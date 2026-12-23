@@ -48,6 +48,7 @@ function confirmSave(){
   if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
 }
 function savedPage(){
+  if(fix)finishFix();
   const saved=getSaved();
   $('editor').hidden=true;$('library').hidden=false;
   $('savedTab').classList.add('active');$('editorTab').classList.remove('active');$('savedN').textContent=saved.length||'';
@@ -73,7 +74,7 @@ function download(name,data,type){
   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
 function exportDialog(){
-  modal('Xuất thời khóa biểu',`<p class="copy">Phương án ${planIndex+1} · ${week?'Tuần '+week:'Toàn học kỳ'}${sample?' · Dữ liệu mẫu':''}</p>
+  modal('Xuất thời khóa biểu',`<p class="copy">Phương án ${planIndex+1}${fix?' · Tự fix':''} · ${week?'Tuần '+week:'Toàn học kỳ'}${sample?' · Dữ liệu mẫu':''}</p>
     <button class="picker" data-act="csv">${icon('sheet',22)}<span><strong>Tải bảng CSV</strong><small>Giờ, phòng, mã lớp và tuần của các buổi đang xem</small></span></button>
     <button class="picker" data-act="print">${icon('print',22)}<span><strong>In hoặc lưu PDF</strong><small>In theo chế độ xem hiện tại</small></span></button>
     <button class="picker" data-act="copy">${icon('copy',22)}<span><strong>Sao chép mã lớp</strong><small>Toàn bộ mã lớp của phương án, kể cả lớp kèm</small></span></button>
@@ -101,6 +102,7 @@ function help(){
     <p class="copy">Chọn ảnh chụp danh sách môn hoặc dán bằng Ctrl + V. Để nhận dạng tốt nhất, cắt sát cột mã, giữ ảnh thẳng và rõ. Kiểm tra từng mã trước khi xếp. Dùng “Thêm” để tìm mã thủ công.</p>
     <h3>3. Điều chỉnh lịch</h3>
     <p class="copy">Chọn một môn để ghim lớp. Dùng nút tùy chọn bên cạnh “Xếp lịch tự động” để chọn ngày nghỉ và giới hạn giờ. Xem tuần cụ thể khi các lớp học luân phiên.</p>
+    <p class="copy">Bật <b>Tự fix</b> để kéo môn đến ô xanh hoặc chạm lần lượt vào môn và giờ mới. Ô đỏ báo trùng lịch hoặc ngoài khung giờ bạn chọn. Khi đổi lớp, cả nhóm buổi học và lớp kèm sẽ thay đổi cùng nhau cho toàn kỳ. Môn đã đổi được ghim, các môn khác giữ nguyên. Dùng Ctrl + Z để hoàn tác, Ctrl + Y để làm lại rồi chọn Xong.</p>
     <h3>4. So sánh và lưu</h3>
     <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
     <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
@@ -115,6 +117,10 @@ function run(){
 }
 let pairNext=false;
 const actions={
+  fix:()=>fix?finishFix():enterFix(),
+  pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
+  chooseGroup:(slot,i)=>{const option=fix.slots[+slot].choices[i];closeModal();commitMove(option);},
+  undo:()=>stepFix(-1),redo:()=>stepFix(1),
   home,help,saved:savedPage,close:closeModal,source:sourceInfo,add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
   export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
   theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
@@ -177,7 +183,7 @@ $('subjects').addEventListener('pointerover',e=>{
   document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));
 });
 $('subjects').addEventListener('pointerleave',()=>document.querySelectorAll('.event.lit').forEach(el=>el.classList.remove('lit')));
-media.addEventListener('change',()=>{if(!manualView){view=media.matches?'list':'grid';renderCalendar();}});
+media.addEventListener('change',()=>{if(!manualView&&!fix){view=media.matches?'list':'grid';renderCalendar();}});
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
 try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
 demo();

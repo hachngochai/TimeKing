@@ -10,7 +10,9 @@ Công cụ soạn thời khóa biểu cho sinh viên Đại học Bách khoa Hà
 2. Chọn **Ảnh mã học phần** hoặc dán ảnh bằng Ctrl + V. Ảnh cắt sát cột mã, chữ nằm ngang và đủ rõ cho kết quả tốt hơn. Hỗ trợ tối đa 6 ảnh PNG, JPG hoặc WebP mỗi lần.
 3. Kiểm tra từng mã so với ảnh. Mã nghi ngờ có thể được sửa trực tiếp hoặc chấp nhận theo gợi ý. Chỉ mã có nhóm lớp hợp lệ mới được xếp. Nếu thiếu mã, gõ bổ sung hoặc chọn **Quét kỹ hơn**.
 4. Nhấn **Xếp lịch**. Dùng nút tùy chọn cạnh **Xếp lịch tự động** để đặt ngày nghỉ, khung giờ, ưu tiên ít ngày học hoặc ít khoảng trống. Chọn học phần hoặc ô lịch để xem chi tiết, ghim hoặc bỏ ghim lớp.
-5. Chuyển phương án và xem từng tuần. Dùng **Lưu lịch** để giữ lại trên trình duyệt này. Trong **Xuất lịch** có thể tải CSV, in thành PDF hoặc sao chép mã lớp.
+5. Bật **Tự fix** bên trái **Xuất lịch**. Kéo môn vào ô xanh, hoặc chạm vào môn rồi chạm giờ mới. Ô đỏ báo giờ xung đột hoặc ngoài giới hạn đã chọn. Nếu nhiều nhóm lớp cùng giờ, hãy chọn nhóm theo các buổi kèm, tuần và phòng. Web chỉ cho đổi sang nhóm lớp có trong dữ liệu. Các buổi trong nhóm đổi cùng nhau cho cả kỳ, các môn khác giữ nguyên.
+6. Dùng **Ctrl + Z** để hoàn tác, **Ctrl + Y** để làm lại hoặc dùng hai nút trên bảng. Chọn **Xong** để giữ lớp đã đổi và quay về chế độ xem ban đầu. Môn đã đổi sẽ được ghim. Có thể bỏ ghim bằng cách nhấn vào học phần.
+7. Chuyển phương án và xem từng tuần. Dùng **Lưu lịch** để giữ lại trên trình duyệt này. Trong **Xuất lịch** có thể tải CSV, in thành PDF hoặc sao chép mã lớp.
 
 Để thử nhanh, bấm **Tệp mẫu**, mở lại CSV vừa tải và nhập các mã MI1111, IT1110, PH1111, CH1010, FL1101, SSH1111. Mã lớp, phòng và lịch đi kèm chỉ là ví dụ.
 

@@ -125,6 +125,13 @@ option{background:var(--surface);color:var(--ink)}
 .event.short{padding-top:6px;gap:2px}
 .event.short .etime,.event.tiny .loc,.event.tiny strong{display:none}
 .event.short .loc{margin-top:0}
+.event.short{line-height:1.16;gap:1px;padding-block:5px}
+.event.short strong{font-size:.82rem;flex-shrink:0}
+.event.short .loc{font-size:.75rem}
+.event{container-type:size}
+@container (height < 75px){
+  .event.short strong{display:block;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+}
 .event.tiny{justify-content:center}
 .event.narrow{padding:5px;justify-content:center;align-items:center}
 .event.narrow .code{font-size:.75rem;writing-mode:vertical-lr}
@@ -232,7 +239,57 @@ textarea{resize:vertical;height:86px}
   .modalHead,#modalBody,#modalFoot{padding:14px 16px}#modalFoot .btn{padding:0 12px}
   #calendar{min-height:240px}.stats svg{width:15px}
 }
+#fixToggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--light)}
+#fixTools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px var(--edge);min-height:72px;background:var(--tint)}
+#fixTools .btn{height:35px;padding:0 15px;font-size:.88rem;border-radius:8px}
+#fixTools .row{flex:none;gap:7px}
+.fixHelp{font-size:.93rem;min-width:0;line-height:1.4}
+.fixHelp strong{color:var(--accent);overflow-wrap:anywhere}
+.fixHelp small{margin-top:2px}
+.editing .board{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.editing .event{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.editing .event .code{display:flex;align-items:center;justify-content:space-between;width:100%}
+.editing .event .code svg{stroke-width:3.3;opacity:.8}
+.editing .event.narrow .code{width:auto}
+.editing .event.narrow .code svg{display:none}
+.editing .event:hover,.editing .event.moving{box-shadow:inset 0 0 0 2px var(--stripe)}
+.editing .event.moving{z-index:3}
+.editing .picking .event:not(.moving){opacity:.50}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none!important}
+.fix-target{position:absolute;z-index:4;background:#e7faf2e8;color:#03664d;border:2px dashed #16a078;border-radius:9px;flex-direction:column;gap:5px;overflow:hidden;line-height:1.2;padding:4px;box-shadow:0 2px 5px #0743340a;font-size:.82rem;touch-action:manipulation}
+.fix-target.blocked{background:#fff0f1f5;color:#a92c40;border-color:#df7180;cursor:not-allowed}
+.fix-target span{font-size:.78rem;overflow-wrap:anywhere}
+.fix-target:not(.blocked):is(:hover,:focus-visible,.paired,.overSlot){background:#c8f7e4;border-style:solid;box-shadow:0 0 0 3px #16a0782e}
+.fix-target:not(.blocked).overSlot{background:#087759;color:white;border-color:#06684e}
+.fix-target.blocked.overSlot{background:#ffd7db;border-style:solid}
+.fix-target.split{font-size:.75rem;gap:2px}
+.fix-target.split span{font-size:.75rem}
+.fix-target{container-type:size}
+@container (height < 70px){
+  .fix-target svg{display:none}
+}
+@container (height < 48px){
+  .fix-target span{display:none}
+}
+.fixGhost{position:fixed;z-index:51;pointer-events:none;padding:8px 12px;color:#fff;background:#27314a;font-size:.84rem;font-weight:620;max-width:min(300px,87vw);border-radius:9px;box-shadow:0 5px 20px #171b3130}
+.fixGhost.invalid{background:#ab2b3e}
+@media(prefers-reduced-motion:no-preference){
+  .event.justMoved{animation:placed .7s ease-out}
+  @keyframes placed{from{box-shadow:inset 0 0 0 3px var(--stripe);transform:scale(.965)}to{transform:scale(1)}}
+}
+@media(max-width:710px){
+  .actions{gap:7px}.actions .btn{padding:0 8px;gap:5px;font-size:.85rem}
+  .actions .btn svg{width:16px}#export svg:last-child{display:none}
+  #fixTools{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px}
+  .fixHelp{display:contents}.fixHelp strong{font-size:.85rem}
+  .fixHelp small{grid-row:2;grid-column:1/-1}
+  #fixTools .row{gap:5px}#fixTools .btn{padding:0 10px}
+  .editing #calendar{overscroll-behavior-x:contain}
+}
+@media(max-width:360px){.actions .btn svg{display:none}}
 @media print{
+  #fixTools,.fix-target,.fixGhost,.editing .event .code svg{display:none!important}
+  .editing .picking .event:not(.moving){opacity:1}
   :root,:root.dark{--page:white;--surface:white;--ink:#111;--sub:#333;--line:#ccc;--tint:#f8f9fc;--faint:#ddd;color-scheme:light}
   @page{size:landscape;margin:9mm}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   header,aside,.actions,footer,.toolbar,#toast,dialog{display:none!important}.workspace,.board,#calendar{display:block;overflow:visible}
