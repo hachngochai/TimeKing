@@ -1,0 +1,32 @@
+name: TimeKing checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify generated page and scheduling rules
+        run: |
+          node build.mjs --check
+          node test/planner.mjs
+      - name: Test the upload flow and responsive layout in Chrome
+        run: |
+          npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
+          node test/browser.mjs
+      - name: Inspect Pages deployment
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{status,html_url,source,build_type}' || echo "::warning::Pages settings unavailable"
+          curl --silent --show-error --location --max-time 20 -o "$RUNNER_TEMP/page.html" --write-out 'Pages HTTP %{http_code}\n' https://hachngochai.github.io/TimeKing/
+          grep '<title>' "$RUNNER_TEMP/page.html" | head -c 240 || true
