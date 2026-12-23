@@ -1,0 +1,16 @@
+# Only source and examples belong in this public repository.
+work/
+web/
+node_modules/
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.zip
+*.env*
+.DS_Store
+Thumbs.db
