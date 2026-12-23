@@ -34,6 +34,11 @@ test('Days and HUST time notation',()=>{
   const c=catalog([[['Mã lớp','Mã HP','Thời gian'],['121','CH1010','Thứ 4,12h30 - 15h0']]]);
   assert.equal(c.courses.get('CH1010').options[0].meetings[0].end,900);
 });
+test('HUST periods when clock times are absent',()=>{
+  const db=catalog([[['Mã HP','Mã lớp','Thứ','Tiết bđ','Tiết kt','Buổi'],['MI1111','11','T3',2,3,'Sáng'],['IT1110','12','T4',2,3,'Chiều']]]);
+  const hours=Array.from(db.courses.values(),c=>c.options[0].meetings[0]).map(m=>[m.start,m.end]);
+  assert.deepEqual(hours,[[450,550],[795,895]]);
+});
 test('Alternating weeks, intervals and breaks',()=>{
   assert.deepEqual(weeksOf('1-4, 6-8'),[1,2,3,4,6,7,8]);
   assert.deepEqual(weeksOf('tuần lẻ 1–7'),[1,3,5,7]);

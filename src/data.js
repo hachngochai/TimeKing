@@ -124,7 +124,7 @@ const fields={
   code:['mahp','mahocphan','mamonhoc','monhocid','mahpkt','coursecode','courseid','subjectcode','mamon'],
   title:['tenhocphan','tenhp','tenmonhoc','tenlop','tenmon','coursename','tenhocphantiengviet'],
   id:['malop','malophoc','malophocphan','malopdangky','classid','classcode','lop'],
-  link:['malopkem','lopkem','maloplt','malopchinh','malopkemtheo','kemtheolop','parentclass'],
+  link:['malopkem','lopkem','maloplt','malopchinh','malopkemtheo','malopkemlt','kemtheolop','parentclass'],
   type:['loailop','kieulop','hinhthuc','loai','classtype'],
   credits:['sotinchi','tinchi','sotc','tc','credits','khoiluong','sotcht'],
   day:['thu','thuhoc','ngayhoc','day','weekday','thutrongtuan'],
@@ -152,7 +152,8 @@ function parseDay(value) {
   const v=t.match(/(?:^|\b)(?:thu\s*|t)?([2-8]|hai|ba|tu|nam|sau|bay|mon|tue|wed|thu|fri|sat)\b/)?.[1];
   return ({hai:2,ba:3,tu:4,nam:5,sau:6,bay:7,mon:2,tue:3,wed:4,thu:5,fri:6,sat:7})[v]||+v||0;
 }
-const periods=[[405,450],[455,500],[510,555],[560,605],[615,660],[660,705],[750,795],[800,845],[855,900],[905,950],[960,1005],[1005,1050],[1065,1110],[1115,1160],[1165,1210],[1215,1260]];
+// Quyết định 80/QĐ-ĐHBK-ĐT, dùng khi bảng chỉ có tiết. Ưu tiên giờ thực ghi trong tệp.
+const periods=[[405,450],[450,495],[505,550],[560,605],[615,660],[660,705],[750,795],[795,840],[850,895],[905,950],[960,1005],[1005,1050],[1065,1110],[1110,1155]];
 function minute(v) {
   const s=clean(v).replace(/\s/g,'');
   if(/^0[.,]\d+$/.test(s)) return Math.round(+s.replace(',','.')*1440);
@@ -167,7 +168,8 @@ function parseTime(get) {
   if(!Number.isFinite(start+end)) {
     const slots=value.match(/(?:tiet\s*)?(\d{1,2})\s*-\s*(\d{1,2})(?!\d)/);
     const first=+(get('first')||slots?.[1]),last=+(get('last')||slots?.[2]);
-    const shift=first<=6 && /chieu|^c$|^pm$/.test(fold(get('part')))?6:0;
+    const part=fold(get('part'));
+    const shift=first<=6 && /chieu|^c$|^pm$|^2$/.test(part)?6:first<=2 && /toi|^3$/.test(part)?12:0;
     if(first>0 && first<=last && !pair) {
       start=periods[first-1+shift]?.[0]; end=periods[last-1+shift]?.[1];
     }

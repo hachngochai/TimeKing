@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Verify generated page and scheduling rules
@@ -21,7 +21,7 @@ jobs:
       - name: Test the upload flow and responsive layout in Chrome
         run: |
           npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1
-          node test/browser.mjs
+          TEST_OCR_CDN=1 node test/browser.mjs
       - name: Inspect Pages deployment
         if: always()
         env:

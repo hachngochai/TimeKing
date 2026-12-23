@@ -121,7 +121,7 @@ function renderCalendar(){
     }).join('')+'</div>';return;
   }
   const start=Math.min(405,...events.map(m=>m.start)),end=Math.max(1050,...events.map(m=>m.end));
-  const ticks=[405,455,510,560,615,660,705,750,800,855,905,960,1005,1050];
+  const ticks=[405,450,505,560,615,660,705,750,795,850,905,960,1005,1050];
   for(let m=405-50;m>start;m-=50)ticks.unshift(m);
   for(let m=1050+50;m<end;m+=50)ticks.push(m);
   if(start<405){if(ticks[0]-start<25) ticks.shift(); ticks.unshift(start);}

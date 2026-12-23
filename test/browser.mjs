@@ -21,6 +21,10 @@ try {
   await page.selectOption('#week','9');
   assert.equal(await page.locator('.event').count(),0);
   await click('all');
+  for(const width of [1280,1024,820]){
+    await page.setViewportSize({width,height:850});await assertFit();
+  }
+  await page.setViewportSize({width:1440,height:950});
   await click('list');assert.equal(await page.locator('.entry').count(),10);
   await click('grid');await click('save');await click('confirmSave');await click('saved');await click('restore');
   await click('config');await page.check('.daychecks [value="7"]');await click('applyConfig');
@@ -39,7 +43,14 @@ try {
   await page.waitForSelector('#review');
   const codes=await page.locator('#rawCodes').inputValue();
   console.log('Local OCR on screenshot',codes);
-  assert(codes.includes('MI1111')||codes.includes('IT1110')||codes.includes('PH1111'));
+  assert(['MI1111','IT1110','PH1111'].every(code=>codes.includes(code)));
+  if(process.env.TEST_OCR_CDN==='1'){
+    await click('deep');
+    await page.waitForFunction(()=>!document.getElementById('deep').disabled,null,{timeout:98000});
+    const message=await page.locator('#scanMessage').innerText();
+    console.log('Extended scan',message);
+    assert(message.includes('Quét xong'));
+  }
   await page.fill('#rawCodes','CH1010, IT1110, SSH1111, PH1111');
   await click('applyReview');
   assert.equal(await page.locator('.subject').count(),4);

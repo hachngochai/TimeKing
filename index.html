@@ -467,7 +467,7 @@ const fields={
   code:['mahp','mahocphan','mamonhoc','monhocid','mahpkt','coursecode','courseid','subjectcode','mamon'],
   title:['tenhocphan','tenhp','tenmonhoc','tenlop','tenmon','coursename','tenhocphantiengviet'],
   id:['malop','malophoc','malophocphan','malopdangky','classid','classcode','lop'],
-  link:['malopkem','lopkem','maloplt','malopchinh','malopkemtheo','kemtheolop','parentclass'],
+  link:['malopkem','lopkem','maloplt','malopchinh','malopkemtheo','malopkemlt','kemtheolop','parentclass'],
   type:['loailop','kieulop','hinhthuc','loai','classtype'],
   credits:['sotinchi','tinchi','sotc','tc','credits','khoiluong','sotcht'],
   day:['thu','thuhoc','ngayhoc','day','weekday','thutrongtuan'],
@@ -495,7 +495,8 @@ function parseDay(value) {
   const v=t.match(/(?:^|\b)(?:thu\s*|t)?([2-8]|hai|ba|tu|nam|sau|bay|mon|tue|wed|thu|fri|sat)\b/)?.[1];
   return ({hai:2,ba:3,tu:4,nam:5,sau:6,bay:7,mon:2,tue:3,wed:4,thu:5,fri:6,sat:7})[v]||+v||0;
 }
-const periods=[[405,450],[455,500],[510,555],[560,605],[615,660],[660,705],[750,795],[800,845],[855,900],[905,950],[960,1005],[1005,1050],[1065,1110],[1115,1160],[1165,1210],[1215,1260]];
+// Quyết định 80/QĐ-ĐHBK-ĐT, dùng khi bảng chỉ có tiết. Ưu tiên giờ thực ghi trong tệp.
+const periods=[[405,450],[450,495],[505,550],[560,605],[615,660],[660,705],[750,795],[795,840],[850,895],[905,950],[960,1005],[1005,1050],[1065,1110],[1110,1155]];
 function minute(v) {
   const s=clean(v).replace(/\s/g,'');
   if(/^0[.,]\d+$/.test(s)) return Math.round(+s.replace(',','.')*1440);
@@ -510,7 +511,8 @@ function parseTime(get) {
   if(!Number.isFinite(start+end)) {
     const slots=value.match(/(?:tiet\s*)?(\d{1,2})\s*-\s*(\d{1,2})(?!\d)/);
     const first=+(get('first')||slots?.[1]),last=+(get('last')||slots?.[2]);
-    const shift=first<=6 && /chieu|^c$|^pm$/.test(fold(get('part')))?6:0;
+    const part=fold(get('part'));
+    const shift=first<=6 && /chieu|^c$|^pm$|^2$/.test(part)?6:first<=2 && /toi|^3$/.test(part)?12:0;
     if(first>0 && first<=last && !pair) {
       start=periods[first-1+shift]?.[0]; end=periods[last-1+shift]?.[1];
     }
@@ -629,24 +631,24 @@ const demoRows=[
   ['MI1111','Giải tích I','156201','LT',2,'0645-0910','1-8,10-17','D3-201',4],
   ['MI1111','Giải tích I','156202','BT',5,'1230-1400','1-8,10-17','D3-203',4,'156201'],
   ['MI1111','Giải tích I','156203','LT+BT',7,'0645-0910','1-8,10-17','D5-302',4],
-  ['MI1111','Giải tích I','156203','LT+BT',5,'1510-1730','1-8,10-17','D5-302',4],
+  ['MI1111','Giải tích I','156203','LT+BT',5,'1505-1730','1-8,10-17','D5-302',4],
   ['IT1110','Tin học đại cương','156310','LT',3,'0920-1145','1-8,10-17','B1-302',3],
-  ['IT1110','Tin học đại cương','156310','TH',6,'0645-0820','2,4,6,8,10,12,14,16','D9-401',3],
+  ['IT1110','Tin học đại cương','156310','TH',6,'0645-0815','2,4,6,8,10,12,14,16','D9-401',3],
   ['IT1110','Tin học đại cương','156311','LT+BT',7,'0920-1145','1-8,10-17','D9-205',3],
   ['PH1111','Vật lý đại cương I','156412','LT',4,'0645-0910','1-8,10-17','D5-101',3],
-  ['PH1111','Vật lý đại cương I','156412','BT',2,'1415-1550','1-8,10-17','D5-102',3],
+  ['PH1111','Vật lý đại cương I','156412','BT',2,'1410-1550','1-8,10-17','D5-102',3],
   ['PH1111','Vật lý đại cương I','156413','LT+BT',7,'1230-1455','1-8,10-17','D5-204',3],
-  ['CH1010','Hóa học đại cương','156528','LT',5,'0830-1055','1-8,10-17','C2-204',3],
-  ['CH1010','Hóa học đại cương','156528','TN',4,'1510-1730','3,5,7,11,13,15,17','C1-105',3],
+  ['CH1010','Hóa học đại cương','156528','LT',5,'0825-1100','1-8,10-17','C2-204',3],
+  ['CH1010','Hóa học đại cương','156528','TN',4,'1505-1730','3,5,7,11,13,15,17','C1-105',3],
   ['CH1010','Hóa học đại cương','156529','LT+BT',2,'0645-0910','1-8,10-17','C2-206',3],
   ['FL1101','Tiếng Anh I','156632','BT',3,'1230-1455','1-8,10-17','D4-305',2],
-  ['FL1101','Tiếng Anh I','156633','BT',7,'1510-1730','1-8,10-17','D4-301',2],
-  ['SSH1111','Triết học Mác – Lênin','156745','LT',6,'1320-1545','1-8,10-17','D3-401',3],
+  ['FL1101','Tiếng Anh I','156633','BT',7,'1505-1730','1-8,10-17','D4-301',2],
+  ['SSH1111','Triết học Mác – Lênin','156745','LT',6,'1315-1550','1-8,10-17','D3-401',3],
   ['SSH1111','Triết học Mác – Lênin','156746','LT',4,'0645-0910','1-8,10-17','D3-409',3],
   ['MI1141','Đại số','156801','LT+BT',3,'0645-0910','1-8,10-17','D3-301',4],
   ['MI1141','Đại số','156802','LT+BT',6,'0920-1145','1-8,10-17','D3-205',4],
-  ['PE1014','Giáo dục thể chất','156901','TH',5,'1510-1645','1-8,10-17','Sân vận động',0],
-  ['PE1014','Giáo dục thể chất','156902','TH',7,'0645-0820','1-8,10-17','Nhà thi đấu',0],
+  ['PE1014','Giáo dục thể chất','156901','TH',5,'1505-1645','1-8,10-17','Sân vận động',0],
+  ['PE1014','Giáo dục thể chất','156902','TH',7,'0645-0815','1-8,10-17','Nhà thi đấu',0],
   ['EM1010','Quản trị học','156976','LT',4,'0920-1145','1-8,10-17','D3-202',2],
   ['CH3010','Hóa lý I','156978','LT',4,'1230-1455','1-8,10-17','C2-205',3],
   ['CH3010','Hóa lý I','156979','LT',5,'0920-1145','1-8,10-17','C2-205',3]
@@ -1097,7 +1099,7 @@ function renderCalendar(){
     }).join('')+'</div>';return;
   }
   const start=Math.min(405,...events.map(m=>m.start)),end=Math.max(1050,...events.map(m=>m.end));
-  const ticks=[405,455,510,560,615,660,705,750,800,855,905,960,1005,1050];
+  const ticks=[405,450,505,560,615,660,705,750,795,850,905,960,1005,1050];
   for(let m=405-50;m>start;m-=50)ticks.unshift(m);
   for(let m=1050+50;m<end;m+=50)ticks.push(m);
   if(start<405){if(ticks[0]-start<25) ticks.shift(); ticks.unshift(start);}
