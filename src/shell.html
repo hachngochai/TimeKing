@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6154e9">
+<meta name="description" content="TimeKing giúp sinh viên HUST nhập thời khóa biểu Excel, đọc mã học phần từ ảnh và tìm các tổ hợp lớp không trùng lịch.">
+<title>TimeKing · Xếp thời khóa biểu HUST</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%235f51e6'/%3E%3Cpath d='m6 11 7 5 5-9 5 9 7-5-3 13H9Z M10 27H26' fill='white' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <button class="brand" data-act="home" aria-label="TimeKing – Soạn lịch">
+      <svg class="logo" width="39" height="39" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <defs><linearGradient id="brandColor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8678ff"/><stop offset="1" stop-color="#5041db"/></linearGradient></defs>
+        <rect x="1" y="1" width="38" height="38" rx="11.5" fill="url(#brandColor)"/>
+        <path d="m8.5 14.2 6.8 4.4L20 10l4.7 8.6 6.8-4.4-3.2 11H11.7Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M13 29h14" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span>Time<span>King</span></span>
+    </button>
+    <nav aria-label="Điều hướng">
+      <button class="nav active" id="editorTab" data-act="home"><i data-icon="calendar"></i>Soạn lịch</button>
+      <button class="nav" id="savedTab" data-act="saved"><i data-icon="bookmark"></i>Lịch đã lưu<span id="savedN"></span></button>
+    </nav>
+    <div class="topright">
+      <button class="help" data-act="help" title="Hướng dẫn"><i data-icon="help"></i><span>Hướng dẫn</span></button>
+      <span class="vbar"></span>
+      <button class="iconbtn" id="theme" data-act="theme" aria-label="Đổi giao diện" title="Đổi giao diện"></button>
+      <span class="hust"><i data-icon="cap"></i>HUST</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="editor">
+    <section class="headline">
+      <div>
+        <div class="row"><h1>Thời khóa biểu</h1><button id="sample" class="badge" data-act="source">Lịch mẫu</button></div>
+        <div id="stats" class="stats"></div>
+      </div>
+      <div class="row actions">
+        <button class="btn" id="export" data-act="export"><i data-icon="download"></i>Xuất lịch<i data-icon="down"></i></button>
+        <button class="btn primary" id="save" data-act="save"><i data-icon="bookmark"></i>Lưu lịch</button>
+      </div>
+    </section>
+    <div class="workspace">
+      <aside>
+        <section class="panel sources">
+          <div class="between"><h2>Nhập dữ liệu</h2><button class="textbtn" data-act="template"><i data-icon="download"></i>Tệp mẫu</button></div>
+          <input id="sheetFile" hidden type="file" accept=".xlsx,.csv,.tsv,.xlsm">
+          <input id="imageFile" hidden type="file" accept="image/png,image/jpeg,image/webp" multiple>
+          <button id="sheetDrop" class="drop" data-act="sheet"></button>
+          <button id="picDrop" class="drop" data-act="pic">
+            <span class="tile purple"><i data-icon="scan"></i></span>
+            <span><strong>Ảnh mã học phần</strong><small>PNG, JPG hoặc dán ảnh</small></span>
+            <i data-icon="upload"></i>
+          </button>
+          <div id="sourceNote"></div>
+        </section>
+        <section class="panel chosen">
+          <div class="between"><h2>Học phần <span class="number" id="nSub"></span></h2><button class="textbtn" data-act="add"><i data-icon="plus"></i>Thêm</button></div>
+          <div id="subjects"></div>
+          <div class="runrow">
+            <button class="btn primary" data-act="run" id="run"><i data-icon="wand"></i>Xếp lịch tự động</button>
+            <button class="btn" data-act="config" id="config" aria-label="Tùy chọn xếp lịch" title="Tùy chọn xếp lịch"><i data-icon="sliders"></i></button>
+          </div>
+        </section>
+      </aside>
+      <section class="panel board">
+        <div class="toolbar">
+          <div class="pager">
+            <button class="smallbtn" data-act="prev" id="prev" aria-label="Phương án trước"><i data-icon="left"></i></button>
+            <button id="planNo" data-act="plans"></button>
+            <button class="smallbtn" data-act="next" id="next" aria-label="Phương án sau"><i data-icon="right"></i></button>
+          </div>
+          <span id="status" class="status"></span>
+          <div class="viewtools">
+            <label class="week"><i data-icon="calendar"></i><select id="week" aria-label="Tuần học"></select><i data-icon="down"></i></label>
+            <div class="segment">
+              <button id="grid" data-act="grid" title="Dạng lưới" aria-label="Dạng lưới"><i data-icon="grid"></i></button>
+              <button id="list" data-act="list" title="Dạng danh sách" aria-label="Dạng danh sách"><i data-icon="list"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="calendar"></div>
+      </section>
+    </div>
+  </div>
+  <div id="library" hidden></div>
+  <footer><span><i data-icon="shield"></i>Dữ liệu của bạn được xử lý trên thiết bị này.</span><button data-act="reset">Đặt lại lịch</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="between modalHead"><h2 id="modalTitle"></h2><button class="iconbtn" data-act="close" aria-label="Đóng"><i data-icon="x"></i></button></div>
+  <div id="modalBody"></div><div id="modalFoot"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Hãy bật JavaScript để sử dụng TimeKing.</noscript>
+<script>/*CODE*/</script>
+</body>
+</html>

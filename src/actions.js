@@ -1,0 +1,183 @@
+'use strict';
+function courseDetails(code){
+  const c=byCode(code);
+  const current=chosenPlan().find(o=>o.code===code)?.label;
+  modal(code+' · '+c.title,`<p class="copy">${c.credits?c.credits+' tín chỉ · ':''}${c.options.length} nhóm lớp. Chọn một nhóm để ghim lớp và xếp lại các môn khác.</p>
+    ${c.options.map((o,i)=>{
+      const conflict=chosenPlan().find(other=>other.code!==code&&collide(other,o));
+      const excluded=o.meetings.some(m=>prefs.off.includes(m.day)||m.start<prefs.start||m.end>prefs.end);
+      return `<button class="picker ${current===o.label?'selected':''}" data-act="pin" data-id="${code}" data-index="${i}">
+        <span><strong>Lớp ${esc(o.label)} ${current===o.label?'· Đang xếp':''}</strong>
+        ${o.meetings.map(m=>`<small>${esc(m.kind)} ${o.ids.length>1?esc(m.id):''} ${esc(describe(m))}<br>Tuần ${esc(m.raw||'chưa rõ')}${m.teacher?' · '+esc(m.teacher):''}${m.group?' · '+esc(m.group):''}</small>`).join('')}
+        ${excluded?'<small class="warn">Ngoài thời gian bạn chọn</small>':conflict?`<small class="warn">Trùng ${conflict.code} trong phương án hiện tại</small>`:''}</span>
+        ${icon(pins[code]===o.label?'lock':current===o.label?'check':'right')}</button>`;
+    }).join('')}`,button('remove','Bỏ học phần','btn warn',`data-id="${code}"`)+(pins[code]?button('unlock','Bỏ ghim','btn',`data-id="${code}"`):'')+button('close','Đóng','btn primary'));
+}
+function config(){
+  const choices=[['standard','Theo thứ tự lớp trong tệp'],['days','Ít ngày đến trường'],['gaps','Ít thời gian trống giữa các buổi'],['late','Hạn chế học sáng sớm'],['early','Hạn chế học chiều muộn']];
+  modal('Tùy chọn xếp lịch',`<p class="copy">Mọi phương án phải đủ môn và không trùng giờ trong cùng tuần học.</p>
+    <label class="formlabel" for="rank">Thứ tự ưu tiên</label><select class="field" id="rank">${choices.map(([s,t])=>`<option value="${s}" ${s===prefs.rank?'selected':''}>${t}</option>`).join('')}</select>
+    <strong class="formlabel">Ngày muốn nghỉ</strong>
+    <div class="daychecks">${[2,3,4,5,6,7,8].map(d=>`<label><input type="checkbox" value="${d}" ${prefs.off.includes(d)?'checked':''}>${d===8?'CN':'T'+d}</label>`).join('')}</div>
+    <div class="row"><label style="flex:1"><span class="formlabel">Học từ</span><input id="fromTime" type="time" value="${prefs.start?clock(prefs.start):''}"></label>
+    <label style="flex:1"><span class="formlabel">Kết thúc trước hoặc lúc</span><input id="toTime" type="time" value="${prefs.end<1440?clock(prefs.end):''}"></label></div>
+    <small style="margin-top:10px">Để trống nếu không giới hạn giờ. Nhấn vào từng học phần để ghim nhóm lớp.</small><small class="warn" id="configError"></small>`,
+    button('clearConfig','Đặt lại')+button('applyConfig','Áp dụng và xếp','btn primary'));
+}
+function showPlans(){
+  const summary=result.limited?'Đã giới hạn tìm kiếm. Có thể còn tổ hợp tốt hơn.':'Đã kiểm tra tất cả tổ hợp theo điều kiện hiện tại.';
+  modal('Các phương án',`<p class="copy">Hiển thị ${result.plans.length} trong ${numberFormat(result.count)} lịch tìm được. ${summary}</p>`+
+    result.plans.map((p,i)=>`<button class="picker ${i===planIndex?'selected':''}" data-act="jump" data-index="${i}"><span><strong>Phương án ${i+1} · ${new Set(p.flatMap(o=>o.meetings.map(m=>m.day))).size} ngày học</strong>
+      <small>${p.map(o=>o.code+' ('+esc(o.label)+')').join(' · ')}</small></span>${icon(i===planIndex?'check':'right')}</button>`).join(''));
+}
+function savePlan(){
+  const title='Thời khóa biểu '+(getSaved().length+1);
+  modal('Lưu lịch',`<label for="planName" class="formlabel">Tên thời khóa biểu</label>
+    <input id="planName" autofocus maxlength="80" type="text" value="${title}">
+    <div class="notice">Lưu ${selected.length} học phần và các lựa chọn lớp tương ứng trên trình duyệt này. Ảnh và tệp gốc không được lưu. ${sample?'Đây là dữ liệu minh họa.':''}</div>`,
+    button('close','Hủy')+button('confirmSave','Lưu lịch','btn primary'));
+  $('planName').select();
+  $('planName').onkeydown=e=>{if(e.key==='Enter')confirmSave();};
+}
+function confirmSave(){
+  const title=clean($('planName').value);
+  if(!title){$('planName').focus();return;}
+  const saved=getSaved();
+  saved.unshift({id:Date.now(),title,sample,filename,session:database.session,pins,prefs,selection:selected.map(byCode),
+    active:Object.fromEntries(chosenPlan().map(o=>[o.code,o.label]))});
+  if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
+}
+function savedPage(){
+  const saved=getSaved();
+  $('editor').hidden=true;$('library').hidden=false;
+  $('savedTab').classList.add('active');$('editorTab').classList.remove('active');$('savedN').textContent=saved.length||'';
+  $('library').innerHTML=`<div class="headline"><h1>Lịch đã lưu</h1>${button('home',icon('calendar')+'Soạn lịch','btn primary')}</div>`+
+    (!saved.length?emptyBlock('Chưa có lịch đã lưu','Chọn phương án phù hợp rồi nhấn Lưu lịch.','home','Soạn lịch'):
+    '<div class="savedgrid">'+saved.map((s,i)=>`<article class="panel savedcard"><div class="between"><h2>${esc(s.title)}</h2>${button('delete',icon('trash'),'iconbtn',`data-index="${i}" aria-label="Xóa lịch"`)}</div>
+      <small>${new Date(s.id).toLocaleDateString('vi-VN')} · ${esc(s.filename)}</small>
+      <p>${s.selection.map(c=>esc(c.code)).join(' · ')}</p>
+      ${button('restore','Mở lịch','btn',`data-index="${i}"`)}</article>`).join('')+'</div>');
+}
+function restore(index){
+  const s=getSaved()[index];if(!s)return savedPage();
+  sample=s.sample;filename=s.filename;pins=s.pins;prefs=s.prefs;selected=s.selection.map(c=>c.code);
+  if(sample) database=catalog([demoRows]);
+  else if(!s.session||database.session!==s.session) {
+    database={courses:new Map(s.selection.map(c=>[c.code,c])),validRows:s.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,issues:[],skippedSheets:0,unknownWeeks:0};
+    toast('Đã mở các môn đã lưu. Tải lại tệp gốc để chọn thêm môn khác.');
+  }
+  home();compute(s.active);
+}
+function download(name,data,type){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+function exportDialog(){
+  modal('Xuất thời khóa biểu',`<p class="copy">Phương án ${planIndex+1} · ${week?'Tuần '+week:'Toàn học kỳ'}${sample?' · Dữ liệu mẫu':''}</p>
+    <button class="picker" data-act="csv">${icon('sheet',22)}<span><strong>Tải bảng CSV</strong><small>Giờ, phòng, mã lớp và tuần của các buổi đang xem</small></span></button>
+    <button class="picker" data-act="print">${icon('print',22)}<span><strong>In hoặc lưu PDF</strong><small>In theo chế độ xem hiện tại</small></span></button>
+    <button class="picker" data-act="copy">${icon('copy',22)}<span><strong>Sao chép mã lớp</strong><small>Toàn bộ mã lớp của phương án, kể cả lớp kèm</small></span></button>
+    <div class="notice">Đối chiếu lại với cổng đăng ký HUST. TimeKing không đăng ký lớp thay bạn.</div>`);
+}
+function exportCSV(){
+  const rows=[['Mã HP','Tên học phần','Mã lớp','Loại lớp','Thứ','Thời gian','Tuần học','Phòng','Giảng viên','Nhóm','TC','Mã lớp kèm']];
+  for(const m of sessions()){
+    const o=chosenPlan().find(o=>o.code===m.code);
+    const base=o.meetings.find(part=>/^(lt|lythuyet)$/.test(key(part.kind)))||o.meetings[0];
+    rows.push([m.code,byCode(m.code).title,m.id,m.kind,dayName(m.day),clock(m.start)+'-'+clock(m.end),m.raw,m.room,m.teacher,m.group,byCode(m.code).credits||'',m.id===base.id?'':base.id]);
+  }
+  download('TimeKing-'+(sample?'mau-':'')+(week?'tuan-'+week:'hoc-ky')+'.csv',csvOutput(rows),'text/csv;charset=utf-8');
+  closeModal();
+}
+async function copyClasses(){
+  const value=[...new Set(chosenPlan().flatMap(o=>o.ids))].join('\n');
+  try{await navigator.clipboard.writeText(value);closeModal();toast('Đã sao chép mã lớp.');}
+  catch{modal('Sao chép mã lớp','<textarea id="copyArea" readonly></textarea>');$('copyArea').value=value;$('copyArea').select();}
+}
+function help(){
+  modal('Hướng dẫn sử dụng',`<h3>1. Mở thời khóa biểu HUST</h3>
+    <p class="copy">Tải tệp Excel .xlsx hoặc CSV của học kỳ. Có thể kéo thả tệp cùng ảnh vào trang. Bảng cần mã học phần, mã lớp, thứ và giờ học. ${button('template','Tải tệp mẫu','textbtn')}</p>
+    <h3>2. Thêm mã học phần</h3>
+    <p class="copy">Chọn ảnh chụp danh sách môn hoặc dán bằng Ctrl + V. Để nhận dạng tốt nhất, cắt sát cột mã, giữ ảnh thẳng và rõ. Kiểm tra từng mã trước khi xếp. Dùng “Thêm” để tìm mã thủ công.</p>
+    <h3>3. Điều chỉnh lịch</h3>
+    <p class="copy">Chọn một môn để ghim lớp. Dùng nút tùy chọn bên cạnh “Xếp lịch tự động” để chọn ngày nghỉ và giới hạn giờ. Xem tuần cụ thể khi các lớp học luân phiên.</p>
+    <h3>4. So sánh và lưu</h3>
+    <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
+    <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
+}
+function renderTheme(dark){
+  document.documentElement.classList.toggle('dark',dark);$('theme').innerHTML=icon(dark?'sun':'moon',20);
+}
+function run(){
+  compute();
+  if(result.plans.length)toast(`Tìm được ${result.limited?'ít nhất ':''}${numberFormat(result.count)} phương án${result.count>60?', hiển thị 60 lịch đầu':''}.`);
+  if(media.matches)$('calendar').parentElement.scrollIntoView({behavior:'smooth',block:'start'});
+}
+let pairNext=false;
+const actions={
+  home,help,saved:savedPage,close:closeModal,source:sourceInfo,add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
+  export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
+  theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
+  sheet:()=>{pairNext=false;$('sheetFile').click();},sheetAndPics:()=>{pairNext=true;$('sheetFile').click();},
+  pic:()=>$('imageFile').click(),tryPics:()=>scanImages(pendingImages),acceptFile,
+  template:()=>download('TimeKing-mau.csv',csvOutput(demoRows),'text/csv;charset=utf-8'),
+  manual:()=>reviewCodes(''),applyCodes:()=>applyCodes([...pendingCodes]),
+  grid:()=>{manualView=true;view='grid';renderCalendar();},list:()=>{manualView=true;view='list';renderCalendar();},
+  prev:()=>{planIndex=(planIndex+result.plans.length-1)%result.plans.length;render();},
+  next:()=>{planIndex=(planIndex+1)%result.plans.length;render();},
+  jump:(_,i)=>{planIndex=i;closeModal();render();},
+  course:courseDetails,all:()=>{week=0;render();},
+  remove:code=>{closeModal();selected=selected.filter(c=>c!==code);delete pins[code];compute();},
+  pin:(code,i)=>{pins[code]=byCode(code).options[i].label;closeModal();compute();toast('Đã ghim '+code+' · '+pins[code]);},
+  unlock:code=>{delete pins[code];closeModal();compute();},
+  clearConfig:()=>{prefs=defaultPrefs();closeModal();run();},
+  applyConfig:()=>{
+    const start=minute($('fromTime').value)||0,end=$('toTime').value?minute($('toTime').value):1440;
+    if(start>=end){$('configError').textContent='Giờ kết thúc phải sau giờ bắt đầu.';return;}
+    prefs={off:[...document.querySelectorAll('.daychecks input:checked')].map(i=>+i.value),start,end,rank:$('rank').value};
+    closeModal();run();
+  },
+  restore:(_,i)=>restore(i),
+  delete:(_,i)=>{const item=getSaved()[i];if(item)modal('Xóa lịch đã lưu?',`<p class="copy">${esc(item.title)} sẽ bị xóa khỏi trình duyệt này.</p>`,button('close','Hủy')+button('confirmDelete','Xóa lịch','btn warn',`data-id="${item.id}"`));},
+  confirmDelete:id=>{if(persist(getSaved().filter(item=>String(item.id)!==id))){closeModal();savedPage();}},
+  reset:()=>modal('Đặt lại lịch?',`<p class="copy">Bỏ tất cả học phần đang chọn, lớp đã ghim và tùy chọn thời gian. Giữ nguyên nguồn dữ liệu và lịch đã lưu.</p>`,button('close','Hủy')+button('demo','Dùng lịch mẫu')+button('empty','Đặt lại','btn primary')),
+  empty:()=>{closeModal();selected=[];pins={};prefs=defaultPrefs();home();compute();},
+  demo:()=>{closeModal();demo();}
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');
+  if(b&&!b.disabled)actions[b.dataset.act]?.(b.dataset.id,+b.dataset.index);
+});
+$('week').onchange=e=>{week=+e.target.value;renderCalendar();};
+$('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
+$('modal').addEventListener('click',e=>{
+  if(e.target!==$('modal'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();
+});
+for(const id of ['sheetFile','imageFile'])$(id).onchange=e=>{
+  const files=[...e.target.files];e.target.value='';
+  if(id==='sheetFile'&&pairNext)files.push(...pendingImages);
+  pairNext=false;pendingImages=[];if(files.length)processFiles(files);
+};
+document.addEventListener('paste',e=>{
+  const files=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));
+  if(files.length){e.preventDefault();processFiles(files);}
+});
+document.addEventListener('dragover',e=>{
+  if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();
+  const isPic=e.dataTransfer.items[0]?.type.startsWith('image/');
+  $(isPic?'picDrop':'sheetDrop').classList.add('over');
+});
+function endDrag(){for(const el of document.querySelectorAll('.over'))el.classList.remove('over');}
+document.addEventListener('dragleave',endDrag);
+document.addEventListener('drop',e=>{e.preventDefault();endDrag();if(e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+$('subjects').addEventListener('pointerover',e=>{
+  const code=e.target.closest('.subject')?.dataset.course;
+  document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));
+});
+$('subjects').addEventListener('pointerleave',()=>document.querySelectorAll('.event.lit').forEach(el=>el.classList.remove('lit')));
+media.addEventListener('change',()=>{if(!manualView){view=media.matches?'list':'grid';renderCalendar();}});
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
+try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
+demo();
