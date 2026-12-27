@@ -6,15 +6,33 @@ Công cụ soạn thời khóa biểu cho sinh viên Đại học Bách khoa Hà
 
 ## Xếp lịch từ tệp và ảnh
 
-1. Chọn **Tải thời khóa biểu** rồi mở tệp XLSX hoặc CSV của học kỳ. Có thể kéo cả bảng và ảnh vào trang cùng lúc. Tệp mới được mở thay cho dữ liệu minh họa.
-2. Chọn **Ảnh mã học phần** hoặc dán ảnh bằng Ctrl + V. Ảnh cắt sát cột mã, chữ nằm ngang và đủ rõ cho kết quả tốt hơn. Hỗ trợ tối đa 6 ảnh PNG, JPG hoặc WebP mỗi lần.
+1. Chọn **Tải lịch** rồi mở tệp XLSX hoặc CSV của học kỳ. Có thể kéo cả bảng và ảnh vào trang cùng lúc. Tệp mới được mở thay cho dữ liệu minh họa.
+2. Chọn **Ảnh mã HP** hoặc dán ảnh bằng Ctrl + V. Ảnh cắt sát cột mã, chữ nằm ngang và đủ rõ cho kết quả tốt hơn. Hỗ trợ tối đa 6 ảnh PNG, JPG hoặc WebP mỗi lần.
 3. Kiểm tra từng mã so với ảnh. Mã nghi ngờ có thể được sửa trực tiếp hoặc chấp nhận theo gợi ý. Chỉ mã có nhóm lớp hợp lệ mới được xếp. Nếu thiếu mã, gõ bổ sung hoặc chọn **Quét kỹ hơn**.
 4. Nhấn **Xếp lịch**. Dùng nút tùy chọn cạnh **Xếp lịch tự động** để đặt ngày nghỉ, khung giờ, ưu tiên ít ngày học hoặc ít khoảng trống. Chọn học phần hoặc ô lịch để xem chi tiết, ghim hoặc bỏ ghim lớp.
-5. Bật **Tự fix** bên trái **Xuất lịch**. Kéo môn vào ô xanh, hoặc chạm vào môn rồi chạm giờ mới. Ô đỏ báo giờ xung đột hoặc ngoài giới hạn đã chọn. Nếu nhiều nhóm lớp cùng giờ, hãy chọn nhóm theo các buổi kèm, tuần và phòng. Web chỉ cho đổi sang nhóm lớp có trong dữ liệu. Các buổi trong nhóm đổi cùng nhau cho cả kỳ, các môn khác giữ nguyên.
+5. Bật **Đổi lớp** bên trái **Xuất lịch**. Kéo môn vào ô xanh, hoặc chạm vào môn rồi chạm giờ mới. Ô đỏ báo giờ xung đột hoặc ngoài giới hạn đã chọn. Nếu nhiều nhóm lớp cùng giờ, hãy chọn nhóm theo các buổi kèm, tuần và phòng. Web chỉ cho đổi sang nhóm lớp có trong dữ liệu. Các buổi trong nhóm đổi cùng nhau cho cả kỳ, các môn khác giữ nguyên.
 6. Dùng **Ctrl + Z** để hoàn tác, **Ctrl + Y** để làm lại hoặc dùng hai nút trên bảng. Chọn **Xong** để giữ lớp đã đổi và quay về chế độ xem ban đầu. Môn đã đổi sẽ được ghim. Có thể bỏ ghim bằng cách nhấn vào học phần.
 7. Chuyển phương án và xem từng tuần. Dùng **Lưu lịch** để giữ lại trên trình duyệt này. Trong **Xuất lịch** có thể tải CSV, in thành PDF hoặc sao chép mã lớp.
 
 Để thử nhanh, bấm **Tệp mẫu**, mở lại CSV vừa tải và nhập các mã MI1111, IT1110, PH1111, CH1010, FL1101, SSH1111. Mã lớp, phòng và lịch đi kèm chỉ là ví dụ.
+
+## Xếp lớp trực tiếp
+
+Nhập tên môn, giảng viên, mã học phần hoặc mã lớp vào ô tìm kiếm bên cạnh lịch. Nút cộng thêm môn vào danh sách. Mở môn để xem từng nhóm, rê chuột hoặc nhấn biểu tượng mắt để xem trước. Kéo thẻ nhóm vào lịch hoặc chọn **Ghim lớp**. Giờ học luôn lấy từ tệp, bao gồm cả buổi kèm và các tuần học luân phiên.
+
+- **Tự động** tìm các tổ hợp đủ môn ngay khi chọn học phần.
+- **Thủ công** chỉ hiện nhóm đã ghim. Bạn có thể lưu lịch đang xếp dở. Bỏ ghim để đưa một môn về danh sách chờ.
+- **Kết hợp** giữ các lớp bạn đã ghim rồi xếp nốt những môn còn lại khi nhấn nút xếp. Nếu một lựa chọn đòi hỏi đổi lớp khác, dùng **Thử đổi** để xem thay đổi trước khi xác nhận.
+
+Trên điện thoại, nhấn **Học phần** để mở danh sách. Trong **Đổi lớp**, chạm vào môn rồi chọn giờ thay thế ở đầu bảng. Trên máy tính, nút cạnh số phương án dùng để ẩn hoặc hiện thanh bên.
+
+## Đi bộ giữa các tòa
+
+Chọn **Bản đồ** trên lịch để xem lộ trình từng chặng, phóng to và hiệu chỉnh số phút từ D3 đến D9. Mốc mặc định 5 phút là giả định. Chọn **Ít đi bộ** để xếp lại cả kỳ theo các điều kiện đang có. Các lớp đã ghim vẫn giữ nguyên. Nếu đủ dữ liệu, danh sách phương án hiển thị tổng số phút ước tính để so sánh.
+
+Sơ đồ được dựng từ bản đồ Bách khoa do người dùng cung cấp. Các đoạn đường và vị trí tiếp cận tòa nhà là xấp xỉ. TimeKing tìm đường ngắn trên mạng lối đi minh họa và quy đổi theo mốc đã chọn. Không dùng GPS. Thời gian qua đường, lên tầng và đi trong cùng một tòa chưa được tính.
+
+Chỉ tính chuyển lớp giữa các buổi liên tiếp trong cùng ngày và cùng tuần, kể cả qua giờ trưa. Không tính đi từ nhà tới trường. Buổi thiếu tuần được tính trong các tuần học đã biết. Nếu thiếu toàn bộ tuần, ứng dụng tính một tuần mẫu. Các chặng thiếu thông tin phòng được liệt kê riêng. Khi xếp, ưu tiên ít chặng chưa rõ, sau đó tổng thời gian đi bộ thấp, sau cùng là ít lượt có nguy cơ đến trễ. Đây là ước tính trong các phương án đã duyệt.
 
 ## Định dạng đầu vào
 
@@ -29,6 +47,7 @@ Mỗi dòng mô tả một buổi học. Các buổi có cùng mã học phần 
 | Tiết bđ, Tiết kt, Buổi | 1, 3, Sáng | Dự phòng khi không có giờ, dùng [khung tiết của HUST](https://ctt.hust.edu.vn/DisplayWeb/DisplayBaiViet?baiviet=33321) |
 | Tuần học | 1-8,10-17 | Không ghi tuần thì kiểm tra trùng như học mọi tuần |
 | Mã lớp kèm, Loại lớp | 156201, BT | Liên kết với lớp khác trong cùng học phần |
+| Chương trình, CTĐT, Hệ đào tạo | CT Chuẩn, Elitech, SIE | Lọc nhóm lớp ở cả ba chế độ. Khi chọn một chương trình, nhóm thiếu toàn bộ thông tin chương trình sẽ bị ẩn. Chọn Tất cả để xem lại. |
 | Tên học phần, Phòng, TC, Giảng viên, Nhóm | Giải tích I, D3-201, 4 | Bổ sung thông tin hiển thị |
 
 Có thể tham khảo [cấu trúc bảng thời khóa biểu do HUST công bố](https://hust.edu.vn/uploads/sys/quality-assurance/2019/05/cea-07-01-14-the-teaching-assignment-of-the-see-in-the-last-2-years.409922.21711.pdf). Với tệp XLS cũ, hãy lưu lại dưới dạng XLSX hoặc CSV UTF-8. Kiểm tra **Chi tiết tệp** nếu thiếu môn.
