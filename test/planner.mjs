@@ -1,7 +1,9 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const core=['data','planner','scan'].map(f=>readFileSync(new URL('../src/'+f+'.js',import.meta.url),'utf8')).join('\n');
-const {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots}=new Function(core+'\nreturn {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots}')();
+const core=['data','campus','planner','scan'].map(f=>readFileSync(new URL('../src/'+f+'.js',import.meta.url),'utf8')).join('\n');
+const {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots,
+  building,walking,walkMinutes,gateways,campusRoute,passages,campusNodes,campusBlocks,optionState,courseMatches,replacementPlan,pinnedPlan}
+  =new Function(core+'\nreturn {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots,building,walking,walkMinutes,gateways,campusRoute,passages,campusNodes,campusBlocks,optionState,courseMatches,replacementPlan,pinnedPlan}')();
 let passed=0;
 function test(label,fn){fn();console.log('PASS',label);passed++;}
 const table=catalog([demoRows]);
@@ -94,5 +96,92 @@ test('Same slot candidates, alternating weeks and linked conflicts',()=>{
   assert.deepEqual(lecture.choices.map(o=>o.label),['2','3']);
   assert.equal(exercise.choices.length,0);
   assert.match(exercise.reasons[0],/IT1110/);
+});
+
+test('Programme filters and lookup keep lecture and exercise in one class',()=>{
+  const std={...defaultPrefs(),program:'CT Chuẩn'};
+  const p=planClasses(table.courses,selected,{},std);
+  assert.equal(p.count,1);
+  assert.equal(courseMatches(table.courses.get('MI1111'),'156202','CT Chuẩn')[0].meetings.length,2);
+  assert.equal(courseMatches(table.courses.get('MI1111'),'156202','Elitech').length,0);
+  assert.equal(moveSlots(table.courses.get('MI1111'),p.plans[0],std).length,0);
+  assert.equal(planClasses(table.courses,selected,{}, {...std,program:'SIE'}).count,0);
+  const db=catalog([[['Mã HP','Mã lớp','Thứ','Thời gian','Nhóm','CTĐT','Giảng viên','Mã lớp kèm'],
+    ['MI1111','111',2,'0645-0910','K70','CT CHUẨN','Nguyễn An'],
+    ['MI1111','112',3,'0645-0910','K70','','','111'],
+    ['IT1110','222',4,'0645-0910','K70','Elitech','B'],
+    ['PH1111','333',5,'0645-0910','K70','','C']]]);
+  const a=courseMatches(db.courses.get('MI1111'),'nguyenan','CT Chuẩn')[0];
+  assert.deepEqual(a.ids,['111','112']);assert.equal(a.meetings[0].group,'K70');
+  assert.equal(courseMatches(db.courses.get('PH1111'),'','CT Chuẩn').length,0);
+});
+test('Changing a class respects pins and can relocate a conflicting group',()=>{
+  const plan=demo.plans[31],o=table.courses.get('PH1111').options[0];
+  const pins={SSH1111:'156746'};
+  assert(optionState(o,plan,{},defaultPrefs()).shift);
+  assert(optionState(o,plan,pins,defaultPrefs()).blocked);
+  assert.equal(pinnedPlan(table.courses,selected,pins).length,1);
+  assert(!replacementPlan(table.courses,selected,plan,pins,defaultPrefs(),o).count);
+  const result=replacementPlan(table.courses,selected,plan,{},defaultPrefs(),o);
+  assert.deepEqual(result.plans[0].filter((item,i)=>item.label!==plan[i].label).map(x=>x.code),['PH1111','SSH1111']);
+});
+test('Campus aliases, distinct buildings and calibration',()=>{
+  for(const [input,code] of [['Phòng D3-501','D3'],['D3-5-301','D3-5'],['C10.105','C10'],['Nhà B7bis','B7bis'],['Sân vận động','SVĐ'],['Thư viện TQB','TV'],['TC-102','TC'],['D30-201',''],['Chưa xếp phòng','']])assert.equal(building(input),code,input);
+  assert.equal(walkMinutes('D3','D9',7),7);
+  assert.equal(walkMinutes('D3','D3'),0);
+  assert.equal(walkMinutes('','D3'),null);
+  for(const from of gateways.keys())for(const to of gateways.keys()){
+    const route=campusRoute(from,to);
+    assert(route&&Number.isFinite(route.length));
+    if(from!==to)assert(route.length>0);
+    assert(Math.abs(route.length-campusRoute(to,from).length)<1e-6);
+  }
+});
+test('Paths stay outside campus blocks and Hồ Tiền',()=>{
+  for(const line of passages)for(let i=1;i<line.length;i++){
+    const [x,y]=campusNodes[line[i-1]],[u,v]=campusNodes[line[i]];
+    for(const [label,cx,cy,w,h] of [...campusBlocks,['Hồ Tiền',566,1011,106,198]]){
+      for(let j=0;j<=100;j++){
+        const t=j/100;
+        assert(Math.abs(x+(u-x)*t-cx)>=w/2||Math.abs(y+(v-y)*t-cy)>=h/2,line[i-1]+' / '+line[i]+' revisits '+label);
+      }
+    }
+  }
+});
+test('Only adjacent classes in the same day and week count',()=>{
+  const at=(room,start,weeks,day=2)=>({room,start,end:start+40,weeks,day});
+  const p=[{meetings:[at('D3-101',405,[1,2]),at('D5-201',450,[1]),at('D9-301',495,[1,2]),at('C1-102',550,[1,2],3)]}];
+  const w=walking(p,5);
+  assert.equal(w.legs,3);
+  assert.deepEqual(w.routes.map(r=>r.weeks),[[1],[1],[2]]);
+  assert.equal(w.minutes,walking(p,5,1).minutes+walking(p,5,2).minutes);
+  assert.equal(walking(p,5,2).minutes,5);
+  assert.equal(walking(p,5,3).minutes,0);
+  const unknown=walking([{meetings:[at('D3',405,[]),at('D9',446,[]),at('?',500,[])]}]);
+  assert.equal(unknown.missing,1);assert(unknown.assumed&&unknown.weekly);
+  assert.equal(unknown.late,1);
+});
+test('Walk ranking minimizes total travel on the demo and retains locks',()=>{
+  const prefs={...defaultPrefs(),rank:'walk'},p=planClasses(table.courses,selected,{},prefs);
+  assert.equal(p.count,demo.count);
+  const times=p.plans.map(x=>walking(x).minutes);
+  assert.deepEqual(times,times.slice().sort((a,b)=>a-b));
+  assert.equal(times[0],Math.min(...demo.plans.map(x=>walking(x).minutes)));
+  assert(times[0]<walking(demo.plans[0]).minutes);
+  const fixed=planClasses(table.courses,selected,{MI1111:'156201 + 156202'},prefs);
+  assert(fixed.plans.length&&fixed.plans.every(p=>p[0].label==='156201 + 156202'));
+  console.log('Demo walk minutes',walking(demo.plans[0]).minutes,'=>',times[0]);
+});
+test('Missing weeks and known weeks are ranked over a common term',()=>{
+  const db=catalog([[demoRows[0],['MI1111','A','1','LT',3,'0645-0910','','D3'],
+    ['IT1110','B','2','LT',3,'0920-1145','','D9'],['IT1110','B','3','LT',3,'0920-1145','1-8','D5']]]);
+  const r=planClasses(db.courses,['MI1111','IT1110'],{}, {...defaultPrefs(),rank:'walk'});
+  assert.equal(r.plans[0][1].label,'3');
+});
+test('Missing locations do not become free travel',()=>{
+  const db=catalog([[demoRows[0],['MI1111','A','1','LT',3,'0645-0910','1-4','D3'],
+    ['IT1110','B','2','LT',3,'0920-1145','1-4','?'],['IT1110','B','3','LT',3,'0920-1145','1-4','D9']]]);
+  const r=planClasses(db.courses,['MI1111','IT1110'],{}, {...defaultPrefs(),rank:'walk'});
+  assert.equal(r.plans[0][1].label,'3');
 });
 console.log(passed+' tests passed. Demo has '+demo.count+' schedules.');
