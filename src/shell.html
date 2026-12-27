@@ -41,7 +41,7 @@
         <div id="stats" class="stats"></div>
       </div>
       <div class="row actions">
-        <button class="btn" id="fixToggle" data-act="fix" aria-pressed="false" title="Kéo thả để đổi lớp"><i data-icon="move"></i>Tự fix</button>
+        <button class="btn" id="fixToggle" data-act="fix" aria-pressed="false" title="Kéo thả để đổi lớp"><i data-icon="move"></i>Đổi lớp</button>
         <button class="btn" id="export" data-act="export"><i data-icon="download"></i>Xuất lịch<i data-icon="down"></i></button>
         <button class="btn primary" id="save" data-act="save"><i data-icon="bookmark"></i>Lưu lịch</button>
       </div>
@@ -55,14 +55,27 @@
           <button id="sheetDrop" class="drop" data-act="sheet"></button>
           <button id="picDrop" class="drop" data-act="pic">
             <span class="tile purple"><i data-icon="scan"></i></span>
-            <span><strong>Ảnh mã học phần</strong><small>PNG, JPG hoặc dán ảnh</small></span>
+            <span><strong>Ảnh mã HP</strong><small>Hoặc Ctrl + V</small></span>
             <i data-icon="upload"></i>
           </button>
           <div id="sourceNote"></div>
         </section>
         <section class="panel chosen">
-          <div class="between"><h2>Học phần <span class="number" id="nSub"></span></h2><button class="textbtn" data-act="add"><i data-icon="plus"></i>Thêm</button></div>
+          <div id="modes" role="group" aria-label="Chế độ xếp lịch">
+            <button data-act="mode" data-id="auto" title="Tự tìm lịch đủ môn"><i data-icon="wand"></i>Tự động</button>
+            <button data-act="mode" data-id="manual" title="Chỉ xếp các lớp bạn chọn"><i data-icon="hand"></i>Thủ công</button>
+            <button data-act="mode" data-id="hybrid" title="Ghim lớp rồi xếp các môn còn lại"><i data-icon="layers"></i>Kết hợp</button>
+          </div>
+          <div id="lookup">
+            <label class="searchbox"><i data-icon="search"></i><input type="search" id="findClass" placeholder="Tên môn, mã HP, mã lớp, giảng viên" aria-label="Tìm môn hoặc lớp" autocomplete="off" spellcheck="false"></label>
+            <label class="programRow"><span>Chương trình</span><select id="program" aria-label="Chương trình đào tạo"></select><i data-icon="down"></i></label>
+          </div>
+          <div class="between subheading">
+            <button class="subjectToggle" id="subjectToggle" data-act="toggleSubjects" aria-controls="subjects"><i data-icon="down"></i><span id="subTitle">Học phần</span> <span class="number" id="nSub"></span></button>
+            <button class="textbtn" data-act="add"><i data-icon="plus"></i>Thêm</button>
+          </div>
           <div id="subjects"></div>
+          <small id="modeHint" aria-live="polite"></small>
           <div class="runrow">
             <button class="btn primary" data-act="run" id="run"><i data-icon="wand"></i>Xếp lịch tự động</button>
             <button class="btn" data-act="config" id="config" aria-label="Tùy chọn xếp lịch" title="Tùy chọn xếp lịch"><i data-icon="sliders"></i></button>
@@ -81,7 +94,9 @@
             <button class="btn primary" data-act="fix">Xong</button>
           </div>
         </div>
+        <div id="quickMoves" hidden></div>
         <div class="toolbar" id="planTools">
+          <button class="smallbtn" id="wide" data-act="wide" aria-label="Ẩn bảng học phần" title="Ẩn bảng học phần" aria-pressed="false"><i data-icon="sidebar"></i></button>
           <div class="pager">
             <button class="smallbtn" data-act="prev" id="prev" aria-label="Phương án trước"><i data-icon="left"></i></button>
             <button id="planNo" data-act="plans"></button>
@@ -96,6 +111,9 @@
             </div>
           </div>
         </div>
+        <div id="walkBar" hidden></div>
+        <div id="planAlert" role="status" hidden></div>
+        <div id="previewBar" hidden></div>
         <div id="calendar"></div>
       </section>
     </div>

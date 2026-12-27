@@ -48,10 +48,10 @@ function addCourses(){
     button('close','Hủy')+button('applyCodes','Áp dụng','btn primary','id="applyCodes"'));
   const show=()=>{
     const query=key($('query').value);
-    const all=[...database.courses.values()].filter(c=>!query||key(c.code+' '+c.title).includes(query)||c.options.some(o=>o.ids.some(id=>key(id).includes(query))));
+    const all=[...database.courses.values()].filter(c=>courseMatches(c,query,prefs.program).length||(!query&&pendingCodes.has(c.code)));
     $('matches').innerHTML=all.slice(0,70).map(c=>`<label class="picker">
       <input type="checkbox" value="${c.code}" ${pendingCodes.has(c.code)?'checked':''} ${!c.options.length?'disabled':''}>
-      <span><strong>${c.code} · ${esc(c.title)}</strong><small>${c.credits?c.credits+' TC · ':''}${c.options.length?c.options.length+' nhóm lớp':'Không có giờ học hoặc lớp kèm hợp lệ'}</small></span></label>`).join('')||'<p class="notice">Không tìm thấy học phần trong tệp.</p>';
+      <span><strong>${c.code} · ${esc(c.title)}</strong><small>${c.credits?c.credits+' TC · ':''}${courseMatches(c,'',prefs.program).length} nhóm lớp</small></span></label>`).join('')||'<p class="notice">Không tìm thấy học phần trong tệp.</p>';
     $('matchNote').textContent=all.length>70?`Đang hiển thị 70/${all.length} kết quả. Gõ thêm để thu hẹp.`:'';
     $('applyCodes').textContent=`Áp dụng (${pendingCodes.size})`;
   };
@@ -70,10 +70,10 @@ function addCourses(){
 function applyCodes(codes){
   const valid=[...new Set(codes)].filter(c=>byCode(c)?.options.length);
   if(valid.length>45){$('modalTitle').textContent='Chọn tối đa 45 học phần';return;}
-  selected=valid;
+  selected=valid;searchField.value='';openCode='';menuOpen=!compact.matches;
   for(const c of Object.keys(pins))if(!selected.includes(c))delete pins[c];
   closeModal();compute();home();
-  if(selected.length)toast(result.plans.length?`Đã xếp ${selected.length} học phần · ${result.plans.length} phương án hiển thị`:result.why);
+  if(selected.length)toast(drafting()?'Đã chọn '+selected.length+' môn. Mở học phần để ghim lớp.':result.count?`Đã xếp ${selected.length} học phần · ${result.plans.length} phương án hiển thị`:result.why);
 }
 async function scanImages(files){
   const task=modal('Đọc mã học phần','<p class="copy">Đang tách ký tự trên ảnh…</p>');
@@ -91,6 +91,7 @@ async function scanImages(files){
 }
 function reviewCodes(text='',canvases=[]){
   const scanning=canvases.length>0;
+  const matchesProgram=code=>byCode(code)?.options.some(o=>inProgram(o,prefs.program));
   const task=modal(scanning?'Kiểm tra mã từ ảnh':'Nhập mã học phần',`
     <div id="pics" class="previewPics"></div>
     <p class="copy">${scanning?'So sánh với ảnh, sửa mã đọc sai và bổ sung mã còn thiếu. ':'Nhập mã, mỗi mã một dòng hoặc cách nhau bằng dấu phẩy. '}Chỉ mã khớp và có lịch mới được chọn.</p>
@@ -104,14 +105,14 @@ function reviewCodes(text='',canvases=[]){
   const raw=$('rawCodes');
   function refresh(){
     const values=Array.from($('review').querySelectorAll('input'),input=>normCode(input.value));
-    accepted=[...new Set(values.filter(code=>byCode(code)?.options.length))];
-    const missing=values.filter(code=>!byCode(code)?.options.length).length;
+    accepted=[...new Set(values.filter(matchesProgram))];
+    const missing=values.filter(code=>!matchesProgram(code)).length;
     $('reviewNote').textContent=accepted.length+' mã hợp lệ'+(missing?' · '+missing+' mã chưa khớp hoặc thiếu lịch, sẽ bỏ qua.':'')+(!values.length?' · Hãy điền thêm mã hoặc kiểm tra lại ảnh.':'');
     $('applyReview').textContent='Xếp lịch ('+accepted.length+')';$('applyReview').disabled=!accepted.length;
   }
   function rowLabel(code,status){
     const c=byCode(code);
-    return c?.options.length?`<small class="good">${status==='guess'?'Hãy xác nhận lại':'Khớp'} · ${esc(c.title)}</small>`:`<small class="warn">${c?'Thiếu lịch hợp lệ':'Không tìm thấy'}</small>`;
+    return matchesProgram(code)?`<small class="good">${status==='guess'?'Hãy xác nhận lại':'Khớp'} · ${esc(c.title)}</small>`:`<small class="warn">${c?'Thiếu lịch phù hợp với chương trình':'Không tìm thấy'}</small>`;
   }
   function parse(){
     items=codesIn(raw.value,database.courses);
