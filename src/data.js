@@ -136,8 +136,16 @@ const fields={
   part:['buoi','buoihoc','kip'], weeks:['tuanhoc','tuan','tuanhocdukien','weeks','week'],
   room:['phong','phonghoc','giangduong','diadiem','room'],
   teacher:['giangvien','canbogd','giaovien','canbogiangday','gv','teacher'],
-  group:['nhom','nhomlop','lopnhom','chuongtrinh','ghichu','group']
+  group:['nhom','nhomlop','lopnhom','ghichu','group'],
+  program:['chuongtrinh','chuongtrinhhoc','chuongtrinhdaotao','tenchuongtrinh','ctdt','hedaotao','he','program','programme']
 };
+function programName(value){
+  const k=key(value);
+  if(['ctchuan','chuan','chuongtrinhchuan','standard','hechuan','daotaochuan'].includes(k))return 'CT Chuẩn';
+  if(['elitech','ctelitech','chuongtrinhelitech'].includes(k))return 'Elitech';
+  if(['sie','ctsie','chuongtrinhsie'].includes(k))return 'SIE';
+  return clean(value);
+}
 function columns(row) {
   const labels=row.map(key), cols={};
   for(const [field,names] of Object.entries(fields)) {
@@ -227,7 +235,7 @@ function catalog(tables) {
       }
       const raw=get('weeks'),weeks=weeksOf(raw);
       if(!weeks.length) unknownWeeks++;
-      const meeting={...when,weeks,raw,room:get('room'),kind:get('type'),teacher:get('teacher'),group:get('group'),id,code};
+      const meeting={...when,weeks,raw,room:get('room'),kind:get('type'),teacher:get('teacher'),group:get('group'),program:programName(get('program')),id,code};
       if(!section.meetings.some(m=>m.day===meeting.day && m.start===meeting.start && m.end===meeting.end && m.raw===raw)) section.meetings.push(meeting);
       validRows++;
     }

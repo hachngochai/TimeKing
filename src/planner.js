@@ -26,7 +26,47 @@ const demoRows=[
   ['CH3010','Hóa lý I','156978','LT',4,'1230-1455','1-8,10-17','C2-205',3],
   ['CH3010','Hóa lý I','156979','LT',5,'0920-1145','1-8,10-17','C2-205',3]
 ];
-const defaultPrefs=()=>({off:[],start:0,end:1440,rank:'standard'});
+// Dữ liệu chương trình trong ví dụ chỉ dùng để minh họa cách lọc.
+demoRows[0].push('Chương trình');
+for(const row of demoRows.slice(1)){
+  row[10]=['156203','156311','156413','156529','156633','156746','156802'].includes(row[2])?'Elitech':
+    ['156902','156976','156979'].includes(row[2])?'SIE':'CT Chuẩn';
+}
+const defaultPrefs=()=>({off:[],start:0,end:1440,rank:'standard',program:'',pace:5});
+function inProgram(option,program){
+  if(!program)return true;
+  // A linked class can share its parent’s programme when its own cell is blank.
+  const known=option.meetings.filter(m=>m.program);
+  return known.length>0 && known.every(m=>m.program===program);
+}
+function courseMatches(course,q,program){
+  const whole=!q||key(course.code).includes(q)||key(course.title).includes(q);
+  return course.options.filter(o=>inProgram(o,program) &&
+    (whole||o.ids.some(id=>key(id).includes(q))||o.meetings.some(m=>key(m.teacher).includes(q))));
+}
+function optionState(option,plan,pins,prefs){
+  if(!inProgram(option,prefs.program))return {blocked:true,label:'Khác chương trình'};
+  const time=option.meetings.find(m=>!allowedTime(m,prefs));
+  if(time)return {blocked:true,label:dayName(time.day)+' · '+clock(time.start)+' ngoài khung giờ'};
+  const conflicts=plan.filter(o=>o.code!==option.code&&collide(o,option));
+  const fixed=conflicts.filter(o=>pins[o.code]);
+  if(fixed.length)return {blocked:true,label:'Trùng lớp đã ghim '+fixed.map(o=>o.code).join(', ')};
+  if(conflicts.length)return {shift:true,label:'Cần đổi '+conflicts.map(o=>o.code).join(', ')};
+  if(pins[option.code]===option.label)return {locked:true,label:'Đã ghim'};
+  return {label:plan.some(o=>o.code===option.code&&o.label===option.label)?'Đang xếp':'Có thể chọn'};
+}
+function pinnedPlan(courses,selected,pins){
+  return selected.map(code=>courses.get(code)?.options.find(o=>o.label===pins[code])).filter(Boolean);
+}
+// Try to keep every unaffected class. If that fails, try again with only the explicit locks.
+function replacementPlan(courses,selected,plan,pins,prefs,option){
+  const codes=selected.includes(option.code)?selected:[...selected,option.code];
+  const locks={...pins,[option.code]:option.label};
+  const retained=Object.fromEntries(plan.filter(o=>o.code!==option.code&&!collide(o,option)).map(o=>[o.code,o.label]));
+  const close=planClasses(courses,codes,{...retained,...locks},prefs);
+  if(close.count||!Object.keys(retained).length)return close;
+  return planClasses(courses,codes,locks,prefs);
+}
 function allowedTime(m,prefs) {
   return !prefs.off.includes(m.day) && m.start>=prefs.start && m.end<=prefs.end;
 }
@@ -36,7 +76,7 @@ function moveSlots(course,plan,prefs) {
   if(!current)return [];
   const slots=new Map();
   for(const option of course.options) {
-    if(option.label===current.label)continue;
+    if(option.label===current.label||!inProgram(option,prefs.program))continue;
     const blocked=option.meetings.find(m=>!allowedTime(m,prefs));
     const conflict=plan.find(o=>o.code!==course.code && collide(o,option));
     let reason='';
@@ -55,7 +95,13 @@ function moveSlots(course,plan,prefs) {
   }
   return [...slots.values()].sort((a,b)=>a.day-b.day||a.start-b.start||a.end-b.end);
 }
-function rankPlan(plan,mode) {
+function rankPlan(plan,mode,pace=5,term=[]) {
+  if(mode==='walk'){
+    const w=walking(plan,pace,0,false,term);
+    // Incomplete routes must not appear faster just because times are missing.
+    return w.missing*1e9+w.minutes*10000+w.late;
+  }
+  if(mode==='standard')return 0;
   const items=plan.flatMap(x=>x.meetings).sort((a,b)=>a.day-b.day||a.start-b.start);
   const days=new Set(items.map(m=>m.day)).size;
   let gaps=0,early=0,late=0;
@@ -78,18 +124,20 @@ function planClasses(courses,selected,pins={},prefs=defaultPrefs(),maxVisits=800
   for(const code of selected) {
     const c=courses.get(code);
     if(!c?.options.length) return {plans,count:0,why:code+' chưa có nhóm lớp hợp lệ. Kiểm tra giờ học và mã lớp kèm trong tệp.'};
-    const choices=c.options.filter(o=>(!pins[code] || pins[code]===o.label) &&
+    if(prefs.program&&!c.options.some(o=>inProgram(o,prefs.program)))
+      return {plans,count:0,why:code+' không có nhóm lớp cho '+prefs.program+'. Chọn tất cả chương trình hoặc bỏ học phần này.'};
+    const choices=c.options.filter(o=>inProgram(o,prefs.program)&&(!pins[code] || pins[code]===o.label) &&
       o.meetings.every(m=>allowedTime(m,prefs)));
     if(!choices.length) return {plans,count:0,why:code+' không còn lớp phù hợp. Thử bỏ ghim hoặc nới điều kiện thời gian.'};
     list.push({code,choices});
   }
   list.sort((a,b)=>a.choices.length-b.choices.length);
-  const stack=[];
+  const stack=[],term=prefs.rank==='walk'?teachingWeeks(courses,selected):[];
   let count=0,visits=0,limited=false;
   function dfs(index) {
     if(index===list.length) {
       count++;
-      const score=rankPlan(stack,prefs.rank);
+      const score=rankPlan(stack,prefs.rank,prefs.pace,term);
       if(plans.length<60 || score < plans[plans.length-1].score) {
         plans.push({plan:[...stack].sort((a,b)=>selected.indexOf(a.code)-selected.indexOf(b.code)),score});
         if(prefs.rank!=='standard') plans.sort((a,b)=>a.score-b.score);

@@ -11,7 +11,9 @@ function fixHint(message,sub) {
 function updateFixBar() {
   $('fixToggle').setAttribute('aria-pressed',String(!!fix));
   $('editor').classList.toggle('editing',!!fix);
+  document.querySelector('#editor aside').inert=!!fix;
   $('planTools').hidden=!!fix;$('fixTools').hidden=!fix;
+  $('quickMoves').hidden=true;$('quickMoves').replaceChildren();
   if(!fix)return;
   $('fixUndo').disabled=!fix.at;
   $('fixRedo').disabled=fix.at===fix.steps.length-1;
@@ -129,6 +131,10 @@ function pickFix(code,keyboard=false){
     }
     col.appendChild(fragment);
   }
+  if(valid.length){
+    $('quickMoves').innerHTML=valid.map(s=>button('chooseSlot',`${s.day===8?'CN':'T'+s.day} · ${clock(s.start)}–${clock(s.end)} · ${s.choices.length===1?esc(s.choices[0].label):s.choices.length+' nhóm'}`,'btn',`data-index="${slots.indexOf(s)}"`)).join('');
+    $('quickMoves').hidden=false;
+  }
   if(keyboard)board.querySelector('.fix-target:not(.blocked)')?.focus();
 }
 function hitSlot(x,y){
@@ -216,6 +222,10 @@ board.addEventListener('pointerup',e=>{
     const message=fix.slots.length?'Hãy thả vào ô xanh có lớp trong tệp.':'Môn này không có lớp thay thế.';
     clearTargets();toast(message);
   }else if(repeat)clearTargets();
+  else if(media.matches){
+    const target=board.querySelector('.fix-target:not(.blocked)');
+    if(target)board.scrollLeft=Math.max(0,target.getBoundingClientRect().left-board.getBoundingClientRect().left+board.scrollLeft-90);
+  }
 });
 for(const kind of ['pointercancel','lostpointercapture'])board.addEventListener(kind,e=>{
   if(drag&&e.pointerId===drag.id)cancelGesture();
