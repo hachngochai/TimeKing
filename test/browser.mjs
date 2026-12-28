@@ -13,6 +13,45 @@ try {
   const assertFit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(await page.locator('.event').count(),10);
   await assertFit();
+  await click('register');
+  const regCourse=code=>page.locator(`.regItem[data-course="${code}"]`);
+  assert.equal(await page.locator('.regItem').count(),6);
+  assert.equal(await page.locator('.regPortal').getAttribute('href'),'https://qldt.hust.edu.vn/students');
+  assert.match(await page.innerText('.regOtp'),/Mỗi lần xác nhận cần OTP 6 số/);
+  assert.equal(await page.locator('#register input').count(),0);
+  assert.deepEqual(await regCourse('MI1111').locator('.regCode b').allTextContents(),['156202','156201']);
+  assert(await page.isDisabled('[data-act="regReview"]'));
+  await regCourse('IT1110').locator('.regStar').click();
+  assert.equal(await page.locator('.regItem').first().getAttribute('data-course'),'IT1110');
+  for(const code of ['IT1110','MI1111'])await regCourse(code).locator('.regMark').click();
+  await click('regReview');
+  assert(await page.isDisabled('#regApply'));
+  await page.locator('#regResults label').filter({hasText:'IT1110'}).locator('input').check();
+  await page.click('#regApply');
+  assert.equal(await page.locator('.regItem.done').count(),1);
+  assert.equal(await page.locator('.regItem.ready').count(),1);
+  await page.reload();await click('register');
+  assert.equal(await page.locator('.regItem.done').count(),1);
+  await regCourse('MI1111').locator('.regFull').click();
+  assert.equal(await page.inputValue('#regUnavailable'),'156202');
+  await page.locator('[data-backup]').filter({hasText:'156203'}).click();
+  assert.equal(await page.locator('.regItem.ready').count(),0);
+  assert.equal(await page.locator('.regItem.done').count(),1);
+  assert.match(await regCourse('MI1111').innerText(),/156203/);
+  for(const width of [320,390,550,710,711,820,980,1440]){
+    await page.setViewportSize({width,height:900});await assertFit();
+  }
+  await click('regReset');await click('regConfirmReset');
+  assert.equal(await page.locator('.regItem.done').count(),0);
+  await click('regStageAll');
+  assert.equal(await page.locator('.regItem.ready').count(),6);
+  assert.equal(await page.locator('.regItem.done').count(),0);
+  await click('regReset');await click('regConfirmReset');
+  await click('home');
+  assert.match(await page.locator('.event[data-id="MI1111"]').first().getAttribute('title'),/156203/);
+  await page.setViewportSize({width:1440,height:950});
+  await page.reload();
+  console.log('Verified manual batches, linked backups, progress and responsive registration layout');
   console.log('Desktop', await page.locator('.board').boundingBox());
   const overflows=await page.locator('.event').evaluateAll(items=>items.filter(e=>e.scrollHeight>e.clientHeight+1).map(e=>e.textContent.trim()));
   console.log('Cards with hidden metadata',overflows);
@@ -150,6 +189,24 @@ try {
   assert.match(await touch.locator('.entry[data-id="MI1111"]').last().getAttribute('title'),/156203/);
   console.log('Touch move and return to list passed');
   await touch.close();
+  await click('dktcPaste');
+  await page.fill('#dktcText',[
+    ['1','100001','A','AA1010 - Test','LT+BT (Offline)','','3','T3 (C)','Tiết 1-2','2-7','C7','ĐK chính thức','Thành công','15/30'],
+    ['2','100002','B','AA1010 - Test','LT+BT (Offline)','','3','T4 (C)','Tiết 1-2','2-7','C7','Đã đóng đăng ký','Chưa chọn','0/30'],
+    ['1','100003','C','BB2020 - Project','TT (Offline)','','2','','','','','ĐK chính thức','Thành công','5/20']
+  ].map(row=>row.join('\t')).join('\n'));
+  await page.click('#loadDktc');
+  await page.reload();
+  assert.match(await page.innerText('#dktcBar'),/BB2020/);
+  assert.match(await page.innerText('#stats'),/5 tín chỉ/);
+  await click('register');
+  assert.equal(await page.locator('.regItem.done').count(),2);
+  await click('dktcBrowse');
+  assert.equal(await page.locator('.dktcRow').count(),3);
+  await page.selectOption('#dktcFilter','closed');
+  assert.match(await page.innerText('#dktcRows'),/100002/);
+  await assertFit();
+  console.log('Verified importing registration data, semester status, untimed courses and reload');
   assert.deepEqual(errors,[]);
   console.log('Browser checks passed');
 } finally { await browser.close(); }

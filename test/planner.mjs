@@ -1,6 +1,10 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const core=['data','campus','planner','scan'].map(f=>readFileSync(new URL('../src/'+f+'.js',import.meta.url),'utf8')).join('\n');
+const core=['data','campus','planner','scan','register','dktc'].map(f=>readFileSync(new URL('../src/'+f+'.js',import.meta.url),'utf8')).join('\n');
+const {readDktcGrid,dktcCatalog,summarizeDktc}
+  =new Function(core+'\nreturn {readDktcGrid,dktcCatalog,summarizeDktc}')();
+const {regStatus,regKey,freshRegistration,registrationCodes,registrationRows,registrationBackups,registrationCountdown,stageRemaining}
+  =new Function(core+'\nreturn {regStatus,regKey,freshRegistration,registrationCodes,registrationRows,registrationBackups,registrationCountdown,stageRemaining}')();
 const {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots,
   building,walking,walkMinutes,gateways,campusRoute,passages,campusNodes,campusBlocks,optionState,courseMatches,replacementPlan,pinnedPlan}
   =new Function(core+'\nreturn {catalog,parseDay,minute,csvRows,csvOutput,planClasses,defaultPrefs,collide,weeksOf,demoRows,codesIn,moveSlots,building,walking,walkMinutes,gateways,campusRoute,passages,campusNodes,campusBlocks,optionState,courseMatches,replacementPlan,pinnedPlan}')();
@@ -183,5 +187,92 @@ test('Missing locations do not become free travel',()=>{
     ['IT1110','B','2','LT',3,'0920-1145','1-4','?'],['IT1110','B','3','LT',3,'0920-1145','1-4','D9']]]);
   const r=planClasses(db.courses,['MI1111','IT1110'],{}, {...defaultPrefs(),rank:'walk'});
   assert.equal(r.plans[0][1].label,'3');
+});
+test('Registration status belongs to the exact group, including every linked ID',()=>{
+  const state=freshRegistration(),plan=demo.plans[0],[math,it]=plan;
+  state.marks[regKey(math)]='ready';
+  state.marks[regKey(it)]='done';
+  state.stars.push(it.code);
+  const rows=registrationRows(plan,state);
+  assert.deepEqual(rows.slice(0,2).map(r=>r.status),['done','ready']);
+  assert.equal(plan[0],math);
+  assert.equal(regStatus({...math,ids:['156201','156204']},state),'todo');
+  assert.equal(regStatus(math,freshRegistration()),'todo');
+  state.full[math.code]=['156201'];
+  assert.equal(regStatus(math,state),'full');
+  assert.equal(regStatus({...math,ids:['156201','156204']},state),'full');
+  assert.equal(regStatus(table.courses.get(math.code).options[1],state),'todo');
+});
+test('Bulk staging excludes full classes and never marks a result as successful',()=>{
+  const plan=demo.plans[0],state=freshRegistration();
+  state.full.MI1111=['156202'];
+  state.marks[regKey(plan[1])]='done';
+  stageRemaining(plan,state);
+  stageRemaining(plan,state);
+  assert.deepEqual(registrationRows(plan,state).map(r=>r.status),['full','done','ready','ready','ready','ready']);
+});
+test('Registration orders TN and BT before separate LT and lists a shared ID once',()=>{
+  const option={ids:['1','2','3'],meetings:[{id:'1',kind:'LT'},{id:'2',kind:'BT'},{id:'3',kind:'TN'}]};
+  assert.deepEqual(registrationCodes(option).map(p=>p.id),['3','2','1']);
+  assert.deepEqual(option.ids,['1','2','3']);
+  assert.deepEqual(registrationCodes(demo.plans[0][1]).map(p=>p.id),['156310']);
+});
+test('Backups exclude every full linked ID, clashes, days off and other programmes',()=>{
+  const plan=demo.plans[0],math=table.courses.get('MI1111'),prefs=defaultPrefs();
+  assert.deepEqual(registrationBackups(math,plan,prefs,['156202']).map(o=>o.label),['156203']);
+  for(const constraint of [{off:[7]},{end:1000},{program:'CT Chuẩn'}]){
+    assert.deepEqual(registrationBackups(math,plan,{...prefs,...constraint},['156201']),[]);
+  }
+  assert.deepEqual(registrationBackups(math,plan,prefs,['156202','156203']),[]);
+  assert.deepEqual(registrationBackups(table.courses.get('CH1010'),plan,prefs,['156528']),[]);
+});
+test('Backups consider the entire linked group and allow non-overlapping weeks',()=>{
+  const db=catalog([[demoRows[0],
+    ['MI1111','A','10','LT',2,'0645-0910','1-8'],
+    ['MI1111','A','11','BT',3,'0920-1145','1-8','','','10'],
+    ['MI1111','A','12','BT',4,'0920-1145','1-8','','','10'],
+    ['MI1111','A','13','BT',4,'0920-1145','9-16','','','10'],
+    ['IT1110','B','20','LT',4,'0920-1145','1-8']]]);
+  const course=db.courses.get('MI1111'),plan=[course.options[0],db.courses.get('IT1110').options[0]];
+  assert.deepEqual(registrationBackups(course,plan,defaultPrefs(),['11']).map(o=>o.label),['10 + 13']);
+  assert.deepEqual(registrationBackups(course,plan,defaultPrefs(),['10']),[]);
+});
+test('The optional registration reminder counts down to Vietnam time independently of local time',()=>{
+  const now=Date.parse('2026-12-28T00:00:00Z');
+  assert.equal(registrationCountdown('2026-12-29T08:12',now),'1 ngày 01:12:00');
+  assert.equal(registrationCountdown('2026-12-28T07:00',now),'Đã đến giờ hẹn');
+  assert.equal(registrationCountdown('',now),'');
+});
+const portalRows=[
+  ['1','100001','A','AA1010 - Test','LT+BT (Offline)','','3','\nT3 (S)\nT5 (C)\n','\nTiết 1-2\nTiết 3-6\n','1-5\n6-9','B1\nD3','ĐK chính thức','Thành công','30/30'],
+  ['2','100002','B','AA1010 - Test','LT+BT (Offline)','','3','T3 (S)','Tiết 4-6','2-7','C7','ĐK chính thức','Chưa chọn','30/30'],
+  ['3','100003','C','AA1010 - Test','LT+BT (Offline)','','3','T5 (C)','Tiết 1-3','2-7','D2','Đã đóng đăng ký','Chưa chọn','0/30'],
+  ['1','100004','D','BB2020 - Project','TT (Offline)','','2','','','','','ĐK chính thức','Thành công','5/20']
+].map(row=>'\t'+row.join('\t'));
+test('Import visible portal rows without retaining adjacent account or navigation text',()=>{
+  const records=readDktcGrid('Menu\n#\tMã lớp\n'+portalRows.join('\n\n')+'\nUnrelated text');
+  assert.equal(JSON.stringify(records).includes('Unrelated text'),false);
+  assert.deepEqual(summarizeDktc(records),{count:4,courses:2,success:2,closed:1,full:2,untimed:1});
+  const db=dktcCatalog(records);
+  assert.equal(db.validRows,4);
+  assert.deepEqual(db.dktc.locked,{AA1010:'100001',BB2020:'100004'});
+  assert.equal(db.courses.get('AA1010').options.length,1);
+  const plan=planClasses(db.courses,['AA1010','BB2020'],db.dktc.locked).plans[0];
+  assert.deepEqual(plan[0].meetings.map(m=>[m.day,m.start,m.end,m.room]),[[3,405,495,'B1'],[5,850,1050,'D3']]);
+  assert.deepEqual(plan[1].meetings,[]);
+  assert.equal(plan[1].untimed.kind,'TT');
+  assert(plan.every(o=>o.registered));
+});
+test('A portal table with only untimed projects does not generate calendar slots',()=>{
+  const db=dktcCatalog(readDktcGrid(portalRows[3]));
+  assert.equal(db.validRows,0);
+  assert.equal(db.courses.size,1);
+});
+test('Reject mismatched meeting lines, missing shifts and conflicting duplicate IDs',()=>{
+  assert.throws(()=>readDktcGrid('no classes'));
+  assert.throws(()=>readDktcGrid(portalRows[0].replace('Tiết 3-6','')));
+  assert.throws(()=>readDktcGrid(portalRows[0].replace('T5 (C)','T5')));
+  assert.throws(()=>readDktcGrid(portalRows[0]+'\n'+portalRows[0].replace('B1','B2')));
+  assert.equal(readDktcGrid(portalRows[0]+'\n'+portalRows[0]).length,1);
 });
 console.log(passed+' tests passed. Demo has '+demo.count+' schedules.');
