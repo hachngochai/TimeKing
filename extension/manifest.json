@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "TimeKing · Lịch ĐKTC",
+  "description": "Xem trước các lớp đã đăng ký thành công tại ĐKTC HUST trong TimeKing theo yêu cầu.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting"],
+  "action": {"default_popup": "popup.html"},
+  "content_scripts": [{
+    "matches": ["https://hachngochai.github.io/TimeKing/*"],
+    "js": ["receiver.js"]
+  }]
+}

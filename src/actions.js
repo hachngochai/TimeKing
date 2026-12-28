@@ -36,7 +36,7 @@ function savePlan(){
   const title='Thời khóa biểu '+(getSaved().length+1);
   modal('Lưu lịch',`<label for="planName" class="formlabel">Tên thời khóa biểu</label>
     <input id="planName" autofocus maxlength="80" type="text" value="${title}">
-    <div class="notice">Lưu ${selected.length} học phần và các lựa chọn lớp tương ứng trên trình duyệt này. Ảnh và tệp gốc không được lưu. ${sample?'Đây là dữ liệu minh họa.':''}</div>`,
+    <div class="notice">Lưu ${selected.length} học phần và các lựa chọn lớp tương ứng ${account?'trong bảng riêng':'trên trình duyệt này'}. Ảnh và tệp gốc không được lưu. ${sample?'Đây là dữ liệu minh họa.':''}</div>`,
     button('close','Hủy')+button('confirmSave','Lưu lịch','btn primary'));
   $('planName').select();
   $('planName').onkeydown=e=>{if(e.key==='Enter')confirmSave();};
@@ -47,7 +47,7 @@ function confirmSave(){
   const saved=getSaved();
   saved.unshift({id:Date.now(),title,sample,filename,session:database.session,registrationSource:registrationSource(),pins,prefs,mode,filled,selection:selected.map(byCode),
     active:Object.fromEntries(chosenPlan().map(o=>[o.code,o.label]))});
-  if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
+  if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” '+(account?'vào bảng riêng.':'trên thiết bị này.'));}
 }
 function savedPage(){
   if(fix)finishFix();
@@ -125,7 +125,7 @@ function run(){
 }
 let pairNext=false;
 const actions={
-  ...registerActions,...dktcActions,
+  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
@@ -133,7 +133,7 @@ const actions={
   undo:()=>stepFix(-1),redo:()=>stepFix(1),
   home,help,saved:savedPage,close:closeModal,source:()=>database.dktc?dktcBrowse():sourceInfo(),add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
   export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
-  theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
+  theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);if(account)queueSync();else try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
   sheet:()=>{pairNext=false;$('sheetFile').click();},sheetAndPics:()=>{pairNext=true;$('sheetFile').click();},
   pic:()=>$('imageFile').click(),tryPics:()=>scanImages(pendingImages),acceptFile,
   template:()=>download('TimeKing-mau.csv',csvOutput(demoRows),'text/csv;charset=utf-8'),
@@ -156,7 +156,7 @@ const actions={
     prefs=next;closeModal();compute();
   },
   restore:(_,i)=>restore(i),
-  delete:(_,i)=>{const item=getSaved()[i];if(item)modal('Xóa lịch đã lưu?',`<p class="copy">${esc(item.title)} sẽ bị xóa khỏi trình duyệt này.</p>`,button('close','Hủy')+button('confirmDelete','Xóa lịch','btn warn',`data-id="${item.id}"`));},
+  delete:(_,i)=>{const item=getSaved()[i];if(item)modal('Xóa lịch đã lưu?',`<p class="copy">${esc(item.title)} sẽ bị xóa khỏi ${account?'bảng riêng trên mọi thiết bị':'trình duyệt này'}.</p>`,button('close','Hủy')+button('confirmDelete','Xóa lịch','btn warn',`data-id="${item.id}"`));},
   confirmDelete:id=>{if(persist(getSaved().filter(item=>String(item.id)!==id))){closeModal();savedPage();}},
   reset:()=>modal('Đặt lại lịch?',`<p class="copy">Bỏ tất cả học phần đang chọn, lớp đã ghim và tùy chọn thời gian. Giữ nguyên nguồn dữ liệu và lịch đã lưu.</p>`,button('close','Hủy')+button('demo','Dùng lịch mẫu')+button('empty','Đặt lại','btn primary')),
   empty:()=>{closeModal();selected=[];pins={};prefs=defaultPrefs();resetStudio();home();compute();},
@@ -173,7 +173,7 @@ document.addEventListener('click',e=>{
   }
   actions[b.dataset.act]?.(b.dataset.id,+b.dataset.index);
 });
-$('week').onchange=e=>{cancelPreview();week=+e.target.value;renderWalkBar();renderCalendar();};
+$('week').onchange=e=>{cancelPreview();week=+e.target.value;renderWalkBar();renderCalendar();queueSync();};
 $('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
 $('modal').addEventListener('click',e=>{
   if(e.target!==$('modal'))return;
@@ -208,3 +208,4 @@ media.addEventListener('change',()=>{if(!manualView&&!fix){view=media.matches?'l
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
 try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
 startPlanner();
+resumeAccount();

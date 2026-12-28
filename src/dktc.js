@@ -87,9 +87,9 @@ function dktcPaste(){
   modal('Nhập bảng lớp ĐKTC',`<p class="copy">Trên <a href="https://e.hust.edu.vn/dktc/" target="_blank" rel="noopener noreferrer">ĐKTC HUST</a>, mở <b>Bước 1 · Chọn lớp</b>. Bôi đen các bảng cần dùng, từ cột số thứ tự đến sĩ số, rồi sao chép và dán bên dưới.</p>
     <label class="formlabel" for="dktcText">Bảng lớp đã sao chép</label>
     <textarea id="dktcText" autofocus spellcheck="false" autocomplete="off" maxlength="3000000" placeholder="Dán bảng bằng Ctrl + V"></textarea>
-    <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. TimeKing xử lý dữ liệu trong trình duyệt.</small>
+    <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. ${account?'Khi nhập, bảng lớp sẽ được đồng bộ vào tài khoản TimeKing.':'TimeKing xử lý dữ liệu trong trình duyệt.'}</small>
     <div id="dktcSummary" role="status"></div>
-    <label class="dktcRemember"><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
+    <label class="dktcRemember" ${account?'hidden':''}><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
     button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Nhập vào lịch</button>');
   let db;
   const area=$('dktcText'),apply=$('loadDktc');
@@ -106,9 +106,9 @@ function dktcPaste(){
   };
   apply.onclick=()=>{
     const save=$('dktcKeep').checked;
-    try{
+    db.registrationSource=Date.now();
+    if(!account)try{
       if(save){
-        db.registrationSource=Date.now();
         sessionStorage.setItem(lastGridKey,JSON.stringify({records:db.dktc.records,id:db.registrationSource}));
       }else sessionStorage.removeItem(lastGridKey);
     }catch{toast('Không thể lưu bản nhập khi tải lại thẻ này.');}

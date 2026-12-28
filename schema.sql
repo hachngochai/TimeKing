@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS boards (
+  owner TEXT PRIMARY KEY NOT NULL,
+  revision INTEGER NOT NULL CHECK (revision > 0),
+  body TEXT NOT NULL CHECK (length(CAST(body AS BLOB)) <= 950000),
+  updated_at INTEGER NOT NULL
+) WITHOUT ROWID;

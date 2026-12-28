@@ -30,7 +30,7 @@
       <button class="help" data-act="help" title="Hướng dẫn"><i data-icon="help"></i><span>Hướng dẫn</span></button>
       <span class="vbar"></span>
       <button class="iconbtn" id="theme" data-act="theme" aria-label="Đổi giao diện" title="Đổi giao diện"></button>
-      <span class="hust"><i data-icon="cap"></i>HUST</span>
+      <button id="account" class="hust" data-act="account"><i data-icon="cap"></i><span id="accountLabel">Đăng nhập</span></button>
     </div>
   </div>
 </header>
@@ -60,6 +60,7 @@
             <i data-icon="upload"></i>
           </button>
           <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
+          <button id="enrollment" class="textbtn" data-act="enrollment"><i data-icon="calendar"></i>Lịch đã đăng ký</button>
           <div id="sourceNote"></div>
         </section>
         <section class="panel chosen">
@@ -123,7 +124,7 @@
   </div>
   <div id="register" hidden></div>
   <div id="library" hidden></div>
-  <footer><span><i data-icon="shield"></i>Dữ liệu của bạn được xử lý trên thiết bị này.</span><button data-act="reset">Đặt lại lịch</button></footer>
+  <footer><span><i data-icon="shield"></i><span id="cloudState" role="status">Chế độ khách · Dữ liệu trên thiết bị này</span></span><button data-act="reset">Đặt lại lịch</button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="between modalHead"><h2 id="modalTitle"></h2><button class="iconbtn" data-act="close" aria-label="Đóng"><i data-icon="x"></i></button></div>

@@ -32,7 +32,21 @@ Trên điện thoại, nhấn **Học phần** để mở danh sách. Trong **Đ
 2. Trên TimeKing, chọn **Soạn lịch → Dán bảng ĐKTC**, dán bảng và kiểm tra số học phần, lớp và buổi trước khi chọn **Nhập vào lịch**. Tùy chọn giữ bản nhập lưu các trường của bảng lớp trong thẻ trình duyệt hiện tại. Tắt tùy chọn khi dùng máy chung.
 3. Bấm **Bảng ĐKTC** để tìm theo mã, tên học phần hoặc ghi chú. Lớp đã đăng ký thành công được ghim nếu xác định được nhóm lớp. Lớp đóng hoặc hết chỗ chỉ dùng để tra cứu, trừ lớp bạn đã đăng ký thành công. Lớp chưa có giờ vẫn được liệt kê và không chiếm ô trên lịch.
 
-Đây là bản chụp dữ liệu lúc sao chép. TimeKing không kết nối với phiên đăng nhập HUST. Muốn cập nhật sĩ số và tình trạng đăng ký, hãy dán lại bảng mới. Dữ liệu cá nhân không được đưa vào mã nguồn trang web.
+Trạng thái và sĩ số phản ánh thời điểm sao chép. Muốn cập nhật toàn bộ nguồn lớp, hãy dán bảng mới. Dữ liệu cá nhân không được đưa vào mã nguồn trang web.
+
+## Lịch đã đăng ký
+
+Mở **Đăng ký nhanh → Lịch đã đăng ký** để xem các lớp thành công trong bảng ĐKTC theo tuần. Lớp chưa có giờ hiện ở mục riêng. Mỗi học phần chỉ tính tín chỉ một lần dù có nhiều lớp kèm. Dấu tự đánh trong Đăng ký nhanh không thay đổi kết quả từ trường.
+
+1. Chọn **Cập nhật từ ĐKTC** và dán bảng ở Bước 1 trên [ĐKTC HUST](https://e.hust.edu.vn/dktc/). Điền kỳ học nếu cần. Không dán thông tin tài khoản, OTP hay mã QR.
+2. Xem các lớp mới, đổi giờ hoặc vắng mặt trong lần nhập này. Mặc định giữ lớp cũ để tránh mất dữ liệu khi chỉ sao chép một phần. Chỉ chọn bỏ lớp vắng mặt sau khi đã kiểm tra đủ bảng và đúng học kỳ. Khi đổi kỳ, cần xác nhận thay lịch.
+3. Nhấn **Cập nhật lịch riêng**. Bản đang soạn giữ nguyên. Có thể đánh dấu các nhóm trùng đủ mã lớp trong Đăng ký nhanh, hoặc chọn **Soạn từ lịch này** để thay nguồn đang soạn bằng các lớp thành công. Hãy lưu phương án cần giữ trước khi thay nguồn.
+
+### Chuyển từ thẻ ĐKTC bằng tiện ích Chrome hoặc Edge
+
+Tiện ích trong thư mục `extension/` là tùy chọn cho máy tính. Tại trang quản lý tiện ích, bật chế độ dành cho nhà phát triển và chọn **Tải tiện ích đã giải nén** rồi chọn thư mục `extension/`. Tải lại [TimeKing](https://hachngochai.github.io/TimeKing/). Mở đúng một thẻ TimeKing trong cùng cửa sổ với ĐKTC.
+
+Tại ĐKTC, mở Bước 1, bỏ bộ lọc, mở các bảng cần lấy và bấm biểu tượng tiện ích. Chọn **Xem trước trên TimeKing** rồi đối chiếu trước khi lưu. Mỗi lần cần làm mới, lặp lại thao tác này. Tiện ích chỉ đọc các hàng thành công đã hiển thị trên trang ĐKTC khi người dùng bấm. Nó không tự đăng nhập, đăng ký lớp, đọc cookie, lưu mã xác thực hoặc chạy đồng bộ nền với HUST. Các hàng chưa tải hoặc chưa hiển thị có thể bị thiếu.
 
 ## Đăng ký nhanh (Fast Register)
 
@@ -43,7 +57,7 @@ Trên điện thoại, nhấn **Học phần** để mở danh sách. Trong **Đ
 5. **Mỗi lần xác nhận đăng ký, nhập OTP 6 số từ Authenticator trực tiếp trên QLĐT.** TimeKing không nhận OTP, truy cập tài khoản hay gửi đăng ký. Dùng **Đối chiếu kết quả** và chỉ tích các môn đã thành công trên QLĐT. Những môn còn lại giữ trạng thái đã chọn để bạn xử lý tiếp.
 6. Nếu lớp đầy, nhấn **Hết chỗ?**, chọn đúng mã hết chỗ rồi chọn **Đổi & ghim** hoặc **Ghi hết chỗ**. TimeKing lọc các nhóm khác theo lịch cả kỳ, chương trình, giờ học và mã bạn báo đầy. Hãy kiểm tra sĩ số thực tế và chọn lại lớp trên QLĐT. Thay đổi lịch trong TimeKing không thay đổi đăng ký trên cổng trường.
 
-Tiến độ do bạn tự đánh dấu, lưu theo nguồn dữ liệu và nhóm mã lớp trong thẻ trình duyệt hiện tại (sessionStorage). Lưu lịch trước khi tải lại trang để có thể mở lại đúng dữ liệu trong thẻ này. Tải lại tệp từ máy tạo một nguồn mới. Đặt lại tiến độ không xóa lịch đã lưu.
+Tiến độ lưu theo nguồn dữ liệu và nhóm mã lớp trong thẻ trình duyệt hiện tại khi dùng khách hoặc trên bảng riêng khi đăng nhập. Tải lại tệp từ máy tạo một nguồn mới. Đặt lại tiến độ không xóa lịch đã lưu hay thay đổi đăng ký trên cổng trường.
 
 ## Đi bộ giữa các tòa
 
@@ -77,16 +91,29 @@ Có thể tham khảo [cấu trúc bảng thời khóa biểu do HUST công bố
 - TimeKing ghép lớp theo mã lớp kèm có trong bảng. Nếu bảng không ghi liên kết, phần mềm không tự suy ra các cặp LT, BT hay TN bắt buộc. Luôn kiểm tra quy định về nhóm, học phần song hành, lớp còn chỗ, học phí và điều kiện đăng ký trên cổng trường.
 - Tìm kiếm theo chiều sâu, duyệt môn ít lựa chọn trước. Giới hạn 45 môn, 80.000 lượt xét và tối đa 60 phương án hiển thị. Khi chạm giới hạn, có thể còn phương án tốt hơn. Có thể ghim thêm lớp để thu hẹp tìm kiếm.
 - Tệp gốc và ảnh được xử lý trên thiết bị. Chế độ quét nhanh dùng mẫu ký tự trên máy. Khi không tìm thấy mã khớp hoặc khi chọn quét kỹ, trình duyệt tải [Tesseract.js](https://github.com/naptha/tesseract.js) cùng dữ liệu tiếng Anh từ jsDelivr và nhận diện tại chỗ. Mã đọc được có thể sai hoặc thiếu.
-- Lịch lưu gồm thông tin các môn và lựa chọn lớp trong localStorage của trình duyệt, không đồng bộ giữa thiết bị. Xóa dữ liệu trang sẽ mất lịch đã lưu. Không đưa tệp hay ảnh cá nhân lên kho mã nguồn.
+- Chế độ khách dùng localStorage cho thư viện và sessionStorage cho lịch ĐKTC, kết quả đã cập nhật và tiến độ trong thẻ. Xóa dữ liệu trang sẽ mất lịch khách. Không đưa tệp hay ảnh cá nhân lên kho mã nguồn.
+- Khi đăng nhập, bảng riêng lưu tên hiển thị, tên bảng, tiến độ, lịch đã đăng ký, lịch đã lưu, tùy chọn và bản đang soạn. Với nguồn ĐKTC, bản đang soạn gồm các dòng lớp đã nhập. Với Excel hoặc CSV, chỉ các học phần đang chọn được giữ khi chuyển thiết bị. Tệp và ảnh gốc không được đưa vào bảng. Tùy chọn sao chép từ khách chỉ có hiệu lực khi tạo bảng mới. Bản khách và thư viện khách vẫn ở máy, cần lưu ý khi dùng máy chung.
+- Thay đổi tự lưu sau khi chỉnh sửa. TimeKing kiểm tra phiên bản khi trở lại thẻ hoặc mỗi phút khi thẻ đang mở. Khi hai thiết bị cùng sửa, tải bản sao JSON nếu muốn giữ nội dung cục bộ rồi mở bản mới. Tệp JSON là bản sao để đối chiếu, chưa hỗ trợ nhập ngược. Không chia sẻ tệp này công khai.
+
+## Cấu hình bảng riêng
+
+Phần khách chạy độc lập. Đăng nhập trên GitHub Pages dùng Firebase Authentication với Google. Worker xác minh ID token qua Google, kiểm tra đúng dự án và dùng UID đã xác thực làm khóa bản ghi D1. Dữ liệu riêng không được gửi tới GitHub. Người quản trị cơ sở dữ liệu có quyền truy cập dữ liệu trong D1.
+
+1. Dùng một dự án Firebase dành cho TimeKing, tạo ứng dụng Web, bật Google trong Authentication và thêm `hachngochai.github.io` vào Authorized domains. Chỉ dùng bốn trường công khai của Web SDK gồm `projectId`, `appId`, `apiKey` và `authDomain` dạng `<projectId>.firebaseapp.com`. Không sử dụng khóa tài khoản dịch vụ.
+2. Dùng `schema.sql` để tạo bảng trên D1 `timeking-boards` nếu chưa có. Gắn cơ sở dữ liệu này với Worker `timeking-api` bằng tên `DB`. Mã Worker nằm trong `worker.mjs`. Tệp `wrangler.toml` đã khai báo binding cho dự án này.
+3. Trong Settings của Worker, thêm biến `FIREBASE_CONFIG` dạng JSON có đúng bốn trường trên. Triển khai Worker và kiểm tra `/v1/health` trả về `{"storage":true,"configured":true}`. Khi thiếu cấu hình, API bảng từ chối yêu cầu và giao diện vẫn dùng được ở chế độ khách.
+4. Mở hai tài khoản Google độc lập trên hai trình duyệt để kiểm tra quyền truy cập, sau đó mở cùng một tài khoản trên hai thiết bị để kiểm tra đồng bộ. Khi đổi miền, cập nhật cả URL trong `src/cloud.js`, nguồn cho phép trong `worker.mjs`, cấu hình Firebase và đích của tiện ích trước khi tạo lại trang.
 
 ## Phát triển
 
-Trang chủ là một tệp HTML độc lập. Mở trực tiếp `index.html` trên Chrome hoặc Edge mới để dùng. Mã nguồn tách theo chức năng trong `src/`. Sau khi sửa mã, dùng Node.js 22 trở lên để tạo lại trang và chạy kiểm thử.
+Trang chủ là một tệp HTML độc lập. Mở trực tiếp `index.html` trên Chrome hoặc Edge mới để dùng chế độ khách. Mã nguồn tách theo chức năng trong `src/`. Dùng Node.js 24 trở lên để chạy đầy đủ bộ kiểm thử với SQLite.
 
 ```sh
 node build.mjs
 node build.mjs --check
 node test/planner.mjs
+node test/sync.mjs
+node test/account.mjs
 ```
 
 Kiểm thử trình duyệt dùng Chrome và Playwright Core.

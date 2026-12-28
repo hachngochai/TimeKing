@@ -8,6 +8,26 @@
 <title>TimeKing · Xếp thời khóa biểu HUST</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%235f51e6'/%3E%3Cpath d='m6 11 7 5 5-9 5 9 7-5-3 13H9Z M10 27H26' fill='white' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
+/* The decoration sits inside its control. Keep the hit target, scrolling
+   and pointer-based timetable gestures on the real control underneath. */
+header,button,.toolbar,.headline,.dayhead,.hours,.midday,.rule,.fixHelp,
+.optionCard,.regHeads,.regTabs,.regControls,.regOtp,.regSide h2,.regSide h3,
+.programRow>span,.modalHead,.formlabel,.daychecks,.campus,footer,#toast,
+.courseIcon,.tile,svg{
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.tile,.courseIcon,.dayhead,.regHeads,.fixHelp{position:relative}
+.tile::after,.courseIcon::after,.dayhead::after,.regHeads::after,.fixHelp::after{
+  content:'';position:absolute;inset:0;user-select:none;-webkit-user-select:none;border-radius:inherit
+}
+button svg,.tile svg,.courseIcon svg,svg[aria-hidden=true],.previewPics img{
+  pointer-events:none;-webkit-user-drag:none
+}
+input,textarea,[contenteditable=true],.regCode b,.dktcRow>div:first-child,
+.regBatchList span,.entry small,.event .classNo,.picker small,.regCourse small{
+  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default
+}
+.editing .event *,.dragging *{user-select:none!important;-webkit-user-select:none!important}
 :root{
   font-family:"Inter","Segoe UI",Arial,sans-serif;color-scheme:light;
   --page:#f6f7fb;--surface:#fff;--ink:#192237;--sub:#667188;--soft:#8791a7;--line:#e3e7ef;--faint:#eef0f5;--tint:#f8f9fc;
@@ -652,7 +672,31 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .regCourse{font-size:.9rem}
 }
 
-#dktcPaste{grid-column:1/-1;justify-self:start;min-height:26px}
+#dktcPaste,#enrollment{display:flex;justify-self:start;min-height:30px;grid-column:1/-1}
+#account{max-width:145px}
+#accountLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profileStrip{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 16px;background:var(--surface);padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.profileStrip .textbtn{max-width:100%;overflow-wrap:anywhere}
+.profileStrip small{margin-right:auto;flex:1 1 160px}
+#modalBody .profileStrip{border:none;margin:10px 0 0;padding:0}
+#enrollWeek{width:auto;max-width:46%}
+#enrollText{min-height:110px}
+#enrollPreview,#enrollAgenda{margin:12px 0}
+#enrollPreview h3,#enrollAgenda h3{color:var(--accent);background:var(--light);padding:8px 10px;border-radius:8px;font-size:.86rem;margin-top:10px}
+.enrolled{display:grid;gap:12px;grid-template-columns:105px minmax(0,1fr);padding:12px 6px;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere;user-select:text}
+.enrolled+.enrolled{border-top:1px solid var(--faint)}
+.enrolled b{font-variant-numeric:tabular-nums;color:var(--green);font-size:.84rem}
+.enrolled small{margin-top:3px}
+@media(max-width:1060px){#account{max-width:112px}.topright{gap:8px}}
+@media(max-width:710px){
+  #enrollment,#dktcPaste{grid-column:auto;font-size:.81rem}
+  #account svg{display:none}
+  .profileStrip{padding:12px;gap:12px}
+  .profileStrip small{flex-basis:100%;order:3}
+  .profileStrip .btn{width:100%;order:4}
+  .enrolled{grid-template-columns:1fr;gap:1px}
+}
+@media(max-width:380px){#account{max-width:85px}.topright{gap:2px}.topright .help{display:none}}
 #dktcBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:11px var(--edge);border-top:1px solid var(--faint);background:var(--light)}
 #dktcSummary{font-size:.875rem;line-height:1.5;color:var(--sub);margin-top:9px}
 #dktcText{margin-bottom:8px;min-height:132px}
@@ -707,7 +751,7 @@ dialog:has(#dktcView){width:min(860px,95vw)}
       <button class="help" data-act="help" title="Hướng dẫn"><i data-icon="help"></i><span>Hướng dẫn</span></button>
       <span class="vbar"></span>
       <button class="iconbtn" id="theme" data-act="theme" aria-label="Đổi giao diện" title="Đổi giao diện"></button>
-      <span class="hust"><i data-icon="cap"></i>HUST</span>
+      <button id="account" class="hust" data-act="account"><i data-icon="cap"></i><span id="accountLabel">Đăng nhập</span></button>
     </div>
   </div>
 </header>
@@ -737,6 +781,7 @@ dialog:has(#dktcView){width:min(860px,95vw)}
             <i data-icon="upload"></i>
           </button>
           <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
+          <button id="enrollment" class="textbtn" data-act="enrollment"><i data-icon="calendar"></i>Lịch đã đăng ký</button>
           <div id="sourceNote"></div>
         </section>
         <section class="panel chosen">
@@ -800,7 +845,7 @@ dialog:has(#dktcView){width:min(860px,95vw)}
   </div>
   <div id="register" hidden></div>
   <div id="library" hidden></div>
-  <footer><span><i data-icon="shield"></i>Dữ liệu của bạn được xử lý trên thiết bị này.</span><button data-act="reset">Đặt lại lịch</button></footer>
+  <footer><span><i data-icon="shield"></i><span id="cloudState" role="status">Chế độ khách · Dữ liệu trên thiết bị này</span></span><button data-act="reset">Đặt lại lịch</button></footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle">
   <div class="between modalHead"><h2 id="modalTitle"></h2><button class="iconbtn" data-act="close" aria-label="Đóng"><i data-icon="x"></i></button></div>
@@ -1702,9 +1747,11 @@ const sessions=()=>chosenPlan().flatMap(o=>o.meetings).filter(m=>!week||!m.weeks
 const byCode=code=>database.courses.get(code);
 const savedKey='timeking:plans:v1';
 function getSaved(){
+  if(account)return structuredClone(account.saved);
   try{return JSON.parse(localStorage.getItem(savedKey)||'[]');}catch{return [];}
 }
 function persist(items){
+  if(account){account.saved=structuredClone(items);queueSync();return true;}
   try{localStorage.setItem(savedKey,JSON.stringify(items));return true;}
   catch{alert('Không lưu được vào trình duyệt. Hãy xuất CSV hoặc xóa bớt lịch cũ.');return false;}
 }
@@ -1735,7 +1782,7 @@ function showPage(page){
 }
 function home(){showPage('editor');}
 function setSource(db,name,isDemo=false){
-  if(!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
+  if(!account&&!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
   buildingCache.clear();
   database=db;filename=name;sample=isDemo;database.session=Date.now();
   prefs=defaultPrefs();pins={};week=0;
@@ -1812,6 +1859,7 @@ function render(){
   $('week').value=week;
   renderWalkBar();
   renderCalendar();
+  if(!fix)queueSync();
 }
 function emptyBlock(title,detail,action,label){
   return `<div class="empty">${icon('calendar',42)}<h2>${esc(title)}</h2><p>${esc(detail)}</p>${button(action,label,'btn primary')}</div>`;
@@ -2708,7 +2756,7 @@ function openRegistration(){
       if(o.registered)registration.marks[regKey(o)]='done';
     }
     try{
-      const saved=JSON.parse(sessionStorage.getItem(regStoreKey()));
+      const saved=account?account.progress[registrationId]:JSON.parse(sessionStorage.getItem(regStoreKey()));
       if(saved?.marks&&saved.full&&Array.isArray(saved.stars)&&typeof saved.opens==='string')registration=saved;
     }catch{}
   }
@@ -2717,7 +2765,8 @@ function openRegistration(){
   renderRegistration();
 }
 function refreshRegistration(){
-  try{sessionStorage.setItem(regStoreKey(),JSON.stringify(registration));}catch{}
+  if(account){account.progress[registrationId]=registration;queueSync();}
+  else try{sessionStorage.setItem(regStoreKey(),JSON.stringify(registration));}catch{}
   renderRegistration();
 }
 function stopCountdown(){clearInterval(registrationTimer);}
@@ -2778,7 +2827,7 @@ function renderRegistration(){
   const pending=rows.length-done-ready.length;
   const remaining=rows.filter(r=>r.status==='todo').length;
   if(!rows.length){
-    root.innerHTML=emptyBlock('Chưa có lớp để đăng ký','Hãy chọn một phương án trong Soạn lịch hoặc mở lịch đã lưu.','home','Soạn lịch')+
+    root.innerHTML=profileStrip()+emptyBlock('Chưa có lớp để đăng ký','Hãy chọn một phương án trong Soạn lịch hoặc mở lịch đã lưu.','home','Soạn lịch')+
       (database.dktc?button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp'):'');
     return;
   }
@@ -2797,6 +2846,7 @@ function renderRegistration(){
   </section>
   ${sample||missing.length?`<div class="regNote">${sample?'Mã lớp mẫu chỉ để thử. Hãy tải tệp học kỳ trước khi đăng ký. ':''}${missing.length?'Chưa xếp '+missing.join(', ')+'. ':''}${button('home','Về soạn lịch','textbtn')}</div>`:''}
   ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} Trạng thái khi nhập bảng. Kiểm tra lại trên cổng trường trước khi gửi.</div>`:''}
+  ${profileStrip()}
   <div class="regGrid">
     <section class="panel regList">
       <div class="regTabs" role="group" aria-label="Lọc tiến độ">
@@ -2816,7 +2866,7 @@ function renderRegistration(){
       ${remaining>1&&(regFilter==='all'||regFilter==='todo')?button('regStageAll',icon('layers',16)+'Đánh dấu '+remaining+' môn'+(ready.length?' còn lại':''),'btn regStageAll'):''}
       <div class="regOtp">${icon('shield',20)}<div><strong>Mỗi lần xác nhận cần OTP 6 số</strong><p>Kiểm tra cả nhóm rồi nhập mã từ Authenticator trực tiếp trên QLĐT.</p></div></div>
       ${button('regReview',icon('check',17)+'Đối chiếu kết quả','btn primary',ready.length?'':'disabled')}
-      <small>Tiến độ do bạn tự cập nhật trong thẻ này sau khi xem kết quả trên QLĐT.</small>
+      <small>Tiến độ tự đánh dấu${account?' trong bảng riêng':' trong thẻ này'}. Dùng Lịch đã đăng ký để kiểm tra kết quả từ ĐKTC.</small>
       ${button('regReset','Đặt lại tiến độ','textbtn')}
     </section>
   </div>`;
@@ -3020,9 +3070,9 @@ function dktcPaste(){
   modal('Nhập bảng lớp ĐKTC',`<p class="copy">Trên <a href="https://e.hust.edu.vn/dktc/" target="_blank" rel="noopener noreferrer">ĐKTC HUST</a>, mở <b>Bước 1 · Chọn lớp</b>. Bôi đen các bảng cần dùng, từ cột số thứ tự đến sĩ số, rồi sao chép và dán bên dưới.</p>
     <label class="formlabel" for="dktcText">Bảng lớp đã sao chép</label>
     <textarea id="dktcText" autofocus spellcheck="false" autocomplete="off" maxlength="3000000" placeholder="Dán bảng bằng Ctrl + V"></textarea>
-    <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. TimeKing xử lý dữ liệu trong trình duyệt.</small>
+    <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. ${account?'Khi nhập, bảng lớp sẽ được đồng bộ vào tài khoản TimeKing.':'TimeKing xử lý dữ liệu trong trình duyệt.'}</small>
     <div id="dktcSummary" role="status"></div>
-    <label class="dktcRemember"><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
+    <label class="dktcRemember" ${account?'hidden':''}><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
     button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Nhập vào lịch</button>');
   let db;
   const area=$('dktcText'),apply=$('loadDktc');
@@ -3039,9 +3089,9 @@ function dktcPaste(){
   };
   apply.onclick=()=>{
     const save=$('dktcKeep').checked;
-    try{
+    db.registrationSource=Date.now();
+    if(!account)try{
       if(save){
-        db.registrationSource=Date.now();
         sessionStorage.setItem(lastGridKey,JSON.stringify({records:db.dktc.records,id:db.registrationSource}));
       }else sessionStorage.removeItem(lastGridKey);
     }catch{toast('Không thể lưu bản nhập khi tải lại thẻ này.');}
@@ -3108,6 +3158,442 @@ const dktcActions={
 };
 
 'use strict';
+// This snapshot is independent of tentative choices, pins and manual checkmarks.
+const enrollmentKey='timeking:confirmed:v1';
+let confirmed=null;
+function confirmedRows(records){
+  return records.filter(r=>r.success).map(({id,code,title,kind,link,credits,meetings})=>
+    ({id,code,title,kind,link,credits,meetings,success:true,note:'',result:'Thành công',status:'',seats:'',closed:false,full:false}));
+}
+function enrollmentDiff(previous,records,replace=false){
+  const id=r=>r.code+'-'+r.id;
+  const before=new Map(previous.map(r=>[id(r),r]));
+  const incoming=confirmedRows(records);
+  const keys=new Set(incoming.map(id));
+  const added=incoming.filter(r=>!before.has(id(r)));
+  const changed=incoming.filter(r=>before.has(id(r))&&JSON.stringify(before.get(id(r)))!==JSON.stringify(r));
+  const absent=previous.filter(r=>!keys.has(id(r)));
+  const rows=replace?incoming:[...incoming,...absent];
+  const courses=new Map(rows.map(r=>[r.code,r.credits]));
+  return {added,changed,absent,rows,credits:[...courses.values()].reduce((s,c)=>s+c,0),count:courses.size};
+}
+function currentEnrollment(){
+  return confirmed||{rows:confirmedRows(database.dktc?.records||[]),term:'',at:0};
+}
+function enrollmentList(rows,w=0){
+  const timed=rows.flatMap(r=>r.meetings.map(m=>({r,m})))
+    .filter(({m})=>!w||!weeksOf(m.raw).length||weeksOf(m.raw).includes(w))
+    .sort((a,b)=>a.m.day-b.m.day||a.m.start-b.m.start);
+  const item=({r,m})=>`<div class="enrolled"><b>${m?clock(m.start)+'–'+clock(m.end):'Chưa xếp giờ'}</b>
+    <div><strong>${esc(r.code)} · ${esc(r.title)}</strong>
+    <small>Lớp ${esc(r.id)} · ${esc(r.kind)}${m?' · '+esc(m.room||'Chưa rõ phòng')+' · Tuần '+esc(m.raw||'chưa rõ'):''}</small></div></div>`;
+  const unscheduled=rows.filter(r=>!r.meetings.length);
+  return timed.map((pair,i)=>(timed[i-1]?.m.day!==pair.m.day?'<h3>'+dayName(pair.m.day)+'</h3>':'')+item(pair)).join('')+
+    (w&&!timed.length?'<p class="copy">Tuần này chưa có buổi học xác định.</p>':'')+
+    (unscheduled.length?'<h3>Chưa có giờ học</h3>'+unscheduled.map(r=>item({r})).join(''):'');
+}
+function showEnrollment(){
+  const {rows,term,at}=currentEnrollment();
+  const {credits,count}=enrollmentDiff([],rows);
+  const weeks=[...new Set(rows.flatMap(r=>r.meetings.flatMap(m=>weeksOf(m.raw))))].sort((a,b)=>a-b);
+  const matching=sample?[]:chosenPlan().filter(o=>o.ids.length&&o.ids.every(id=>rows.some(r=>r.code===o.code&&r.id===id)));
+  modal('Lịch đã đăng ký',rows.length?`<div id="enrollView">
+    <div class="between"><strong>${count} học phần · ${credits} tín chỉ</strong><select id="enrollWeek" aria-label="Lọc tuần đã đăng ký" class="field"><option value="0">Cả học kỳ</option>
+    ${weeks.map(n=>`<option value="${n}">Tuần ${n}</option>`).join('')}</select></div>
+    <small>${term?'Kỳ '+esc(term)+' · ':''}${at?'Cập nhật '+new Date(at).toLocaleString('vi-VN'):'Theo bảng ĐKTC đang mở'} · Chỉ tính lớp thành công</small>
+    <div id="enrollAgenda">${enrollmentList(rows)}</div>
+    ${matching.length?`<button class="textbtn" id="enrollMark">Đánh dấu đã đăng ký cho ${matching.length} học phần trùng mã lớp</button>`:''}
+    </div>`:`<p class="copy">Lịch này chỉ hiển thị các lớp đã đăng ký thành công trên ĐKTC. Bạn có thể kiểm tra lịch theo tuần mà vẫn giữ phương án đang soạn.</p>`,
+    button('close','Đóng')+(rows.length?'<button class="btn" id="enrollPlan">Soạn từ lịch này</button>':'')+button('syncEnrollment','Cập nhật từ ĐKTC','btn primary'));
+  if(!rows.length)return;
+  $('enrollWeek').onchange=e=>$('enrollAgenda').innerHTML=enrollmentList(rows,+e.target.value);
+  if(matching.length)$('enrollMark').onclick=()=>{
+    closeModal();openRegistration();
+    for(const o of matching)registration.marks[regKey(o)]='done';
+    refreshRegistration();toast('Đã cập nhật các nhóm khớp đủ mã lớp.');
+  };
+  $('enrollPlan').onclick=()=>{
+    const db=dktcCatalog(rows);
+    if(Object.keys(db.dktc.locked).length!==count){
+      toast('Chưa xác định đủ nhóm lớp kèm. Hãy nhập bảng đầy đủ.');return;
+    }
+    modal('Soạn từ lịch đã đăng ký?',`<p class="copy">Thay bản đang soạn bằng ${count} học phần đã đăng ký. Nguồn mới chỉ có các lớp này. Lịch đã lưu vẫn được giữ nguyên.</p>`,
+      button('enrollment','Quay lại')+'<button class="btn primary" id="startEnrolled">Thay bản đang soạn</button>');
+    $('startEnrolled').onclick=()=>{
+      db.registrationSource=Date.now();
+      if(!account)try{sessionStorage.setItem(lastGridKey,JSON.stringify({records:rows,id:db.registrationSource}));}catch{}
+      closeModal();openDktc(db);
+    };
+  };
+}
+function syncEnrollment(text='',semester=''){
+  const previous=currentEnrollment();
+  modal('Cập nhật từ ĐKTC',`<p class="copy">Mở <a href="https://e.hust.edu.vn/dktc/" target="_blank" rel="noopener noreferrer">ĐKTC HUST</a> → Bước 1. Sao chép các bảng từ số thứ tự đến sĩ số rồi dán bên dưới. Chỉ các dòng thành công được đưa vào lịch riêng.</p>
+    <label class="formlabel" for="enrollTerm">Học kỳ (nếu có)</label><input id="enrollTerm" type="text" inputmode="numeric" maxlength="5" placeholder="Mã học kỳ 5 chữ số">
+    <label class="formlabel" for="enrollText">Bảng lớp ĐKTC</label>
+    <textarea id="enrollText" spellcheck="false" maxlength="3000000" autofocus placeholder="Ctrl + V để dán bảng lớp"></textarea>
+    <small>Không dán mã OTP, mật khẩu hoặc thông tin tài khoản. ${account?'Khi xác nhận, lịch sẽ đồng bộ vào bảng riêng của bạn.':'Lịch được giữ trong thẻ này.'}</small>
+    <div id="enrollPreview" aria-live="polite"></div>
+    <label class="dktcRemember" id="replaceLabel" hidden><input type="checkbox" id="replaceEnroll">Tôi đã sao chép đủ bảng, bỏ những lớp không còn trong kết quả mới</label>`,
+    button('enrollment','Quay lại')+'<button class="btn primary" id="applyEnroll" disabled>Cập nhật lịch riêng</button>');
+  const input=$('enrollText'),term=$('enrollTerm'),apply=$('applyEnroll'),summary=$('enrollPreview'),replace=$('replaceEnroll');
+  let next;
+  const update=()=>{
+    apply.disabled=true;$('replaceLabel').hidden=true;summary.replaceChildren();
+    if(!input.value.trim())return;
+    try{
+      if(term.value&&!/^\d{5}$/.test(term.value))throw Error('Hãy dùng mã kỳ gồm 5 chữ số.');
+      const records=readDktcGrid(input.value);
+      const different=previous.term&&term.value&&previous.term!==term.value;
+      const diff=enrollmentDiff(previous.rows,records,replace.checked);
+      const {added,changed,absent,rows,count,credits}=diff;
+      if(!records.some(r=>r.success)&&!previous.rows.length)throw Error('Chưa thấy lớp nào có trạng thái thành công.');
+      $('replaceLabel').hidden=!absent.length&&!different;
+      const list=items=>items.map(r=>esc(r.code+' · '+r.id)).join(', ');
+      summary.innerHTML=`<div class="notice"><b>${count} học phần · ${credits} tín chỉ</b>
+        <br>${records.filter(r=>r.success).length}/${records.length} lớp thành công · Thêm ${added.length} · Thay đổi ${changed.length}
+        ${added.length?'<br>Thêm '+list(added):''}${changed.length?'<br>Đổi thông tin '+list(changed):''}
+        ${absent.length?'<br>'+(replace.checked?'Sẽ bỏ ':'Giữ lớp cũ chưa thấy trong lần này ')+list(absent):''}
+        ${different?'<br>Khác học kỳ. Chỉ thay lịch khi đã kiểm tra đầy đủ.':''}</div>`+enrollmentList(rows);
+      if(different&&!replace.checked)return;
+      next={rows,term:term.value||previous.term};apply.disabled=false;
+    }catch(e){summary.textContent=e.message;}
+  };
+  term.value=semester||previous.term;input.value=text;
+  input.oninput=term.oninput=()=>{replace.checked=false;update();};
+  replace.onchange=update;
+  apply.onclick=()=>{
+    confirmed={...next,at:Date.now()};
+    if(account)queueSync();
+    else try{sessionStorage.setItem(enrollmentKey,JSON.stringify(confirmed));}catch{toast('Không thể giữ lịch khi tải lại trang.');}
+    showEnrollment();
+  };
+  update();
+}
+try{
+  const cached=JSON.parse(sessionStorage.getItem(enrollmentKey));
+  if(Array.isArray(cached?.rows))confirmed=cached;
+}catch{}
+// An optional, user-initiated browser action can prefill the preview. It
+// cannot commit a change or read anything from the TimeKing workspace.
+window.addEventListener('message',event=>{
+  const data=event.data;
+  if(event.source!==window||event.origin!==location.origin||location.origin!=='https://hachngochai.github.io'||
+    data?.type!=='timeking:preview-enrollment'||typeof data.text!=='string'||data.text.length>3000000||
+    typeof data.term!=='string'||!/^(\d{5})?$/.test(data.term))return;
+  if($('modal').open||processing||fix||accountBusy){toast('Đóng hộp thoại hoặc kết thúc chỉnh sửa rồi gửi lại bảng lớp.');return;}
+  syncEnrollment(data.text,data.term);
+});
+
+'use strict';
+const boardEndpoint='https://timeking-api.kiostore.workers.dev/v1';
+function encodeBoard(value){
+  const json=JSON.stringify(value);
+  if(new TextEncoder().encode(json).length>950000)throw Error('board-size');
+  return json;
+}
+function readBoard(doc){
+  if(doc?.revision===0&&doc.body===null)return null;
+  if(!Number.isSafeInteger(doc?.revision)||doc.revision<1)throw Error('board-format');
+  const value=JSON.parse(doc.body);
+  if(value?.schema!==1||!Array.isArray(value.saved)||!value.progress||!value.workspace||
+    typeof value.name!=='string'||typeof value.title!=='string')throw Error('board-format');
+  return value;
+}
+function cloudDriver(auth,user){
+  const check=()=>{if(!user.uid||auth.currentUser?.uid!==user.uid)throw Error('board-session');};
+  async function query(update,since){
+    check();
+    const token=await user.getIdToken();
+    check();
+    const response=await fetch(boardEndpoint+'/board'+(since?'?since='+since:''),{
+      method:update?'PUT':'GET',redirect:'error',cache:'no-store',credentials:'omit',
+      headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+      body:update?JSON.stringify(update):undefined,signal:AbortSignal.timeout(18000)
+    });
+    const result=await response.json();
+    check();
+    if(!response.ok)throw Error(result.error||'board-unavailable');
+    return result;
+  }
+  return {load:since=>query(undefined,since),save:(body,revision)=>query({body,revision})};
+}
+let firebaseReady;
+async function prepareGoogle(){
+  if(firebaseReady)return firebaseReady;
+  firebaseReady=(async()=>{
+    if(location.origin!=='https://hachngochai.github.io')throw Error('board-local');
+    let config;
+    try{
+      const response=await fetch(boardEndpoint+'/config',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(9000)});
+      if(!response.ok)throw Error();
+      config=await response.json();
+    }catch{throw Error('board-config');}
+    const {apiKey,authDomain,projectId,appId}=config;
+    if(!apiKey||!appId||!projectId||authDomain!==projectId+'.firebaseapp.com')throw Error('board-config');
+    const cdn='https://www.gstatic.com/firebasejs/12.6.0/';
+    const [app,login]=await Promise.all(['firebase-app','firebase-auth'].map(m=>import(cdn+m+'.js')));
+    const instance=app.getApps().find(a=>a.name==='timeking')||
+      app.initializeApp({apiKey,authDomain,projectId,appId},'timeking');
+    const auth=login.getAuth(instance);
+    await login.setPersistence(auth,login.browserSessionPersistence);
+    await auth.authStateReady();
+    return {
+      user:()=>auth.currentUser,
+      async signIn(){
+        const provider=new login.GoogleAuthProvider();
+        provider.setCustomParameters({prompt:'select_account'});
+        const result=await login.signInWithPopup(auth,provider);
+        return result.user;
+      },
+      signOut:()=>login.signOut(auth),
+      watch:cb=>login.onAuthStateChanged(auth,cb),
+      driver:user=>cloudDriver(auth,user)
+    };
+  })();
+  try{return await firebaseReady;}catch(e){firebaseReady=null;throw e;}
+}
+
+'use strict';
+const resumeKey='timeking:member:v1';
+let account=null,accountBusy=false,cloud=null,restoring=false;
+function profileStrip(){
+  return `<div class="profileStrip">
+    ${button('account',icon('cap',18)+esc(account?account.title:'Bảng cá nhân'),'textbtn')}
+    <small id="regCloud">${esc(account?$('cloudState').textContent:'Đăng nhập để đồng bộ giữa các thiết bị')}</small>
+    ${button('enrollment',icon('calendar',16)+'Lịch đã đăng ký','textbtn')}
+    ${button('syncEnrollment','Cập nhật từ ĐKTC','btn')}</div>`;
+}
+function setCloudState(message){
+  for(const id of ['cloudState','regCloud','profileStatus'])if($(id))$(id).textContent=message;
+  $('account').title=message;
+  $('accountLabel').textContent=account?(cloud.error?'Chưa đồng bộ':account.name):'Đăng nhập';
+}
+function boardMessage(error){
+  return ({
+    'board-config':'Đăng nhập Google đang chờ kết nối Firebase và Cloudflare. Bạn vẫn có thể dùng chế độ khách.',
+    'board-local':'Mở TimeKing trên GitHub Pages để đăng nhập Google.',
+    'board-conflict':'Có bản mới trên thiết bị khác. Tải xuống bản đang sửa trước khi mở bản mới.',
+    'board-session':'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.',
+    'board-size':'Bảng vượt 950 KB. Hãy giảm số lớp hoặc lịch đã lưu rồi thử lại.',
+    'board-format':'Chưa đọc được định dạng bảng này.',
+    'auth/popup-closed-by-user':'Bạn đã đóng cửa sổ Google.',
+    'auth/popup-blocked':'Hãy cho phép mở cửa sổ đăng nhập Google rồi thử lại.',
+    'auth/unauthorized-domain':'Tên miền TimeKing chưa được phép đăng nhập trong Firebase.'
+  })[error.code||error.message]||'Chưa thể đồng bộ. Kiểm tra kết nối rồi thử lại.';
+}
+function snapshotWorkspace(){
+  return {filename,sample,session:database.session,source:registrationSource(),selected,pins,prefs,
+    mode,filled,week,active:labelsOf(chosenPlan()),dark:document.documentElement.classList.contains('dark'),
+    records:database.dktc?.records,selection:sample||database.dktc?undefined:selected.map(byCode)};
+}
+function snapshotBoard(){
+  return {schema:1,name:account.name,title:account.title,workspace:snapshotWorkspace(),
+    saved:account.saved,progress:account.progress,confirmed};
+}
+function loadWorkspace(w){
+  const db=w.sample?catalog([demoRows]):w.records?dktcCatalog(w.records):{
+    courses:new Map(w.selection.map(c=>[c.code,c])),validRows:w.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,
+    issues:[],skippedSheets:0,unknownWeeks:0
+  };
+  if(!Array.isArray(w.selected)||w.selected.some(code=>!db.courses.has(code)||!/^[A-Z]{1,8}\d[A-Z\d]{1,12}$/.test(code)))throw Error('board-format');
+  database=db;sample=!!w.sample;filename=w.filename;database.session=w.session;database.registrationSource=w.source;
+  pins=w.pins;selected=w.selected;prefs={...defaultPrefs(),...w.prefs};
+  renderTheme(!!w.dark);resetStudio(w.mode);filled=w.filled;compute(w.active,w.week);
+}
+function adoptBoard(value,doc,openRegister){
+  restoring=true;
+  try{
+    stopCountdown();clearTimeout(hoverTimer);buildingCache.clear();scanSession++;
+    pendingImages=[];pendingCodes=new Set();pendingImport=null;pairNext=false;draggingOption=null;
+    registration=null;registrationId=null;
+    for(const id of ['register','library','toast'])$(id).replaceChildren();
+    account=value;confirmed=value.confirmed||null;
+    loadWorkspace(value.workspace);
+    if(openRegister)openRegistration();else home();
+    cloud.revision=doc.revision;cloud.last=encodeBoard(snapshotBoard());
+    cloud.error='';cloud.dirty=false;
+    setCloudState('Đã đồng bộ · '+new Date(doc.updatedAt).toLocaleString('vi-VN'));
+  }finally{restoring=false;}
+}
+function queueSync(){
+  const state=cloud;
+  if(!state||!account||restoring||fix)return;
+  clearTimeout(state.timer);
+  state.dirty=true;
+  if(!state.error)setCloudState('Đang chờ lưu…');
+  state.timer=setTimeout(()=>saveBoard(state),700);
+}
+function saveBoard(state){
+  if(state!==cloud||!state||!state.dirty||state.error==='board-conflict'||fix)return;
+  if(state.saving)return state.saving;
+  clearTimeout(state.timer);
+  state.saving=(async()=>{
+    while(state===cloud&&state.dirty&&!fix){
+      const body=encodeBoard(snapshotBoard());
+      state.dirty=false;
+      if(body!==state.last){
+        setCloudState('Đang đồng bộ…');
+        const saved=await state.driver.save(body,state.revision);
+        if(state!==cloud)return;
+        state.revision=saved.revision;state.last=body;
+      }
+      state.error='';setCloudState('Đã đồng bộ · '+new Date().toLocaleTimeString('vi-VN'));
+    }
+  })().catch(e=>{
+    if(state!==cloud)return;
+    state.dirty=true;state.error=e.message||'offline';setCloudState(boardMessage(e));toast(boardMessage(e));
+  }).finally(()=>{state.saving=null;});
+  return state.saving;
+}
+async function checkBoard(force=false){
+  const state=cloud;
+  if(!state||accountBusy||state.checking||state.saving||fix||processing||preview||draggingOption)return;
+  if(!force&&($('modal').open||state.dirty||document.hidden||Date.now()-state.checked<10000))return;
+  state.checking=true;state.checked=Date.now();
+  try{
+    const doc=await state.driver.load(state.revision);
+    if(state!==cloud||state.dirty||state.saving||fix||processing||preview||draggingOption||accountBusy||$('modal').open)return;
+    if(doc.revision>state.revision){
+      adoptBoard(readBoard(doc),doc,!$('register').hidden);
+      toast('Đã cập nhật từ thiết bị khác.');
+    }else if(doc.revision===state.revision){
+      state.error='';setCloudState('Đã đồng bộ · '+new Date().toLocaleTimeString('vi-VN'));
+    }
+  }catch(e){
+    if(state===cloud){state.error=e.message;setCloudState(boardMessage(e));}
+  }finally{state.checking=false;}
+}
+function setBusy(value){
+  accountBusy=value;
+  for(const tag of ['header','main'])document.querySelector(tag).inert=value;
+}
+async function connectAccount(auth,resume,copyGuest=false){
+  if(accountBusy||account||processing||fix)return;
+  const openRegister=!$('register').hidden;
+  setBusy(true);
+  try{
+    const user=resume?auth.user():await auth.signIn();
+    if(!user)throw Error('board-session');
+    const driver=auth.driver(user);
+    let doc=await driver.load(),value=readBoard(doc);
+    const existing=!!value;
+    if(!existing){
+      const progress={};
+      if(copyGuest){
+        const id=registrationSource();
+        if(registration&&registrationId===id)progress[id]=registration;
+        else try{const old=JSON.parse(sessionStorage.getItem('timeking:register:v1:'+id));if(old)progress[id]=old;}catch{}
+      }
+      const workspace=copyGuest?snapshotWorkspace():{sample:true,filename:'Lịch mẫu',selected:[],source:'demo',
+        session:Date.now(),prefs:defaultPrefs(),pins:{},mode:'auto',week:0,active:{},filled:false,dark:false};
+      value={schema:1,name:(user.displayName||'Của tôi').slice(0,40),title:'Bảng của tôi',workspace,
+        progress,saved:[],confirmed:copyGuest?confirmed:null};
+      doc=await driver.save(encodeBoard(value),0);
+    }
+    if(auth.user()?.uid!==user.uid)throw Error('board-session');
+    cloud={auth,driver,revision:0,checked:Date.now()};
+    closeModal();adoptBoard(value,doc,openRegister);
+    try{sessionStorage.setItem(resumeKey,'1');}catch{}
+    cloud.unsubscribe=auth.watch(next=>{if(next?.uid!==user.uid)leaveAccount();});
+    if(existing&&copyGuest)toast('Đã mở bảng có sẵn. Bản khách vẫn ở thiết bị này.');
+  }catch(e){
+    if(cloud){cloud=null;account=null;location.reload();return;}
+    if(resume&&e.message==='board-session')try{sessionStorage.removeItem(resumeKey);}catch{}
+    const message=boardMessage(e);
+    if($('loginMessage'))$('loginMessage').textContent=message;
+    else toast(message);
+  }finally{setBusy(false);}
+}
+function leaveAccount(){
+  clearTimeout(cloud?.timer);cloud?.unsubscribe?.();
+  cloud=null;account=null;
+  try{sessionStorage.removeItem(resumeKey);}catch{}
+  document.body.replaceChildren();location.reload();
+}
+async function signOutAccount(discard=false){
+  if(!cloud||accountBusy)return;
+  setBusy(true);
+  try{
+    if(!discard)await saveBoard(cloud);
+    if(!discard&&(cloud.dirty||cloud.saving)){
+      modal('Còn thay đổi chưa lưu',`<p class="copy">Đăng xuất ngay sẽ bỏ phần chưa đồng bộ trên máy này. Bạn có thể tải bản sao trước khi thoát.</p>`,
+        button('close','Ở lại')+button('boardBackup','Tải bản sao')+button('discardLogout','Bỏ thay đổi và thoát','btn warn'));
+      return;
+    }
+    const state=cloud;
+    await state.auth.signOut();
+    if(state===cloud)leaveAccount();
+  }catch{toast('Chưa đăng xuất được. Vui lòng thử lại.');}
+  finally{if(cloud)setBusy(false);}
+}
+async function accountDialog(){
+  if(processing||accountBusy)return;
+  if(fix)finishFix();
+  if(account){
+    modal('Bảng cá nhân',`<small>${esc(cloud.auth.user()?.email||'Google')}</small>
+      <label class="formlabel" for="accountName">Tên hiển thị</label>
+      <input type="text" id="accountName" maxlength="40" value="${esc(account.name)}">
+      <label class="formlabel" for="boardTitle">Tên bảng đăng ký</label>
+      <input type="text" id="boardTitle" maxlength="70" value="${esc(account.title)}">
+      <p class="notice" id="profileStatus" role="status">${esc($('cloudState').textContent)}</p>
+      <div class="profileStrip">${button('boardBackup','Tải bản sao','textbtn')}
+      ${button('checkBoard',cloud.error==='board-conflict'?'Mở bản mới':'Đồng bộ ngay','textbtn')}</div>`,
+      button('logout','Đăng xuất')+button('saveProfile','Lưu thay đổi','btn primary'));
+    return;
+  }
+  const id=modal('Bảng cá nhân',`<p class="copy">Đăng nhập Google để đồng bộ lịch, lớp đã nhập, tùy chọn và tiến độ đăng ký giữa các thiết bị. Firebase xác thực tài khoản, Cloudflare lưu bảng riêng. Phiên này chỉ dùng cho TimeKing.</p>
+    <label class="dktcRemember"><input type="checkbox" id="copyGuest">Sao chép lịch đang mở, lịch đã đăng ký và tiến độ vào tài khoản nếu chưa có bảng</label>
+    <small>Bản khách vẫn ở máy này. Tệp gốc, ảnh, thư viện khách và thông tin đăng nhập HUST không được gửi.</small>
+    <div class="notice" id="loginMessage" role="status">Đang kiểm tra kết nối…</div>`,
+    button('close','Tiếp tục dùng khách')+'<button id="googleLogin" class="btn primary" disabled>Đăng nhập Google</button>');
+  try{
+    const auth=await prepareGoogle();
+    if(id!==dialogId)return;
+    $('loginMessage').textContent='Chọn tài khoản trong cửa sổ Google.';
+    const login=$('googleLogin');login.disabled=false;
+    login.onclick=async()=>{
+      login.disabled=true;
+      try{await connectAccount(auth,false,$('copyGuest').checked);}finally{login.disabled=false;}
+    };
+  }catch(e){if(id===dialogId)$('loginMessage').textContent=boardMessage(e);}
+}
+async function resumeAccount(){
+  try{if(!sessionStorage.getItem(resumeKey))return;}catch{return;}
+  setBusy(true);
+  try{
+    const auth=await prepareGoogle();setBusy(false);
+    await connectAccount(auth,true);
+  }catch(e){toast(boardMessage(e));}finally{if(document.body.childElementCount)setBusy(false);}
+}
+const accountActions={
+  account:accountDialog,logout:()=>signOutAccount(),discardLogout:()=>signOutAccount(true),
+  saveProfile:()=>{
+    account.name=clean($('accountName').value).slice(0,40)||'Của tôi';
+    account.title=clean($('boardTitle').value).slice(0,70)||'Bảng của tôi';
+    closeModal();queueSync();if(!$('register').hidden)renderRegistration();
+  },
+  boardBackup:()=>download('TimeKing-ca-nhan.json',JSON.stringify(snapshotBoard()),'application/json'),
+  checkBoard:async()=>{
+    if(cloud.error==='board-conflict'){
+      modal('Mở bản mới?',`<p class="copy">Bản trên máy này sẽ được thay bằng bản trên máy chủ. Hãy tải bản sao nếu cần giữ thay đổi.</p>`,
+        button('close','Hủy')+button('boardBackup','Tải bản sao')+button('discardBoard','Mở bản mới','btn primary'));
+      return;
+    }
+    closeModal();await saveBoard(cloud);if(cloud&&!cloud.dirty)await checkBoard(true);
+  },
+  discardBoard:()=>{cloud.dirty=false;location.reload();}
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(cloud?.dirty)saveBoard(cloud);}
+  else checkBoard();
+});
+window.addEventListener('focus',()=>checkBoard());
+window.addEventListener('online',()=>cloud?.dirty?saveBoard(cloud):checkBoard());
+window.addEventListener('beforeunload',e=>{if(cloud?.dirty||cloud?.saving){e.preventDefault();e.returnValue='';}});
+setInterval(()=>checkBoard(),60000);
+
+'use strict';
 function courseDetails(code){
   const c=byCode(code);
   const current=chosenPlan().find(o=>o.code===code)?.label;
@@ -3145,7 +3631,7 @@ function savePlan(){
   const title='Thời khóa biểu '+(getSaved().length+1);
   modal('Lưu lịch',`<label for="planName" class="formlabel">Tên thời khóa biểu</label>
     <input id="planName" autofocus maxlength="80" type="text" value="${title}">
-    <div class="notice">Lưu ${selected.length} học phần và các lựa chọn lớp tương ứng trên trình duyệt này. Ảnh và tệp gốc không được lưu. ${sample?'Đây là dữ liệu minh họa.':''}</div>`,
+    <div class="notice">Lưu ${selected.length} học phần và các lựa chọn lớp tương ứng ${account?'trong bảng riêng':'trên trình duyệt này'}. Ảnh và tệp gốc không được lưu. ${sample?'Đây là dữ liệu minh họa.':''}</div>`,
     button('close','Hủy')+button('confirmSave','Lưu lịch','btn primary'));
   $('planName').select();
   $('planName').onkeydown=e=>{if(e.key==='Enter')confirmSave();};
@@ -3156,7 +3642,7 @@ function confirmSave(){
   const saved=getSaved();
   saved.unshift({id:Date.now(),title,sample,filename,session:database.session,registrationSource:registrationSource(),pins,prefs,mode,filled,selection:selected.map(byCode),
     active:Object.fromEntries(chosenPlan().map(o=>[o.code,o.label]))});
-  if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
+  if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” '+(account?'vào bảng riêng.':'trên thiết bị này.'));}
 }
 function savedPage(){
   if(fix)finishFix();
@@ -3234,7 +3720,7 @@ function run(){
 }
 let pairNext=false;
 const actions={
-  ...registerActions,...dktcActions,
+  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
@@ -3242,7 +3728,7 @@ const actions={
   undo:()=>stepFix(-1),redo:()=>stepFix(1),
   home,help,saved:savedPage,close:closeModal,source:()=>database.dktc?dktcBrowse():sourceInfo(),add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
   export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
-  theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
+  theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);if(account)queueSync();else try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
   sheet:()=>{pairNext=false;$('sheetFile').click();},sheetAndPics:()=>{pairNext=true;$('sheetFile').click();},
   pic:()=>$('imageFile').click(),tryPics:()=>scanImages(pendingImages),acceptFile,
   template:()=>download('TimeKing-mau.csv',csvOutput(demoRows),'text/csv;charset=utf-8'),
@@ -3265,7 +3751,7 @@ const actions={
     prefs=next;closeModal();compute();
   },
   restore:(_,i)=>restore(i),
-  delete:(_,i)=>{const item=getSaved()[i];if(item)modal('Xóa lịch đã lưu?',`<p class="copy">${esc(item.title)} sẽ bị xóa khỏi trình duyệt này.</p>`,button('close','Hủy')+button('confirmDelete','Xóa lịch','btn warn',`data-id="${item.id}"`));},
+  delete:(_,i)=>{const item=getSaved()[i];if(item)modal('Xóa lịch đã lưu?',`<p class="copy">${esc(item.title)} sẽ bị xóa khỏi ${account?'bảng riêng trên mọi thiết bị':'trình duyệt này'}.</p>`,button('close','Hủy')+button('confirmDelete','Xóa lịch','btn warn',`data-id="${item.id}"`));},
   confirmDelete:id=>{if(persist(getSaved().filter(item=>String(item.id)!==id))){closeModal();savedPage();}},
   reset:()=>modal('Đặt lại lịch?',`<p class="copy">Bỏ tất cả học phần đang chọn, lớp đã ghim và tùy chọn thời gian. Giữ nguyên nguồn dữ liệu và lịch đã lưu.</p>`,button('close','Hủy')+button('demo','Dùng lịch mẫu')+button('empty','Đặt lại','btn primary')),
   empty:()=>{closeModal();selected=[];pins={};prefs=defaultPrefs();resetStudio();home();compute();},
@@ -3282,7 +3768,7 @@ document.addEventListener('click',e=>{
   }
   actions[b.dataset.act]?.(b.dataset.id,+b.dataset.index);
 });
-$('week').onchange=e=>{cancelPreview();week=+e.target.value;renderWalkBar();renderCalendar();};
+$('week').onchange=e=>{cancelPreview();week=+e.target.value;renderWalkBar();renderCalendar();queueSync();};
 $('modal').addEventListener('cancel',e=>{e.preventDefault();closeModal();});
 $('modal').addEventListener('click',e=>{
   if(e.target!==$('modal'))return;
@@ -3317,6 +3803,7 @@ media.addEventListener('change',()=>{if(!manualView&&!fix){view=media.matches?'l
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
 try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
 startPlanner();
+resumeAccount();
 </script>
 </body>
 </html>

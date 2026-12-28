@@ -18,9 +18,11 @@ const sessions=()=>chosenPlan().flatMap(o=>o.meetings).filter(m=>!week||!m.weeks
 const byCode=code=>database.courses.get(code);
 const savedKey='timeking:plans:v1';
 function getSaved(){
+  if(account)return structuredClone(account.saved);
   try{return JSON.parse(localStorage.getItem(savedKey)||'[]');}catch{return [];}
 }
 function persist(items){
+  if(account){account.saved=structuredClone(items);queueSync();return true;}
   try{localStorage.setItem(savedKey,JSON.stringify(items));return true;}
   catch{alert('Không lưu được vào trình duyệt. Hãy xuất CSV hoặc xóa bớt lịch cũ.');return false;}
 }
@@ -51,7 +53,7 @@ function showPage(page){
 }
 function home(){showPage('editor');}
 function setSource(db,name,isDemo=false){
-  if(!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
+  if(!account&&!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
   buildingCache.clear();
   database=db;filename=name;sample=isDemo;database.session=Date.now();
   prefs=defaultPrefs();pins={};week=0;
@@ -128,6 +130,7 @@ function render(){
   $('week').value=week;
   renderWalkBar();
   renderCalendar();
+  if(!fix)queueSync();
 }
 function emptyBlock(title,detail,action,label){
   return `<div class="empty">${icon('calendar',42)}<h2>${esc(title)}</h2><p>${esc(detail)}</p>${button(action,label,'btn primary')}</div>`;

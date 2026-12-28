@@ -54,7 +54,7 @@ function openRegistration(){
       if(o.registered)registration.marks[regKey(o)]='done';
     }
     try{
-      const saved=JSON.parse(sessionStorage.getItem(regStoreKey()));
+      const saved=account?account.progress[registrationId]:JSON.parse(sessionStorage.getItem(regStoreKey()));
       if(saved?.marks&&saved.full&&Array.isArray(saved.stars)&&typeof saved.opens==='string')registration=saved;
     }catch{}
   }
@@ -63,7 +63,8 @@ function openRegistration(){
   renderRegistration();
 }
 function refreshRegistration(){
-  try{sessionStorage.setItem(regStoreKey(),JSON.stringify(registration));}catch{}
+  if(account){account.progress[registrationId]=registration;queueSync();}
+  else try{sessionStorage.setItem(regStoreKey(),JSON.stringify(registration));}catch{}
   renderRegistration();
 }
 function stopCountdown(){clearInterval(registrationTimer);}
@@ -124,7 +125,7 @@ function renderRegistration(){
   const pending=rows.length-done-ready.length;
   const remaining=rows.filter(r=>r.status==='todo').length;
   if(!rows.length){
-    root.innerHTML=emptyBlock('Chưa có lớp để đăng ký','Hãy chọn một phương án trong Soạn lịch hoặc mở lịch đã lưu.','home','Soạn lịch')+
+    root.innerHTML=profileStrip()+emptyBlock('Chưa có lớp để đăng ký','Hãy chọn một phương án trong Soạn lịch hoặc mở lịch đã lưu.','home','Soạn lịch')+
       (database.dktc?button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp'):'');
     return;
   }
@@ -143,6 +144,7 @@ function renderRegistration(){
   </section>
   ${sample||missing.length?`<div class="regNote">${sample?'Mã lớp mẫu chỉ để thử. Hãy tải tệp học kỳ trước khi đăng ký. ':''}${missing.length?'Chưa xếp '+missing.join(', ')+'. ':''}${button('home','Về soạn lịch','textbtn')}</div>`:''}
   ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} Trạng thái khi nhập bảng. Kiểm tra lại trên cổng trường trước khi gửi.</div>`:''}
+  ${profileStrip()}
   <div class="regGrid">
     <section class="panel regList">
       <div class="regTabs" role="group" aria-label="Lọc tiến độ">
@@ -162,7 +164,7 @@ function renderRegistration(){
       ${remaining>1&&(regFilter==='all'||regFilter==='todo')?button('regStageAll',icon('layers',16)+'Đánh dấu '+remaining+' môn'+(ready.length?' còn lại':''),'btn regStageAll'):''}
       <div class="regOtp">${icon('shield',20)}<div><strong>Mỗi lần xác nhận cần OTP 6 số</strong><p>Kiểm tra cả nhóm rồi nhập mã từ Authenticator trực tiếp trên QLĐT.</p></div></div>
       ${button('regReview',icon('check',17)+'Đối chiếu kết quả','btn primary',ready.length?'':'disabled')}
-      <small>Tiến độ do bạn tự cập nhật trong thẻ này sau khi xem kết quả trên QLĐT.</small>
+      <small>Tiến độ tự đánh dấu${account?' trong bảng riêng':' trong thẻ này'}. Dùng Lịch đã đăng ký để kiểm tra kết quả từ ĐKTC.</small>
       ${button('regReset','Đặt lại tiến độ','textbtn')}
     </section>
   </div>`;

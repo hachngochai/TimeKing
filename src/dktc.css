@@ -1,4 +1,28 @@
-#dktcPaste{grid-column:1/-1;justify-self:start;min-height:26px}
+#dktcPaste,#enrollment{display:flex;justify-self:start;min-height:30px;grid-column:1/-1}
+#account{max-width:145px}
+#accountLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profileStrip{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 16px;background:var(--surface);padding:12px 16px;border:1px solid var(--line);border-radius:12px}
+.profileStrip .textbtn{max-width:100%;overflow-wrap:anywhere}
+.profileStrip small{margin-right:auto;flex:1 1 160px}
+#modalBody .profileStrip{border:none;margin:10px 0 0;padding:0}
+#enrollWeek{width:auto;max-width:46%}
+#enrollText{min-height:110px}
+#enrollPreview,#enrollAgenda{margin:12px 0}
+#enrollPreview h3,#enrollAgenda h3{color:var(--accent);background:var(--light);padding:8px 10px;border-radius:8px;font-size:.86rem;margin-top:10px}
+.enrolled{display:grid;gap:12px;grid-template-columns:105px minmax(0,1fr);padding:12px 6px;font-size:.9rem;line-height:1.55;overflow-wrap:anywhere;user-select:text}
+.enrolled+.enrolled{border-top:1px solid var(--faint)}
+.enrolled b{font-variant-numeric:tabular-nums;color:var(--green);font-size:.84rem}
+.enrolled small{margin-top:3px}
+@media(max-width:1060px){#account{max-width:112px}.topright{gap:8px}}
+@media(max-width:710px){
+  #enrollment,#dktcPaste{grid-column:auto;font-size:.81rem}
+  #account svg{display:none}
+  .profileStrip{padding:12px;gap:12px}
+  .profileStrip small{flex-basis:100%;order:3}
+  .profileStrip .btn{width:100%;order:4}
+  .enrolled{grid-template-columns:1fr;gap:1px}
+}
+@media(max-width:380px){#account{max-width:85px}.topright{gap:2px}.topright .help{display:none}}
 #dktcBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:11px var(--edge);border-top:1px solid var(--faint);background:var(--light)}
 #dktcSummary{font-size:.875rem;line-height:1.5;color:var(--sub);margin-top:9px}
 #dktcText{margin-bottom:8px;min-height:132px}

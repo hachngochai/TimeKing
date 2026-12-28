@@ -1,0 +1,10 @@
+name = "timeking-api"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+keep_vars = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "timeking-boards"
+database_id = "fae6385e-f667-4805-9a35-8a939455a3cc"

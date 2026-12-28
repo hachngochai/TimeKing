@@ -14,10 +14,15 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
       - name: Verify generated page and scheduling rules
         run: |
           node build.mjs --check
           node test/planner.mjs
+          node test/sync.mjs
+          node test/account.mjs
       - name: Test the upload flow and responsive layout in Chrome
         run: |
           npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1

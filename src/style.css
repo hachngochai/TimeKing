@@ -1,4 +1,24 @@
 *{box-sizing:border-box}
+/* The decoration sits inside its control. Keep the hit target, scrolling
+   and pointer-based timetable gestures on the real control underneath. */
+header,button,.toolbar,.headline,.dayhead,.hours,.midday,.rule,.fixHelp,
+.optionCard,.regHeads,.regTabs,.regControls,.regOtp,.regSide h2,.regSide h3,
+.programRow>span,.modalHead,.formlabel,.daychecks,.campus,footer,#toast,
+.courseIcon,.tile,svg{
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+.tile,.courseIcon,.dayhead,.regHeads,.fixHelp{position:relative}
+.tile::after,.courseIcon::after,.dayhead::after,.regHeads::after,.fixHelp::after{
+  content:'';position:absolute;inset:0;user-select:none;-webkit-user-select:none;border-radius:inherit
+}
+button svg,.tile svg,.courseIcon svg,svg[aria-hidden=true],.previewPics img{
+  pointer-events:none;-webkit-user-drag:none
+}
+input,textarea,[contenteditable=true],.regCode b,.dktcRow>div:first-child,
+.regBatchList span,.entry small,.event .classNo,.picker small,.regCourse small{
+  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default
+}
+.editing .event *,.dragging *{user-select:none!important;-webkit-user-select:none!important}
 :root{
   font-family:"Inter","Segoe UI",Arial,sans-serif;color-scheme:light;
   --page:#f6f7fb;--surface:#fff;--ink:#192237;--sub:#667188;--soft:#8791a7;--line:#e3e7ef;--faint:#eef0f5;--tint:#f8f9fc;
