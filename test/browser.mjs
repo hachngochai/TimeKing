@@ -213,7 +213,7 @@ try {
   assert.equal(await page.locator('#enrollAgenda .enrolled').count(),2);
   await page.selectOption('#enrollWeek','2');
   assert.match(await page.innerText('#enrollAgenda'),/BB2020/);
-  await click('syncEnrollment');
+  await page.getByRole('dialog',{name:'Lịch đã đăng ký'}).getByRole('button',{name:'Cập nhật từ ĐKTC'}).click();
   const row=['1','100001','A','AA1010 - Test','LT+BT (Offline)','','3','T5 (C)','Tiết 1-2','2-7','C8','ĐK chính thức','Thành công','15/30'].join('\t');
   await page.fill('#enrollText',row);
   assert.match(await page.innerText('#enrollPreview'),/Thay đổi 1/);
