@@ -238,6 +238,43 @@ try {
   await assertFit();
   await click('close');
   console.log('Confirmed snapshot, partial refresh, account fallback and selective text controls passed');
+  const checkAccountBar=async guest=>{
+    for(const width of [710,711,735,760,761,774,820,840,841]){
+      await page.setViewportSize({width,height:900});
+      await assertFit();
+      const bar=await page.locator('#account').evaluate(b=>{
+        const r=b.getBoundingClientRect(),label=b.querySelector('#accountLabel');
+        return {
+          inView:r.width>0&&r.height>0&&r.right<=innerWidth&&r.left>=document.querySelector('#theme').getBoundingClientRect().right,
+          clickable:b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),
+          labelVisible:label.clientWidth>0,fullLabel:label.scrollWidth<=label.clientWidth
+        };
+      });
+      assert(bar.inView&&bar.clickable&&bar.labelVisible,'Account button at '+width+'px');
+      if(guest)assert(bar.fullLabel,'Sign-in text clipped at '+width+'px');
+    }
+  };
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await checkAccountBar(true);
+  await page.setViewportSize({width:711,height:900});
+  await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();
+  await page.waitForSelector('#googleLogin');
+  await click('close');
+  // Exercise the real signed-in header with a long name and a saved-count badge.
+  await page.evaluate(async()=>{
+    const user={uid:'test-user',displayName:'Người dùng có tên hiển thị rất dài để thử'};
+    await connectAccount({
+      user:()=>user,signIn:async()=>user,watch:()=>()=>{},
+      driver:()=>({load:async()=>({revision:0,body:null}),save:async()=>({revision:1,updatedAt:Date.now()})})
+    },false,false);
+    $('savedN').textContent='100';
+  });
+  await checkAccountBar(false);
+  await page.setViewportSize({width:774,height:900});
+  await page.click('#account');
+  await page.waitForSelector('#boardTitle');
+  await click('close');
+  console.log('Verified account access at tablet breakpoints for guests and signed-in users');
   assert.deepEqual(errors,[]);
   console.log('Browser checks passed');
 } finally { await browser.close(); }

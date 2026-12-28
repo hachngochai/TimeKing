@@ -617,7 +617,13 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 @media(710px < width <= 1030px){
   .topbar{gap:22px}nav,.topright{gap:13px}.help span,.vbar{display:none}
 }
-@media(710px < width <= 840px){.topright .hust{display:none}.nav{font-size:.86rem;gap:5px}}
+@media(710px < width <= 840px){
+  .topbar{gap:12px}
+  nav{gap:8px}
+  .nav{font-size:.86rem;gap:5px}
+  .topright{flex-shrink:0}
+}
+@media(710px < width <= 760px){.nav svg{display:none}}
 @media(max-width:960px){
   .regGrid{display:flex;flex-direction:column}
   .regGrid>.panel{width:100%}
@@ -688,10 +694,13 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 .enrolled+.enrolled{border-top:1px solid var(--faint)}
 .enrolled b{font-variant-numeric:tabular-nums;color:var(--green);font-size:.84rem}
 .enrolled small{margin-top:3px}
-@media(max-width:1060px){#account{max-width:112px}.topright{gap:8px}}
+@media(max-width:1060px){
+  #account{max-width:112px;padding-inline:8px}
+  #account svg{display:none}
+  .topright{gap:8px}
+}
 @media(max-width:710px){
   #enrollment,#dktcPaste{grid-column:auto;font-size:.81rem}
-  #account svg{display:none}
   .profileStrip{padding:12px;gap:12px}
   .profileStrip small{flex-basis:100%;order:3}
   .profileStrip .btn{width:100%;order:4}

@@ -64,7 +64,13 @@
 @media(710px < width <= 1030px){
   .topbar{gap:22px}nav,.topright{gap:13px}.help span,.vbar{display:none}
 }
-@media(710px < width <= 840px){.topright .hust{display:none}.nav{font-size:.86rem;gap:5px}}
+@media(710px < width <= 840px){
+  .topbar{gap:12px}
+  nav{gap:8px}
+  .nav{font-size:.86rem;gap:5px}
+  .topright{flex-shrink:0}
+}
+@media(710px < width <= 760px){.nav svg{display:none}}
 @media(max-width:960px){
   .regGrid{display:flex;flex-direction:column}
   .regGrid>.panel{width:100%}

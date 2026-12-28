@@ -13,10 +13,13 @@
 .enrolled+.enrolled{border-top:1px solid var(--faint)}
 .enrolled b{font-variant-numeric:tabular-nums;color:var(--green);font-size:.84rem}
 .enrolled small{margin-top:3px}
-@media(max-width:1060px){#account{max-width:112px}.topright{gap:8px}}
+@media(max-width:1060px){
+  #account{max-width:112px;padding-inline:8px}
+  #account svg{display:none}
+  .topright{gap:8px}
+}
 @media(max-width:710px){
   #enrollment,#dktcPaste{grid-column:auto;font-size:.81rem}
-  #account svg{display:none}
   .profileStrip{padding:12px;gap:12px}
   .profileStrip small{flex-basis:100%;order:3}
   .profileStrip .btn{width:100%;order:4}
