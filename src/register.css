@@ -1,0 +1,121 @@
+/* Fast Register */
+#register{max-width:1296px;margin:auto}
+.regLinks .btn{font-weight:600;text-decoration:none}
+#regClock,.regCode,.regSide strong,.regBatchList{font-variant-numeric:tabular-nums}
+.regGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,364px);gap:var(--gap);align-items:start}
+.regNote{background:var(--light);color:var(--accent);border-radius:10px;padding:11px 16px;font-size:.875rem;line-height:1.55;margin-bottom:var(--gap)}
+.regNote button{text-decoration:underline}
+.regSide{position:sticky;top:12px;padding:var(--edge);display:grid;gap:14px}
+.regSide .between>strong{color:var(--green);font-size:1.15rem}
+.regSide progress{display:block;appearance:none;border:0;border-radius:9px;width:100%;height:8px;background:var(--faint);overflow:hidden;accent-color:var(--green)}
+.regSide progress::-webkit-progress-bar{background:var(--faint)}
+.regSide progress::-webkit-progress-value{background:var(--green);border-radius:9px}
+.regSide progress::-moz-progress-bar{background:var(--green)}
+.regBatch{padding-top:16px;margin-top:4px;border-top:1px solid var(--line)}
+.regBatchList{max-height:24vh;overflow:auto;font-size:.875rem;line-height:1.5}
+.regBatchList .between{padding:6px 0}
+.regBatchList span{text-align:right;color:var(--sub);overflow-wrap:anywhere}
+.regSide .textbtn{justify-self:center;color:var(--sub);font-size:.81rem}
+.regPrompt,.regOtp{font-size:.885rem;line-height:1.55;color:var(--sub)}
+.regOtp{background:var(--light);color:var(--accent);display:flex;align-items:flex-start;gap:9px;border-radius:11px;padding:14px}
+.regOtp p{color:var(--ink);margin-top:4px;font-size:.85rem}
+.regSide>.btn{width:100%}
+.regStageAll{color:var(--accent);font-size:.86rem}
+.regTabs{padding:14px var(--edge);gap:5px;display:flex;flex-wrap:wrap}
+.regTabs button{height:36px;font-size:.885rem;border-radius:9px;color:var(--sub);padding-inline:11px;gap:6px}
+.regTabs button:hover{background:var(--tint)}
+.regTabs button[aria-pressed=true]{color:var(--accent);background:var(--light)}
+.regTabs b{font-size:.8rem}
+.regHeads,.regItem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 134px;align-items:center;gap:10px;padding:14px var(--edge)}
+.regHeads{background:var(--tint);border-block:1px solid var(--line);color:var(--sub);font-size:.8rem;font-weight:600;padding-block:11px}
+.regHeads span:last-child{text-align:center}
+.regItem{min-height:92px}
+.regItem+.regItem{border-top:1px solid var(--faint)}
+.regCourse{display:flex;align-items:center;gap:10px;font-size:.93rem;line-height:1.4;overflow-wrap:anywhere}
+.regCourse small{margin-top:3px}
+.regStar{flex:none;margin-left:-5px;color:var(--soft)}
+.regStar[aria-pressed=true]{color:#dc8b11}
+.regStar[aria-pressed=true] svg{fill:#ffcf55}
+.regCodes,.regControls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.regControls{flex-direction:column}
+.regCode{border-radius:9px;border:1px solid var(--line);gap:7px;height:auto;min-height:39px;padding:7px 10px;max-width:100%;background:var(--tint);overflow-wrap:anywhere}
+.regCode b{font-size:1rem;letter-spacing:.025em}
+.regCode span{font-size:.75rem;color:var(--sub)}
+.regCode svg,.regCode:hover{color:var(--accent)}
+.regCode:hover{border-color:var(--accent);background:var(--light)}
+.regMark{height:36px;padding:0 10px;width:100%;border-radius:9px;font-size:.85rem;gap:6px}
+.ready .regMark{color:var(--accent);background:var(--light);border-color:transparent}
+.done .regMark{color:var(--green);background:var(--mint);border-color:transparent}
+.full .regMark{color:var(--danger)}
+.regFull{color:var(--sub);font-size:.8rem;padding:2px 5px}
+.full .regFull,.regFull:hover{color:var(--accent)}
+.regTip{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:14px var(--edge)}
+.regLinked{padding:0 var(--edge) 14px}
+.regReviewTitle{margin-top:18px;font-size:.94rem}
+#regResults label{cursor:pointer}
+#regResults input{accent-color:var(--accent);width:19px;height:19px;flex:none}
+#regAlternatives .picker b{flex:none;margin-left:auto;color:var(--accent);font-size:.83rem}
+@media(max-width:1120px){
+  .regCourse .courseIcon{display:none}
+  .regHeads,.regItem{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 126px}
+  .regCourse{gap:5px}
+  .regTabs button{padding-inline:8px}
+}
+@media(710px < width <= 1030px){
+  .topbar{gap:22px}nav,.topright{gap:13px}.help span,.vbar{display:none}
+}
+@media(710px < width <= 840px){.topright .hust{display:none}.nav{font-size:.86rem;gap:5px}}
+@media(max-width:960px){
+  .regGrid{display:flex;flex-direction:column}
+  .regGrid>.panel{width:100%}
+  .regSide{order:-1;position:static;grid-template-columns:1fr 1fr;gap:10px 17px;align-items:center}
+  .regSide>.between:first-child,.regSide progress,.regSide>small{grid-column:1/-1}
+  .regBatch{border:none;padding:0;margin:0}
+  .regSide .regOtp{grid-column:2;grid-row:3/5;align-self:stretch}
+  .regBatchList,.regPrompt{grid-column:1}
+  .regBatchList{max-height:94px}
+  .regSide>.primary{grid-column:2;grid-row:5}
+  .regSide>.regStageAll{grid-column:1;grid-row:5}
+  .regSide>.textbtn{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:710px){
+  nav{justify-content:space-between;gap:7px}.nav{gap:5px;padding-inline:1px;font-size:.86rem}
+  #savedN:not(:empty){margin-left:0;font-size:.73rem;padding:1px 4px}
+  .regLinks{width:100%}.regLinks .btn{flex:1;padding:0 9px;gap:6px}
+  .regHeads{display:none}
+  .regItem{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:9px;border-top:1px solid var(--faint)}
+  .regControls{grid-column:2;grid-row:1/3;align-self:center}
+  .regCourse,.regCodes{grid-column:1}
+  .regMark{width:auto;padding:0 9px;font-size:.8rem;gap:4px}
+  .regCode{min-height:36px;padding:6px 8px}
+  .regCode b{font-size:.92rem}
+  .regStar{width:26px}
+  .regTabs{padding:9px 8px;gap:3px;justify-content:space-between}
+  .regTabs button{font-size:.8rem;gap:4px;padding-inline:6px}
+}
+@media(max-width:550px){
+  nav .nav svg{display:none}
+  .regSide{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px}
+  .regSide h2,.regSide h3{font-size:.94rem}
+  .regBatch,.regSide>.btn:disabled,.regSide>small{display:none}
+  .regSide>.btn{height:37px}
+  .regBatchList{display:flex;gap:8px;flex-wrap:wrap}
+  .regBatchList .between{background:var(--light);padding:4px 7px;border-radius:6px;font-size:.8rem}
+  .regBatchList span{display:none}
+  .regSide .regOtp{padding:8px 10px;gap:7px;font-size:.83rem}
+  .regOtp p,.regPrompt{font-size:.8rem}
+  .regSide .textbtn{align-self:center;min-height:24px}
+  .regNote{font-size:.8rem;margin-bottom:12px}
+  .regGrid{gap:12px}
+  .regSide .between>strong{font-size:1rem}
+  .regTabs button{font-size:.775rem;gap:3px;padding-inline:4px}
+  .regLinks .btn{min-width:0;white-space:normal}
+}
+@media(max-width:380px){
+  .regTabs{display:grid;grid-template-columns:1fr 1fr}
+  .nav{font-size:.79rem;gap:3px}
+  .regLinks .btn{font-size:.81rem;padding:0 6px}
+  .regItem{grid-template-columns:minmax(0,1fr);gap:7px}
+  .regControls{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between}
+  .regCourse{font-size:.9rem}
+}

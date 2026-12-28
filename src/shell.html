@@ -23,6 +23,7 @@
     </button>
     <nav aria-label="Điều hướng">
       <button class="nav active" id="editorTab" data-act="home"><i data-icon="calendar"></i>Soạn lịch</button>
+      <button class="nav" id="registerTab" data-act="register" title="Fast Register"><i data-icon="bolt"></i>Đăng ký nhanh</button>
       <button class="nav" id="savedTab" data-act="saved"><i data-icon="bookmark"></i>Lịch đã lưu<span id="savedN"></span></button>
     </nav>
     <div class="topright">
@@ -58,6 +59,7 @@
             <span><strong>Ảnh mã HP</strong><small>Hoặc Ctrl + V</small></span>
             <i data-icon="upload"></i>
           </button>
+          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
           <div id="sourceNote"></div>
         </section>
         <section class="panel chosen">
@@ -111,6 +113,7 @@
             </div>
           </div>
         </div>
+        <div id="dktcBar" hidden></div>
         <div id="walkBar" hidden></div>
         <div id="planAlert" role="status" hidden></div>
         <div id="previewBar" hidden></div>
@@ -118,6 +121,7 @@
       </section>
     </div>
   </div>
+  <div id="register" hidden></div>
   <div id="library" hidden></div>
   <footer><span><i data-icon="shield"></i>Dữ liệu của bạn được xử lý trên thiết bị này.</span><button data-act="reset">Đặt lại lịch</button></footer>
 </main>
