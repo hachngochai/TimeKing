@@ -53,6 +53,7 @@ function renderStudio(){
   renderSubjects();
 }
 function describeChoice(o){
+  if(o.untimed)return `<small>${esc(o.untimed.kind)} · Chưa có giờ học</small><small>${esc(o.untimed.note)}</small>`;
   return o.meetings.map(m=>`<small>${esc(m.kind)} ${o.ids.length>1?esc(m.id)+' · ':''}${m.day===8?'CN':'T'+m.day} · ${clock(m.start)}–${clock(m.end)} · ${esc(m.room||'Chưa có phòng')}</small>`).join('');
 }
 function choiceCard(c,o){
@@ -60,8 +61,8 @@ function choiceCard(c,o){
   const meta=[...new Set(o.meetings.flatMap(m=>[m.teacher,m.program,m.group]).filter(Boolean))].join(' · ');
   const cls=state.blocked?'clash':state.shift?'shift':state.locked?'locked':'safe';
   const index=c.options.indexOf(o),attrs=`data-id="${c.code}" data-index="${index}"`;
-  return `<div class="optionCard ${cls}" ${attrs} data-movable="${!state.blocked}" title="${esc(o.meetings.map(m=>describe(m)+' · Tuần '+(m.raw||'chưa rõ')).join('\n'))}">
-    <div class="between"><strong>${icon('grip',16)} ${esc(o.label)}</strong>${button('preview',icon('eye',17),'iconbtn',attrs+' aria-label="Xem trước lớp '+esc(o.label)+'"')}</div>
+  return `<div class="optionCard ${cls}" ${attrs} data-movable="${!state.blocked&&!o.untimed}" title="${esc(o.meetings.map(m=>describe(m)+' · Tuần '+(m.raw||'chưa rõ')).join('\n'))}">
+    <div class="between"><strong>${o.untimed?'':icon('grip',16)} ${esc(o.label)}</strong>${o.untimed?'':button('preview',icon('eye',17),'iconbtn',attrs+' aria-label="Xem trước lớp '+esc(o.label)+'"')}</div>
     ${describeChoice(o)}${meta?'<small>'+esc(meta)+'</small>':''}
     <div class="between outcome"><span>${esc(state.label)}</span>${!state.blocked?button(state.locked?'unlock':'place',state.locked?'Bỏ ghim':state.shift?'Thử đổi':'Ghim lớp','textbtn',attrs):''}</div>
   </div>`;
@@ -114,7 +115,7 @@ function cancelPreview(){
 }
 function previewOption(code,index,persistent=false){
   const option=byCode(code)?.options[index];
-  if(!option||fix)return;
+  if(!option||option.untimed||fix)return;
   const state=optionState(option,chosenPlan(),pins,prefs);
   preview={option,state,persistent};
   $('previewBar').hidden=false;

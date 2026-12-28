@@ -26,6 +26,25 @@ Nhập tên môn, giảng viên, mã học phần hoặc mã lớp vào ô tìm 
 
 Trên điện thoại, nhấn **Học phần** để mở danh sách. Trong **Đổi lớp**, chạm vào môn rồi chọn giờ thay thế ở đầu bảng. Trên máy tính, nút cạnh số phương án dùng để ẩn hoặc hiện thanh bên.
 
+## Nhập bảng lớp từ ĐKTC
+
+1. Mở [ĐKTC HUST](https://e.hust.edu.vn/dktc/) và chọn **Bước 1 · Chọn lớp**. Sao chép các bảng lớp đang hiển thị, gồm cột số thứ tự đến sĩ số. Chỉ sao chép bảng lớp.
+2. Trên TimeKing, chọn **Soạn lịch → Dán bảng ĐKTC**, dán bảng và kiểm tra số học phần, lớp và buổi trước khi chọn **Nhập vào lịch**. Tùy chọn giữ bản nhập lưu các trường của bảng lớp trong thẻ trình duyệt hiện tại. Tắt tùy chọn khi dùng máy chung.
+3. Bấm **Bảng ĐKTC** để tìm theo mã, tên học phần hoặc ghi chú. Lớp đã đăng ký thành công được ghim nếu xác định được nhóm lớp. Lớp đóng hoặc hết chỗ chỉ dùng để tra cứu, trừ lớp bạn đã đăng ký thành công. Lớp chưa có giờ vẫn được liệt kê và không chiếm ô trên lịch.
+
+Đây là bản chụp dữ liệu lúc sao chép. TimeKing không kết nối với phiên đăng nhập HUST. Muốn cập nhật sĩ số và tình trạng đăng ký, hãy dán lại bảng mới. Dữ liệu cá nhân không được đưa vào mã nguồn trang web.
+
+## Đăng ký nhanh (Fast Register)
+
+1. Mở thời khóa biểu từ tệp của học kỳ hoặc mở lịch đã lưu. Chọn **Đăng ký nhanh**. Bảng lấy các môn đã xếp của cả kỳ, kể cả khi bạn đang xem một tuần. Các môn chưa xếp được liệt kê riêng.
+2. Chọn **Đặt giờ mở** nếu cần đếm ngược theo giờ Việt Nam. Đánh dấu sao cho các môn ưu tiên. Nhấn **Mở QLĐT** để mở [cổng sinh viên HUST](https://qldt.hust.edu.vn/students) ở cửa sổ hoặc thẻ riêng tùy trình duyệt.
+3. Nhấn một mã lớp để sao chép. Tìm và chọn lớp trên QLĐT, sau đó nhấn **Đánh dấu** ở môn tương ứng trong TimeKing. Có thể gom nhiều môn vào một lượt. Đối chiếu các lớp kèm theo [hướng dẫn đăng ký của HUST](https://storage.googleapis.com/hust-files/info-portal/2026-12-16_08-24-22/HD%20DK%20lop%20hoc%20ky%2020262-V2.20261216.pdf).
+4. Nếu đã chọn cả nhóm bên QLĐT, dùng nút **Đánh dấu … môn** để gom nhanh. Các môn đã đăng ký hoặc đã báo hết chỗ sẽ được bỏ qua.
+5. **Mỗi lần xác nhận đăng ký, nhập OTP 6 số từ Authenticator trực tiếp trên QLĐT.** TimeKing không nhận OTP, truy cập tài khoản hay gửi đăng ký. Dùng **Đối chiếu kết quả** và chỉ tích các môn đã thành công trên QLĐT. Những môn còn lại giữ trạng thái đã chọn để bạn xử lý tiếp.
+6. Nếu lớp đầy, nhấn **Hết chỗ?**, chọn đúng mã hết chỗ rồi chọn **Đổi & ghim** hoặc **Ghi hết chỗ**. TimeKing lọc các nhóm khác theo lịch cả kỳ, chương trình, giờ học và mã bạn báo đầy. Hãy kiểm tra sĩ số thực tế và chọn lại lớp trên QLĐT. Thay đổi lịch trong TimeKing không thay đổi đăng ký trên cổng trường.
+
+Tiến độ do bạn tự đánh dấu, lưu theo nguồn dữ liệu và nhóm mã lớp trong thẻ trình duyệt hiện tại (sessionStorage). Lưu lịch trước khi tải lại trang để có thể mở lại đúng dữ liệu trong thẻ này. Tải lại tệp từ máy tạo một nguồn mới. Đặt lại tiến độ không xóa lịch đã lưu.
+
 ## Đi bộ giữa các tòa
 
 Chọn **Bản đồ** trên lịch để xem lộ trình từng chặng, phóng to và hiệu chỉnh số phút từ D3 đến D9. Mốc mặc định 5 phút là giả định. Chọn **Ít đi bộ** để xếp lại cả kỳ theo các điều kiện đang có. Các lớp đã ghim vẫn giữ nguyên. Nếu đủ dữ liệu, danh sách phương án hiển thị tổng số phút ước tính để so sánh.

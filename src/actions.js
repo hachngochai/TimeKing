@@ -45,15 +45,14 @@ function confirmSave(){
   const title=clean($('planName').value);
   if(!title){$('planName').focus();return;}
   const saved=getSaved();
-  saved.unshift({id:Date.now(),title,sample,filename,session:database.session,pins,prefs,mode,filled,selection:selected.map(byCode),
+  saved.unshift({id:Date.now(),title,sample,filename,session:database.session,registrationSource:registrationSource(),pins,prefs,mode,filled,selection:selected.map(byCode),
     active:Object.fromEntries(chosenPlan().map(o=>[o.code,o.label]))});
   if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
 }
 function savedPage(){
   if(fix)finishFix();
   const saved=getSaved();
-  $('editor').hidden=true;$('library').hidden=false;
-  $('savedTab').classList.add('active');$('editorTab').classList.remove('active');$('savedN').textContent=saved.length||'';
+  showPage('library');$('savedN').textContent=saved.length||'';
   $('library').innerHTML=`<div class="headline"><h1>Lịch đã lưu</h1>${button('home',icon('calendar')+'Soạn lịch','btn primary')}</div>`+
     (!saved.length?emptyBlock('Chưa có lịch đã lưu','Chọn phương án phù hợp rồi nhấn Lưu lịch.','home','Soạn lịch'):
     '<div class="savedgrid">'+saved.map((s,i)=>`<article class="panel savedcard"><div class="between"><h2>${esc(s.title)}</h2>${button('delete',icon('trash'),'iconbtn',`data-index="${i}" aria-label="Xóa lịch"`)}</div>
@@ -66,7 +65,7 @@ function restore(index){
   sample=s.sample;filename=s.filename;pins=s.pins;prefs={...defaultPrefs(),...s.prefs};selected=s.selection.map(c=>c.code);
   if(sample) database=catalog([demoRows]);
   else if(!s.session||database.session!==s.session) {
-    database={courses:new Map(s.selection.map(c=>[c.code,c])),validRows:s.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,issues:[],skippedSheets:0,unknownWeeks:0};
+    database={courses:new Map(s.selection.map(c=>[c.code,c])),registrationSource:s.registrationSource||s.session||s.id,validRows:s.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,issues:[],skippedSheets:0,unknownWeeks:0};
     toast('Đã mở các môn đã lưu. Tải lại tệp gốc để chọn thêm môn khác.');
   }
   resetStudio(s.mode||'auto');filled=!!s.filled;home();compute(s.active);
@@ -110,6 +109,8 @@ function help(){
     <p class="copy">Bật <b>Đổi lớp</b> để kéo môn đến ô xanh hoặc chạm lần lượt vào môn và giờ mới. Ô đỏ báo trùng lịch hoặc ngoài khung giờ bạn chọn. Khi đổi lớp, cả nhóm buổi học và lớp kèm sẽ thay đổi cùng nhau cho toàn kỳ. Môn đã đổi được ghim, các môn khác giữ nguyên. Dùng Ctrl + Z để hoàn tác, Ctrl + Y để làm lại rồi chọn Xong.</p>
     <h3>4. So sánh và lưu</h3>
     <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
+    <h3>5. Đăng ký nhanh</h3>
+    <p class="copy">Mở QLĐT, nhấn mã lớp trong TimeKing để sao chép và tìm lớp bên QLĐT. Đánh dấu các môn đã chọn để gom thành một lượt. Mỗi lần xác nhận, hãy nhập OTP 6 số trực tiếp trên QLĐT. Đối chiếu kết quả rồi đánh dấu những môn thành công. Nếu hết chỗ, chọn mã bị đầy để xem lớp thay thế phù hợp với lịch cả kỳ.</p>
     <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
 }
 function renderTheme(dark){
@@ -124,12 +125,13 @@ function run(){
 }
 let pairNext=false;
 const actions={
+  ...registerActions,...dktcActions,
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
   chooseGroup:(slot,i)=>{const option=fix.slots[+slot].choices[i];closeModal();commitMove(option);},
   undo:()=>stepFix(-1),redo:()=>stepFix(1),
-  home,help,saved:savedPage,close:closeModal,source:sourceInfo,add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
+  home,help,saved:savedPage,close:closeModal,source:()=>database.dktc?dktcBrowse():sourceInfo(),add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
   export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
   theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
   sheet:()=>{pairNext=false;$('sheetFile').click();},sheetAndPics:()=>{pairNext=true;$('sheetFile').click();},
@@ -160,6 +162,7 @@ const actions={
   empty:()=>{closeModal();selected=[];pins={};prefs=defaultPrefs();resetStudio();home();compute();},
   demo:()=>{closeModal();demo();}
 };
+$('register').addEventListener('click',openPortalWindow);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');
   if(!b||b.disabled)return;
@@ -183,17 +186,19 @@ for(const id of ['sheetFile','imageFile'])$(id).onchange=e=>{
   pairNext=false;pendingImages=[];if(files.length)processFiles(files);
 };
 document.addEventListener('paste',e=>{
+  if(!$('register').hidden)return;
   const files=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));
   if(files.length){e.preventDefault();processFiles(files);}
 });
 document.addEventListener('dragover',e=>{
   if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();
+  if(!$('register').hidden)return;
   const isPic=e.dataTransfer.items[0]?.type.startsWith('image/');
   $(isPic?'picDrop':'sheetDrop').classList.add('over');
 });
 function endDrag(){for(const el of document.querySelectorAll('.over'))el.classList.remove('over');}
 document.addEventListener('dragleave',endDrag);
-document.addEventListener('drop',e=>{e.preventDefault();endDrag();if(e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+document.addEventListener('drop',e=>{e.preventDefault();endDrag();if($('register').hidden&&e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
 $('subjects').addEventListener('pointerover',e=>{
   const code=e.target.closest('.subject')?.dataset.course;
   document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));
@@ -202,4 +207,4 @@ $('subjects').addEventListener('pointerleave',()=>document.querySelectorAll('.ev
 media.addEventListener('change',()=>{if(!manualView&&!fix){view=media.matches?'list':'grid';renderCalendar();}renderStudio();});
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
 try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
-demo();
+startPlanner();

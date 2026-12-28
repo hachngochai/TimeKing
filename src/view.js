@@ -39,11 +39,19 @@ function modal(title,body,foot=''){
   $('modalBody').querySelector('[autofocus]')?.focus();
   return dialogId;
 }
-function home(){
-  $('editor').hidden=false;$('library').hidden=true;
-  $('savedTab').classList.remove('active');$('editorTab').classList.add('active');
+function showPage(page){
+  if(page!=='register')stopCountdown();
+  for(const [id,tab] of [['editor','editorTab'],['library','savedTab'],['register','registerTab']]){
+    $(id).hidden=id!==page;
+    $(tab).classList.toggle('active',id===page);
+    if(id===page)$(tab).setAttribute('aria-current','page');
+    else $(tab).removeAttribute('aria-current');
+  }
+  document.querySelector('footer [data-act="reset"]').hidden=page==='register';
 }
+function home(){showPage('editor');}
 function setSource(db,name,isDemo=false){
+  if(!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
   buildingCache.clear();
   database=db;filename=name;sample=isDemo;database.session=Date.now();
   prefs=defaultPrefs();pins={};week=0;
@@ -86,11 +94,15 @@ function render(){
   $('stats').innerHTML=[['book',(partial?placed+'/'+selected.length:placed)+' học phần'],['layers',(total||'–')+' tín chỉ'+(total&&credits.includes(0)?' *':'')],['calendar',new Set(chosenPlan().flatMap(o=>o.meetings.map(m=>m.day))).size+' ngày học']].map(([i,v])=>`<span>${icon(i,17)}${v}</span>`).join('');
   $('stats').title='Tổng toàn kỳ. Dấu * cho biết có học phần không tính tín chỉ hoặc thiếu dữ liệu.';
   $('sample').textContent=filename;
-  $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':filename;
+  $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':database.dktc?'Xem tất cả lớp đã nhập từ ĐKTC':filename;
   $('sheetDrop').classList.toggle('loaded',!sample);
   $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong><small>Excel, CSV</small></span>`;
   $('sheetDrop').title=sample?'Tải thời khóa biểu Excel hoặc CSV':filename;
-  $('sourceNote').innerHTML=sample?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
+  $('sourceNote').innerHTML=sample||database.dktc?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
+  const unscheduled=chosenPlan().filter(o=>o.untimed).map(o=>o.code);
+  $('dktcBar').hidden=!database.dktc&&!unscheduled.length;
+  $('dktcBar').innerHTML=(database.dktc?button('dktcBrowse',icon('list',17)+'Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn'):'')+
+    (unscheduled.length?'<small>Chưa có giờ học · '+esc(unscheduled.join(', '))+'</small>':'');
   renderStudio();
   $('config').classList.toggle('on',JSON.stringify(prefs)!==JSON.stringify(defaultPrefs()));
   $('run').disabled=!selected.length;
@@ -104,7 +116,7 @@ function render(){
   $('planNo').title='Xem các phương án';
   if(drafting()||result.partial)$('planNo').textContent=`Đã xếp ${placed}/${selected.length} môn`;
   document.querySelector('.pager').classList.toggle('single',drafting()||!!result.partial);
-  $('status').innerHTML=n&&!partial?icon('check',15)+'Không trùng lịch':'';
+  $('status').innerHTML=n&&!partial&&!unscheduled.length?icon('check',15)+'Không trùng lịch':'';
   $('planAlert').hidden=!(result.partial||result.limited);
   $('planAlert').textContent=result.partial?result.why:result.limited?'Đã chạm giới hạn tìm kiếm. Có thể còn lịch tốt hơn.':'';
   $('week').disabled=!n;
@@ -146,6 +158,7 @@ function renderCalendar(){
     cal.innerHTML=!selected.length?emptyBlock('Sẵn sàng xếp lịch','Đã có '+database.courses.size+' học phần. Tìm môn theo tên, mã học phần hoặc mã lớp.','add','Chọn học phần'):
       drafting()&&!week?emptyBlock('Chọn lớp đầu tiên','Mở một học phần rồi chọn nhóm lớp muốn xếp.','nextCourse','Chọn lớp'):
       !chosenPlan().length?emptyBlock(result.limited?'Chưa tìm được lịch':'Không xếp được lịch',result.why,'config','Tùy chọn xếp lịch'):
+      !chosenPlan().some(o=>o.meetings.length)?emptyBlock('Chưa có giờ học','Các lớp chưa có giờ vẫn được giữ trong danh sách.','add','Thêm học phần'):
       emptyBlock('Tuần '+week+' không có buổi học','Các lớp của bạn học vào những tuần khác.','all','Xem tất cả tuần');
     return;
   }
