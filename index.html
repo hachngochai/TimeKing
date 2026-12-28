@@ -529,6 +529,161 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .event .classNo,.event .code b{font-size:11px}
   .hours span i{display:none}
 }
+
+/* Fast Register */
+#register{max-width:1296px;margin:auto}
+.regLinks .btn{font-weight:600;text-decoration:none}
+#regClock,.regCode,.regSide strong,.regBatchList{font-variant-numeric:tabular-nums}
+.regGrid{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26vw,364px);gap:var(--gap);align-items:start}
+.regNote{background:var(--light);color:var(--accent);border-radius:10px;padding:11px 16px;font-size:.875rem;line-height:1.55;margin-bottom:var(--gap)}
+.regNote button{text-decoration:underline}
+.regSide{position:sticky;top:12px;padding:var(--edge);display:grid;gap:14px}
+.regSide .between>strong{color:var(--green);font-size:1.15rem}
+.regSide progress{display:block;appearance:none;border:0;border-radius:9px;width:100%;height:8px;background:var(--faint);overflow:hidden;accent-color:var(--green)}
+.regSide progress::-webkit-progress-bar{background:var(--faint)}
+.regSide progress::-webkit-progress-value{background:var(--green);border-radius:9px}
+.regSide progress::-moz-progress-bar{background:var(--green)}
+.regBatch{padding-top:16px;margin-top:4px;border-top:1px solid var(--line)}
+.regBatchList{max-height:24vh;overflow:auto;font-size:.875rem;line-height:1.5}
+.regBatchList .between{padding:6px 0}
+.regBatchList span{text-align:right;color:var(--sub);overflow-wrap:anywhere}
+.regSide .textbtn{justify-self:center;color:var(--sub);font-size:.81rem}
+.regPrompt,.regOtp{font-size:.885rem;line-height:1.55;color:var(--sub)}
+.regOtp{background:var(--light);color:var(--accent);display:flex;align-items:flex-start;gap:9px;border-radius:11px;padding:14px}
+.regOtp p{color:var(--ink);margin-top:4px;font-size:.85rem}
+.regSide>.btn{width:100%}
+.regStageAll{color:var(--accent);font-size:.86rem}
+.regTabs{padding:14px var(--edge);gap:5px;display:flex;flex-wrap:wrap}
+.regTabs button{height:36px;font-size:.885rem;border-radius:9px;color:var(--sub);padding-inline:11px;gap:6px}
+.regTabs button:hover{background:var(--tint)}
+.regTabs button[aria-pressed=true]{color:var(--accent);background:var(--light)}
+.regTabs b{font-size:.8rem}
+.regHeads,.regItem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 134px;align-items:center;gap:10px;padding:14px var(--edge)}
+.regHeads{background:var(--tint);border-block:1px solid var(--line);color:var(--sub);font-size:.8rem;font-weight:600;padding-block:11px}
+.regHeads span:last-child{text-align:center}
+.regItem{min-height:92px}
+.regItem+.regItem{border-top:1px solid var(--faint)}
+.regCourse{display:flex;align-items:center;gap:10px;font-size:.93rem;line-height:1.4;overflow-wrap:anywhere}
+.regCourse small{margin-top:3px}
+.regStar{flex:none;margin-left:-5px;color:var(--soft)}
+.regStar[aria-pressed=true]{color:#dc8b11}
+.regStar[aria-pressed=true] svg{fill:#ffcf55}
+.regCodes,.regControls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.regControls{flex-direction:column}
+.regCode{border-radius:9px;border:1px solid var(--line);gap:7px;height:auto;min-height:39px;padding:7px 10px;max-width:100%;background:var(--tint);overflow-wrap:anywhere}
+.regCode b{font-size:1rem;letter-spacing:.025em}
+.regCode span{font-size:.75rem;color:var(--sub)}
+.regCode svg,.regCode:hover{color:var(--accent)}
+.regCode:hover{border-color:var(--accent);background:var(--light)}
+.regMark{height:36px;padding:0 10px;width:100%;border-radius:9px;font-size:.85rem;gap:6px}
+.ready .regMark{color:var(--accent);background:var(--light);border-color:transparent}
+.done .regMark{color:var(--green);background:var(--mint);border-color:transparent}
+.full .regMark{color:var(--danger)}
+.regFull{color:var(--sub);font-size:.8rem;padding:2px 5px}
+.full .regFull,.regFull:hover{color:var(--accent)}
+.regTip{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:14px var(--edge)}
+.regLinked{padding:0 var(--edge) 14px}
+.regReviewTitle{margin-top:18px;font-size:.94rem}
+#regResults label{cursor:pointer}
+#regResults input{accent-color:var(--accent);width:19px;height:19px;flex:none}
+#regAlternatives .picker b{flex:none;margin-left:auto;color:var(--accent);font-size:.83rem}
+@media(max-width:1120px){
+  .regCourse .courseIcon{display:none}
+  .regHeads,.regItem{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 126px}
+  .regCourse{gap:5px}
+  .regTabs button{padding-inline:8px}
+}
+@media(710px < width <= 1030px){
+  .topbar{gap:22px}nav,.topright{gap:13px}.help span,.vbar{display:none}
+}
+@media(710px < width <= 840px){.topright .hust{display:none}.nav{font-size:.86rem;gap:5px}}
+@media(max-width:960px){
+  .regGrid{display:flex;flex-direction:column}
+  .regGrid>.panel{width:100%}
+  .regSide{order:-1;position:static;grid-template-columns:1fr 1fr;gap:10px 17px;align-items:center}
+  .regSide>.between:first-child,.regSide progress,.regSide>small{grid-column:1/-1}
+  .regBatch{border:none;padding:0;margin:0}
+  .regSide .regOtp{grid-column:2;grid-row:3/5;align-self:stretch}
+  .regBatchList,.regPrompt{grid-column:1}
+  .regBatchList{max-height:94px}
+  .regSide>.primary{grid-column:2;grid-row:5}
+  .regSide>.regStageAll{grid-column:1;grid-row:5}
+  .regSide>.textbtn{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:710px){
+  nav{justify-content:space-between;gap:7px}.nav{gap:5px;padding-inline:1px;font-size:.86rem}
+  #savedN:not(:empty){margin-left:0;font-size:.73rem;padding:1px 4px}
+  .regLinks{width:100%}.regLinks .btn{flex:1;padding:0 9px;gap:6px}
+  .regHeads{display:none}
+  .regItem{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:9px;border-top:1px solid var(--faint)}
+  .regControls{grid-column:2;grid-row:1/3;align-self:center}
+  .regCourse,.regCodes{grid-column:1}
+  .regMark{width:auto;padding:0 9px;font-size:.8rem;gap:4px}
+  .regCode{min-height:36px;padding:6px 8px}
+  .regCode b{font-size:.92rem}
+  .regStar{width:26px}
+  .regTabs{padding:9px 8px;gap:3px;justify-content:space-between}
+  .regTabs button{font-size:.8rem;gap:4px;padding-inline:6px}
+}
+@media(max-width:550px){
+  nav .nav svg{display:none}
+  .regSide{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px}
+  .regSide h2,.regSide h3{font-size:.94rem}
+  .regBatch,.regSide>.btn:disabled,.regSide>small{display:none}
+  .regSide>.btn{height:37px}
+  .regBatchList{display:flex;gap:8px;flex-wrap:wrap}
+  .regBatchList .between{background:var(--light);padding:4px 7px;border-radius:6px;font-size:.8rem}
+  .regBatchList span{display:none}
+  .regSide .regOtp{padding:8px 10px;gap:7px;font-size:.83rem}
+  .regOtp p,.regPrompt{font-size:.8rem}
+  .regSide .textbtn{align-self:center;min-height:24px}
+  .regNote{font-size:.8rem;margin-bottom:12px}
+  .regGrid{gap:12px}
+  .regSide .between>strong{font-size:1rem}
+  .regTabs button{font-size:.775rem;gap:3px;padding-inline:4px}
+  .regLinks .btn{min-width:0;white-space:normal}
+}
+@media(max-width:380px){
+  .regTabs{display:grid;grid-template-columns:1fr 1fr}
+  .nav{font-size:.79rem;gap:3px}
+  .regLinks .btn{font-size:.81rem;padding:0 6px}
+  .regItem{grid-template-columns:minmax(0,1fr);gap:7px}
+  .regControls{grid-column:1;grid-row:auto;flex-direction:row;justify-content:space-between}
+  .regCourse{font-size:.9rem}
+}
+
+#dktcPaste{grid-column:1/-1;justify-self:start;min-height:26px}
+#dktcBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding:11px var(--edge);border-top:1px solid var(--faint);background:var(--light)}
+#dktcSummary{font-size:.875rem;line-height:1.5;color:var(--sub);margin-top:9px}
+#dktcText{margin-bottom:8px;min-height:132px}
+#modalBody a{color:var(--accent);font-weight:600}
+.dktcRemember{display:flex;align-items:center;gap:6px;font-size:.875rem;margin-top:14px}
+.dktcRemember input{accent-color:var(--accent);height:17px;width:17px}
+dialog:has(#dktcView){width:min(860px,95vw)}
+.dktcFilters{display:grid;grid-template-columns:minmax(0,1fr) 185px;gap:10px;margin:14px 0 9px}
+#dktcRows{max-height:48dvh;overflow:auto;margin:8px 0 12px;scrollbar-width:thin;border-block:1px solid var(--line)}
+.dktcRow{display:grid;grid-template-columns:minmax(0,1fr) 132px 113px;align-items:center;gap:14px;padding:14px 10px 14px 2px;font-size:.9rem}
+.dktcRow+.dktcRow{border-top:1px solid var(--line)}
+.dktcRow>div:last-child{display:flex;align-items:center;flex-direction:column;gap:6px}
+.dktcRow small{margin-top:3px}
+.dktcRow b{font-size:.8rem}
+.dktcRow .registered{color:var(--green)}
+.dktcRow .unavailable{color:var(--sub)}
+.dktcRow .textbtn{font-size:.8rem}
+@media(max-width:960px){
+  #dktcPaste{flex:none;min-height:34px}
+  .sources{flex-wrap:wrap}
+  .sources .drop{min-width:112px}
+}
+@media(max-width:600px){
+  .sources .drop{min-width:42%}
+  .sources .between{margin-left:auto}
+  .dktcFilters{grid-template-columns:minmax(0,1fr) 114px}
+  .dktcFilters select.field{font-size:.82rem;padding-left:6px;padding-right:22px}
+  .dktcRow{grid-template-columns:minmax(0,1fr) 100px;gap:6px 9px;padding-right:0}
+  .dktcRow>div:first-child{grid-column:1/-1}
+  .dktcRow>div:nth-child(2){display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -545,6 +700,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
     </button>
     <nav aria-label="Điều hướng">
       <button class="nav active" id="editorTab" data-act="home"><i data-icon="calendar"></i>Soạn lịch</button>
+      <button class="nav" id="registerTab" data-act="register" title="Fast Register"><i data-icon="bolt"></i>Đăng ký nhanh</button>
       <button class="nav" id="savedTab" data-act="saved"><i data-icon="bookmark"></i>Lịch đã lưu<span id="savedN"></span></button>
     </nav>
     <div class="topright">
@@ -580,6 +736,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
             <span><strong>Ảnh mã HP</strong><small>Hoặc Ctrl + V</small></span>
             <i data-icon="upload"></i>
           </button>
+          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
           <div id="sourceNote"></div>
         </section>
         <section class="panel chosen">
@@ -633,6 +790,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
             </div>
           </div>
         </div>
+        <div id="dktcBar" hidden></div>
         <div id="walkBar" hidden></div>
         <div id="planAlert" role="status" hidden></div>
         <div id="previewBar" hidden></div>
@@ -640,6 +798,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
       </section>
     </div>
   </div>
+  <div id="register" hidden></div>
   <div id="library" hidden></div>
   <footer><span><i data-icon="shield"></i>Dữ liệu của bạn được xử lý trên thiết bị này.</span><button data-act="reset">Đặt lại lịch</button></footer>
 </main>
@@ -1459,6 +1618,10 @@ async function fullScan(canvases,progress,isCancelled) {
 
 'use strict';
 const paths={
+ bolt:'M13 2 4 14h7l-1 8 10-12h-8z',
+ external:'M14 4h6v6m0-6L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5',
+ star:'m12 3 2.9 5.8 6.4 1-4.7 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.7-4.5 6.4-1z',
+ square:'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z',
  route:'M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm12 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM9 5h8a3.5 3.5 0 1 1 0 7H7a3.5 3.5 0 1 0 0 7h8',
  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
  sidebar:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4 0v16M5.8 8h.5m-.5 4h.5',
@@ -1560,11 +1723,19 @@ function modal(title,body,foot=''){
   $('modalBody').querySelector('[autofocus]')?.focus();
   return dialogId;
 }
-function home(){
-  $('editor').hidden=false;$('library').hidden=true;
-  $('savedTab').classList.remove('active');$('editorTab').classList.add('active');
+function showPage(page){
+  if(page!=='register')stopCountdown();
+  for(const [id,tab] of [['editor','editorTab'],['library','savedTab'],['register','registerTab']]){
+    $(id).hidden=id!==page;
+    $(tab).classList.toggle('active',id===page);
+    if(id===page)$(tab).setAttribute('aria-current','page');
+    else $(tab).removeAttribute('aria-current');
+  }
+  document.querySelector('footer [data-act="reset"]').hidden=page==='register';
 }
+function home(){showPage('editor');}
 function setSource(db,name,isDemo=false){
+  if(!db.dktc)try{sessionStorage.removeItem(lastGridKey);}catch{}
   buildingCache.clear();
   database=db;filename=name;sample=isDemo;database.session=Date.now();
   prefs=defaultPrefs();pins={};week=0;
@@ -1607,11 +1778,15 @@ function render(){
   $('stats').innerHTML=[['book',(partial?placed+'/'+selected.length:placed)+' học phần'],['layers',(total||'–')+' tín chỉ'+(total&&credits.includes(0)?' *':'')],['calendar',new Set(chosenPlan().flatMap(o=>o.meetings.map(m=>m.day))).size+' ngày học']].map(([i,v])=>`<span>${icon(i,17)}${v}</span>`).join('');
   $('stats').title='Tổng toàn kỳ. Dấu * cho biết có học phần không tính tín chỉ hoặc thiếu dữ liệu.';
   $('sample').textContent=filename;
-  $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':filename;
+  $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':database.dktc?'Xem tất cả lớp đã nhập từ ĐKTC':filename;
   $('sheetDrop').classList.toggle('loaded',!sample);
   $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong><small>Excel, CSV</small></span>`;
   $('sheetDrop').title=sample?'Tải thời khóa biểu Excel hoặc CSV':filename;
-  $('sourceNote').innerHTML=sample?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
+  $('sourceNote').innerHTML=sample||database.dktc?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
+  const unscheduled=chosenPlan().filter(o=>o.untimed).map(o=>o.code);
+  $('dktcBar').hidden=!database.dktc&&!unscheduled.length;
+  $('dktcBar').innerHTML=(database.dktc?button('dktcBrowse',icon('list',17)+'Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn'):'')+
+    (unscheduled.length?'<small>Chưa có giờ học · '+esc(unscheduled.join(', '))+'</small>':'');
   renderStudio();
   $('config').classList.toggle('on',JSON.stringify(prefs)!==JSON.stringify(defaultPrefs()));
   $('run').disabled=!selected.length;
@@ -1625,7 +1800,7 @@ function render(){
   $('planNo').title='Xem các phương án';
   if(drafting()||result.partial)$('planNo').textContent=`Đã xếp ${placed}/${selected.length} môn`;
   document.querySelector('.pager').classList.toggle('single',drafting()||!!result.partial);
-  $('status').innerHTML=n&&!partial?icon('check',15)+'Không trùng lịch':'';
+  $('status').innerHTML=n&&!partial&&!unscheduled.length?icon('check',15)+'Không trùng lịch':'';
   $('planAlert').hidden=!(result.partial||result.limited);
   $('planAlert').textContent=result.partial?result.why:result.limited?'Đã chạm giới hạn tìm kiếm. Có thể còn lịch tốt hơn.':'';
   $('week').disabled=!n;
@@ -1667,6 +1842,7 @@ function renderCalendar(){
     cal.innerHTML=!selected.length?emptyBlock('Sẵn sàng xếp lịch','Đã có '+database.courses.size+' học phần. Tìm môn theo tên, mã học phần hoặc mã lớp.','add','Chọn học phần'):
       drafting()&&!week?emptyBlock('Chọn lớp đầu tiên','Mở một học phần rồi chọn nhóm lớp muốn xếp.','nextCourse','Chọn lớp'):
       !chosenPlan().length?emptyBlock(result.limited?'Chưa tìm được lịch':'Không xếp được lịch',result.why,'config','Tùy chọn xếp lịch'):
+      !chosenPlan().some(o=>o.meetings.length)?emptyBlock('Chưa có giờ học','Các lớp chưa có giờ vẫn được giữ trong danh sách.','add','Thêm học phần'):
       emptyBlock('Tuần '+week+' không có buổi học','Các lớp của bạn học vào những tuần khác.','all','Xem tất cả tuần');
     return;
   }
@@ -2164,6 +2340,7 @@ function renderStudio(){
   renderSubjects();
 }
 function describeChoice(o){
+  if(o.untimed)return `<small>${esc(o.untimed.kind)} · Chưa có giờ học</small><small>${esc(o.untimed.note)}</small>`;
   return o.meetings.map(m=>`<small>${esc(m.kind)} ${o.ids.length>1?esc(m.id)+' · ':''}${m.day===8?'CN':'T'+m.day} · ${clock(m.start)}–${clock(m.end)} · ${esc(m.room||'Chưa có phòng')}</small>`).join('');
 }
 function choiceCard(c,o){
@@ -2171,8 +2348,8 @@ function choiceCard(c,o){
   const meta=[...new Set(o.meetings.flatMap(m=>[m.teacher,m.program,m.group]).filter(Boolean))].join(' · ');
   const cls=state.blocked?'clash':state.shift?'shift':state.locked?'locked':'safe';
   const index=c.options.indexOf(o),attrs=`data-id="${c.code}" data-index="${index}"`;
-  return `<div class="optionCard ${cls}" ${attrs} data-movable="${!state.blocked}" title="${esc(o.meetings.map(m=>describe(m)+' · Tuần '+(m.raw||'chưa rõ')).join('\n'))}">
-    <div class="between"><strong>${icon('grip',16)} ${esc(o.label)}</strong>${button('preview',icon('eye',17),'iconbtn',attrs+' aria-label="Xem trước lớp '+esc(o.label)+'"')}</div>
+  return `<div class="optionCard ${cls}" ${attrs} data-movable="${!state.blocked&&!o.untimed}" title="${esc(o.meetings.map(m=>describe(m)+' · Tuần '+(m.raw||'chưa rõ')).join('\n'))}">
+    <div class="between"><strong>${o.untimed?'':icon('grip',16)} ${esc(o.label)}</strong>${o.untimed?'':button('preview',icon('eye',17),'iconbtn',attrs+' aria-label="Xem trước lớp '+esc(o.label)+'"')}</div>
     ${describeChoice(o)}${meta?'<small>'+esc(meta)+'</small>':''}
     <div class="between outcome"><span>${esc(state.label)}</span>${!state.blocked?button(state.locked?'unlock':'place',state.locked?'Bỏ ghim':state.shift?'Thử đổi':'Ghim lớp','textbtn',attrs):''}</div>
   </div>`;
@@ -2225,7 +2402,7 @@ function cancelPreview(){
 }
 function previewOption(code,index,persistent=false){
   const option=byCode(code)?.options[index];
-  if(!option||fix)return;
+  if(!option||option.untimed||fix)return;
   const state=optionState(option,chosenPlan(),pins,prefs);
   preview={option,state,persistent};
   $('previewBar').hidden=false;
@@ -2476,6 +2653,461 @@ function prioritizeWalk(enabled=prefs.rank!=='walk'){
 }
 
 'use strict';
+
+// State belongs to one imported timetable in this tab. Only explicit user actions
+// add a group to the current batch or mark its result as successful.
+const registrationSource=()=>sample?'demo':database.registrationSource||database.session;
+const regKey=o=>JSON.stringify([o.code,o.ids]);
+const freshRegistration=()=>({marks:{},full:{},stars:[],opens:''});
+function regStatus(o,state){
+  const mark=state.marks[regKey(o)];
+  if(mark==='done')return mark;
+  return o.ids.some(id=>state.full[o.code]?.includes(id))?'full':mark||'todo';
+}
+function registrationCodes(option){
+  const parts=option.ids.map(id=>{
+    const kinds=option.untimed?[option.untimed.kind]:[...new Set(option.meetings.filter(m=>m.id===id).map(m=>m.kind).filter(Boolean))];
+    const types=kinds.map(key);
+    const priority=types.some(t=>['tn','thinghiem'].includes(t))?0:
+      types.some(t=>['bt','baitap','ltbt'].includes(t))?1:2;
+    return {id,kind:kinds.join(' / '),priority};
+  });
+  return parts.sort((a,b)=>a.priority-b.priority);
+}
+function registrationRows(plan,state){
+  return plan.map(option=>({option,status:regStatus(option,state),star:state.stars.includes(option.code)}))
+    .sort((a,b)=>Number(b.star)-Number(a.star));
+}
+function stageRemaining(plan,state){
+  for(const o of plan)if(regStatus(o,state)==='todo')state.marks[regKey(o)]='ready';
+}
+function registrationBackups(course,plan,preferences,excluded){
+  const others=plan.filter(o=>o.code!==course.code);
+  return course.options.filter(o=>!o.ids.some(id=>excluded.includes(id))&&
+    inProgram(o,preferences.program)&&o.meetings.every(m=>allowedTime(m,preferences))&&
+    !others.some(other=>collide(o,other)));
+}
+function registrationCountdown(when,now=Date.now()){
+  if(!when)return '';
+  const seconds=Math.ceil((Date.parse(when+':00+07:00')-now)/1000);
+  if(!Number.isFinite(seconds))return '';
+  if(seconds<=0)return 'Đã đến giờ hẹn';
+  const days=Math.floor(seconds/86400);
+  return (days?days+' ngày ':'')+[Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
+}
+
+let registration,registrationId,registrationTimer,regFilter='all';
+const regStoreKey=()=> 'timeking:register:v1:'+registrationId;
+function openRegistration(){
+  if(fix)finishFix();
+  cancelPreview();
+  if(registrationId!==registrationSource()||!registration){
+    registrationId=registrationSource();
+    registration=freshRegistration();
+    for(const course of database.courses.values())for(const o of course.options){
+      if(o.registered)registration.marks[regKey(o)]='done';
+    }
+    try{
+      const saved=JSON.parse(sessionStorage.getItem(regStoreKey()));
+      if(saved?.marks&&saved.full&&Array.isArray(saved.stars)&&typeof saved.opens==='string')registration=saved;
+    }catch{}
+  }
+  regFilter='all';
+  showPage('register');
+  renderRegistration();
+}
+function refreshRegistration(){
+  try{sessionStorage.setItem(regStoreKey(),JSON.stringify(registration));}catch{}
+  renderRegistration();
+}
+function stopCountdown(){clearInterval(registrationTimer);}
+function countdownDialog(){
+  modal('Giờ mở đăng ký',`<p class="copy">Đặt mốc đếm ngược theo giờ Việt Nam (UTC+7) cho đợt của bạn. Hãy kiểm tra giờ mở trên thông báo của trường.</p>
+    <label class="formlabel" for="regDate">Ngày và giờ mở</label>
+    <input class="field" id="regDate" type="datetime-local" required value="${esc(registration.opens)}">
+    <small class="warn" id="regDateError" role="alert"></small>`,
+    (registration.opens?button('regClearDate','Bỏ hẹn giờ'):'')+button('regSaveDate','Đặt giờ','btn primary'));
+}
+function setCountdown(value){
+  if(value!==''&&(!registrationCountdown(value)||Date.parse(value+':00+07:00')<=Date.now())){
+    $('regDateError').textContent='Chọn một thời điểm trong tương lai.';return;
+  }
+  registration.opens=value;
+  closeModal();refreshRegistration();
+}
+const portalURL='https://qldt.hust.edu.vn/students';
+const portalLink=()=>`<a href="${portalURL}" class="btn primary regPortal" target="_blank" rel="noopener noreferrer">Mở QLĐT ${icon('external',17)}</a>`;
+// A browser that blocks popups still has the ordinary, isolated link.
+function openPortalWindow(e){
+  if(!e.target.closest('.regPortal')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||innerWidth<960)return;
+  const width=Math.max(800,Math.round(screen.availWidth*.61));
+  const other=window.open('about:blank','_blank',`popup,width=${width},height=${screen.availHeight},left=${screen.availWidth-width},top=0`);
+  if(other){
+    other.opener=null;
+    other.location.replace(portalURL);
+    e.preventDefault();
+  }
+}
+function registrationRow({option:o,status,star}){
+  const code=o.code,done=status==='done',ready=status==='ready',full=status==='full';
+  const codeButtons=registrationCodes(o).map(({id,kind})=>
+    button('regCopy',`${kind?'<span>'+esc(kind)+'</span>':''}<b>${esc(id)}</b>${icon('copy',15)}`,'regCode',
+      `data-id="${esc(id)}" title="Sao chép mã lớp ${esc(id)}" aria-label="Sao chép mã lớp ${esc(id)}"`)).join('');
+  const title=done?'Sửa kết quả':ready?'Bỏ khỏi lượt này':full?'Bỏ báo hết chỗ':'Đánh dấu đã chọn trên QLĐT';
+  const mark=done?'Đã đăng ký':ready?'Đã chọn':full?'Hết chỗ':'Đánh dấu';
+  return `<article class="regItem ${status}" data-course="${code}">
+    <div class="regCourse">
+      ${button('regStar',icon('star',19),'iconbtn regStar',`data-id="${code}" aria-pressed="${star}" aria-label="Ưu tiên ${code}" title="Đưa môn ưu tiên lên đầu"`)}
+      ${courseIcon(code,selected.indexOf(code))}
+      <div><strong>${esc(byCode(code).title)}</strong><small>${code}${pins[code]?' · Đã ghim':''}${o.untimed?' · Chưa có giờ':''}</small></div>
+    </div>
+    <div class="regCodes">${codeButtons}</div>
+    <div class="regControls">
+      ${button('regMark',icon(full?'undo':ready||done?'check':'square',16)+mark,'btn regMark',
+        `data-id="${code}" aria-label="${title} · ${code}" title="${title}" aria-pressed="${ready||done}"`)}
+      ${done?'':button('regFull',full?'Xem lớp khác':'Hết chỗ?','textbtn regFull',`data-id="${code}"`)}
+    </div>
+  </article>`;
+}
+function renderRegistration(){
+  stopCountdown();
+  const root=$('register'),plan=chosenPlan(),rows=registrationRows(plan,registration);
+  const focused=root.contains(document.activeElement)?document.activeElement.dataset:null;
+  const done=rows.filter(r=>r.status==='done').length,ready=rows.filter(r=>r.status==='ready');
+  const missing=selected.filter(code=>!plan.some(o=>o.code===code));
+  const pending=rows.length-done-ready.length;
+  const remaining=rows.filter(r=>r.status==='todo').length;
+  if(!rows.length){
+    root.innerHTML=emptyBlock('Chưa có lớp để đăng ký','Hãy chọn một phương án trong Soạn lịch hoặc mở lịch đã lưu.','home','Soạn lịch')+
+      (database.dktc?button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp'):'');
+    return;
+  }
+  const tabs=[['all','Tất cả',rows.length],['todo','Cần chọn',pending],['ready','Đã chọn',ready.length],['done','Đã đăng ký',done]];
+  const visible=rows.filter(r=>regFilter==='all'||r.status===regFilter||(regFilter==='todo'&&r.status==='full'));
+  const timer=registrationCountdown(registration.opens);
+  root.innerHTML=`<section class="headline">
+    <div>
+      <div class="row"><h1>Đăng ký nhanh</h1><span class="badge" title="${esc(filename)}">${esc(filename)}</span></div>
+      <div class="stats"><span>${icon('layers',16)}${rows.length} học phần</span><span>${icon('calendar',16)}Toàn học kỳ</span></div>
+    </div>
+    <div class="row regLinks">
+      ${button('regDate',icon('clock',17)+`<span id="regClock">${timer||'Đặt giờ mở'}</span>`,'btn',`title="Giờ Việt Nam · ${esc(registration.opens.replace('T',' '))}"`)}
+      ${portalLink()}
+    </div>
+  </section>
+  ${sample||missing.length?`<div class="regNote">${sample?'Mã lớp mẫu chỉ để thử. Hãy tải tệp học kỳ trước khi đăng ký. ':''}${missing.length?'Chưa xếp '+missing.join(', ')+'. ':''}${button('home','Về soạn lịch','textbtn')}</div>`:''}
+  ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} Trạng thái khi nhập bảng. Kiểm tra lại trên cổng trường trước khi gửi.</div>`:''}
+  <div class="regGrid">
+    <section class="panel regList">
+      <div class="regTabs" role="group" aria-label="Lọc tiến độ">
+        ${tabs.map(([id,label,n])=>button('regFilter',label+' <b>'+n+'</b>','',`data-id="${id}" aria-pressed="${regFilter===id}"`)).join('')}
+      </div>
+      <div class="regHeads"><span>Học phần</span><span>Nhấn mã để sao chép</span><span>Trạng thái</span></div>
+      ${visible.map(registrationRow).join('')||`<div class="empty"><p>Không có môn ở trạng thái này.</p>${button('regFilter','Xem tất cả','textbtn','data-id="all"')}</div>`}
+      <small class="regTip">${icon('star',15)} Đánh dấu sao để đưa môn ưu tiên lên đầu. Nhấn mã lớp để sao chép.</small>
+      ${plan.some(o=>o.ids.length>1)?'<small class="regLinked">Nếu cần lớp TN, hãy chọn TN trước. Khi LT và BT có mã riêng, chỉ chọn mã BT theo hướng dẫn của trường.</small>':''}
+    </section>
+    <section class="panel regSide">
+      <div class="between"><h2>Tiến độ đăng ký</h2><strong>${done}/${rows.length}</strong></div>
+      <progress value="${done}" max="${rows.length}" aria-label="Số học phần đã đăng ký"></progress>
+      <div class="between regBatch"><h3>Lượt này</h3><span class="number">${ready.length} môn</span></div>
+      ${ready.length?`<div class="regBatchList">${ready.map(({option:o})=>`<div class="between"><b>${o.code}</b><span>${esc(o.label)}</span></div>`).join('')}</div>`:
+        `<p class="regPrompt">${done===rows.length?'Bạn đã đánh dấu thành công tất cả các môn trong danh sách.':remaining?'Chọn lớp trên QLĐT rồi đánh dấu từng môn hoặc cả nhóm tại đây.':'Các môn còn lại đã hết chỗ. Nhấn “Xem lớp khác” để tìm lớp dự phòng.'}</p>`}
+      ${remaining>1&&(regFilter==='all'||regFilter==='todo')?button('regStageAll',icon('layers',16)+'Đánh dấu '+remaining+' môn'+(ready.length?' còn lại':''),'btn regStageAll'):''}
+      <div class="regOtp">${icon('shield',20)}<div><strong>Mỗi lần xác nhận cần OTP 6 số</strong><p>Kiểm tra cả nhóm rồi nhập mã từ Authenticator trực tiếp trên QLĐT.</p></div></div>
+      ${button('regReview',icon('check',17)+'Đối chiếu kết quả','btn primary',ready.length?'':'disabled')}
+      <small>Tiến độ do bạn tự cập nhật trong thẻ này sau khi xem kết quả trên QLĐT.</small>
+      ${button('regReset','Đặt lại tiến độ','textbtn')}
+    </section>
+  </div>`;
+  if(focused?.act){
+    const target=[...root.querySelectorAll('button')].find(b=>b.dataset.act===focused.act&&b.dataset.id===focused.id);
+    target?.focus({preventScroll:true});
+  }
+  if(timer){
+    const tick=()=>{
+      $('regClock').textContent=registrationCountdown(registration.opens);
+      if(Date.parse(registration.opens+':00+07:00')<=Date.now())stopCountdown();
+    };
+    registrationTimer=setInterval(tick,1000);tick();
+  }
+}
+async function copyRegistrationCode(id){
+  try{
+    await navigator.clipboard.writeText(id);
+    toast('Đã sao chép mã lớp '+id);
+  }catch{
+    modal('Sao chép mã lớp','<p class="copy">Sao chép mã đã chọn rồi dán vào ô tìm lớp trên QLĐT.</p><input id="regCopyText" type="text" aria-label="Mã lớp" readonly>');
+    $('regCopyText').value=id;$('regCopyText').select();
+  }
+}
+function markRegistration(code){
+  const o=chosenPlan().find(o=>o.code===code);
+  const status=regStatus(o,registration);
+  if(status==='done'){
+    modal('Sửa tiến độ '+code,`<p class="copy">Bỏ đánh dấu thành công cho lớp ${esc(o.label)} trong TimeKing? Thao tác này không hủy lớp trên QLĐT.</p>`,
+      button('close','Giữ nguyên')+button('regUndo','Bỏ đánh dấu','btn primary',`data-id="${code}"`));
+    return;
+  }
+  if(status==='full')registration.full[code]=registration.full[code].filter(id=>!o.ids.includes(id));
+  else if(status==='ready')delete registration.marks[regKey(o)];
+  else registration.marks[regKey(o)]='ready';
+  refreshRegistration();
+}
+function reviewRegistration(){
+  const batch=registrationRows(chosenPlan(),registration).filter(r=>r.status==='ready');
+  if(!batch.length)return;
+  modal('Đối chiếu kết quả',`<p class="copy">Sau khi nhập OTP 6 số trên QLĐT, chỉ tích các môn có kết quả thành công. Môn chưa tích vẫn ở lượt này.</p>
+    <div class="between regReviewTitle"><strong>${batch.length} môn đã chọn</strong>${button('regCheckAll','Chọn tất cả','textbtn')}</div>
+    <div id="regResults">${batch.map(({option:o},i)=>`<label class="picker">
+      <input type="checkbox" value="${i}"><span>${o.code} · ${esc(byCode(o.code).title)}<small>${esc(o.label)}</small></span>
+    </label>`).join('')}</div>`,button('close','Quay lại')+'<button class="btn primary" id="regApply" disabled>Lưu kết quả</button>');
+  const checked=()=>$('regResults').querySelectorAll('input:checked');
+  $('regResults').onchange=()=>{$('regApply').disabled=!checked().length;};
+  $('regApply').onclick=()=>{
+    const completed=checked();
+    for(const item of completed)registration.marks[regKey(batch[+item.value].option)]='done';
+    closeModal();refreshRegistration();toast('Đã ghi nhận '+completed.length+' môn thành công trong TimeKing.');
+  };
+}
+function chooseBackup(code){
+  const current=chosenPlan().find(o=>o.code===code);
+  const already=registration.full[code]||[];
+  const parts=registrationCodes(current);
+  const full=regStatus(current,registration)==='full';
+  modal('Lớp dự phòng · '+code,`<p class="copy">Chọn mã đã hết chỗ. TimeKing lọc theo lịch cả kỳ, khung giờ và chương trình. Kiểm tra chỗ trống trên QLĐT.</p>
+    <label class="formlabel" for="regUnavailable">Mã lớp hết chỗ</label>
+    <select class="field" id="regUnavailable" ${full||parts.length===1?'disabled':''}>${parts.map(({id,kind})=>`<option value="${esc(id)}" ${already.includes(id)?'selected':''}>${esc(id)} · ${esc(kind||code)}</option>`).join('')}</select>
+    <div id="regAlternatives"></div>`,
+    button('close','Đóng')+(full?'':'<button id="regFlag" class="btn">Ghi hết chỗ</button>'));
+  const excluded=()=>[...new Set(already.concat($('regUnavailable').value))];
+  function flag(){
+    registration.full[code]=excluded();
+    delete registration.marks[regKey(current)];
+  }
+  if(!full)$('regFlag').onclick=()=>{flag();closeModal();refreshRegistration();};
+  function show(){
+    const choices=registrationBackups(byCode(code),chosenPlan(),prefs,excluded());
+    const list=$('regAlternatives');
+    list.innerHTML=choices.length?`<div class="notice">Đổi và ghim một nhóm dưới đây sẽ cập nhật lịch trong TimeKing, giữ nguyên các môn khác. Bạn cần chọn lại lớp trên QLĐT.</div>`+
+      choices.map((o,i)=>`<button class="picker" data-backup="${i}"><span><strong>${esc(o.label)}</strong>${o.untimed?describeChoice(o):o.meetings.map(m=>`<small>${esc(m.kind)} · ${esc(describe(m))} · Tuần ${esc(m.raw||'chưa rõ')}</small>`).join('')}</span><b>Đổi &amp; ghim</b></button>`).join(''):
+      '<div class="notice">Chưa có nhóm khác phù hợp. Bạn có thể quay lại Soạn lịch để thay đổi điều kiện hoặc xếp lại các môn.</div>';
+    list.onclick=e=>{
+      const selectedButton=e.target.closest('button[data-backup]');
+      if(!selectedButton)return;
+      const next=choices[+selectedButton.dataset.backup];
+      const keep={...labelsOf(chosenPlan()),[code]:next.label};
+      flag();pins[code]=next.label;
+      closeModal();compute(keep,week);
+      regFilter='all';refreshRegistration();toast('Đã đổi '+code+' sang '+next.label+'. Hãy kiểm tra lại trên QLĐT.');
+    };
+  }
+  $('regUnavailable').onchange=show;show();
+}
+const registerActions={
+  register:openRegistration,regCopy:copyRegistrationCode,regMark:markRegistration,regFull:chooseBackup,regReview:reviewRegistration,
+  regStageAll:()=>{stageRemaining(chosenPlan(),registration);regFilter='all';refreshRegistration();},
+  regDate:countdownDialog,regClearDate:()=>setCountdown(''),
+  regSaveDate:()=>{if($('regDate').reportValidity())setCountdown($('regDate').value);},
+  regFilter:id=>{regFilter=id;renderRegistration();},
+  regStar:code=>{
+    const stars=registration.stars;
+    registration.stars=stars.includes(code)?stars.filter(c=>c!==code):stars.concat(code);
+    refreshRegistration();
+  },
+  regUndo:code=>{
+    delete registration.marks[regKey(chosenPlan().find(o=>o.code===code))];
+    closeModal();refreshRegistration();
+  },
+  regCheckAll:()=>{
+    for(const input of $('regResults').querySelectorAll('input'))input.checked=true;
+    $('regResults').onchange();
+  },
+  regReset:()=>modal('Đặt lại tiến độ?',`<p class="copy">Xóa các dấu đã chọn, thành công và hết chỗ của nguồn lịch này trong TimeKing. Các lớp trên QLĐT và lịch đang soạn vẫn giữ nguyên.</p>`,
+    button('close','Hủy')+button('regConfirmReset','Đặt lại','btn primary')),
+  regConfirmReset:()=>{
+    registration.marks={};registration.full={};regFilter='all';
+    closeModal();refreshRegistration();
+  }
+};
+
+'use strict';
+
+// Only the visible class grid is imported. Ignore surrounding navigation and
+// account text. One row can contain several lines in each timetable column.
+function readDktcGrid(text){
+  if(text.length>3000000)throw Error('Bảng quá lớn. Hãy sao chép từng nhóm học phần.');
+  const source=text.replace(/\r\n?/g,'\n').replace(/\u00a0/g,' ');
+  const starts=[...source.matchAll(/^ *\t?(\d+)\t(\d{4,12})\t/gm)];
+  const records=new Map();
+  for(const [i,start] of starts.entries()){
+    const cells=source.slice(start.index,starts[i+1]?.index)
+      .trimStart().split('\t',14).map(clean);
+    const [,id,note,course,type,link,credits,days,times,weeks,rooms,status,result,capacity]=cells;
+    const match=course?.match(/^([a-z]{1,8}\d[a-z\d]{1,12})\s*[-–—]\s*(.+)$/i);
+    if(!match||cells.length<14||!type)throw Error('Thiếu cột ở lớp '+id+'. Sao chép đủ hàng từ số thứ tự đến sĩ số.');
+    const code=normCode(match[1]),title=clean(match[2]);
+    const counts=capacity.match(/^(\d+)\s*\/\s*(\d+)/);
+    const success=['thanhcong','dadangky'].includes(key(result));
+    const closed=/dongdangky|dadong|chuamo|hethan|ngungdangky|dahuy/.test(key(status));
+    const full=!!(counts&&+counts[1]>=+counts[2])||key(result)==='hetcho';
+    const kind=clean(type.replace(/\s*\((?:Off|On)line\)$/i,''));
+    const record={code,title,id,kind,note,link,credits:parseFloat(credits)||0,status,result,success,closed,full,
+      seats:counts?counts[1]+'/'+counts[2]:'',meetings:[]};
+    if(days||times||weeks||rooms){
+      const [dayLines,timeLines,weekLines,roomLines]=[days,times,weeks,rooms].map(s=>s.split('\n').map(clean));
+      const n=dayLines.length;
+      if(!days||!times||timeLines.length!==n||[weekLines,roomLines].some(lines=>lines.length!==n&&lines.length!==1))
+        throw Error('Các cột lịch học của lớp '+id+' không khớp số buổi. Kiểm tra lại bảng đã sao chép.');
+      for(let j=0;j<n;j++){
+        const day=dayLines[j],time=timeLines[j],part=fold(day).match(/\((s|c|t|sang|chieu|toi)\)/)?.[1];
+        const fields={day,time,part:part==='t'?'toi':part};
+        const when=parseTime(k=>fields[k]||'');
+        if(!when||(!part&&/^tiet\s*[1-6]\b/.test(fold(time))))
+          throw Error('Chưa xác định được giờ hoặc buổi sáng/chiều của lớp '+id+'.');
+        record.meetings.push({...when,raw:weekLines[j]??weekLines[0],room:roomLines[j]??roomLines[0]});
+      }
+    }
+    const k=code+'-'+id;
+    if(records.has(k)&&JSON.stringify(record)!==JSON.stringify(records.get(k)))
+      throw Error('Lớp '+id+' có hai dòng khác nhau. Hãy dùng một bản mới nhất.');
+    records.set(k,record);
+  }
+  if(!records.size)throw Error('Chưa thấy hàng dữ liệu ĐKTC. Sao chép bảng lớp ở Bước 1, gồm cả cột số thứ tự, mã lớp và sĩ số.');
+  return [...records.values()];
+}
+const dktcUnavailable=r=>!r.success&&(r.closed||r.full);
+function dktcCatalog(records){
+  const header=['Mã HP','Tên học phần','Mã lớp','Loại lớp','Thứ','Thời gian','Tuần','Phòng','TC','Mã lớp kèm','Ghi chú'];
+  const rows=[],groups=new Map();
+  for(const r of records){
+    if(!groups.has(r.code))groups.set(r.code,new Map());
+    groups.get(r.code).set(r.id,r);
+    for(const m of r.meetings)rows.push([r.code,r.title,r.id,r.kind,m.day,clock(m.start)+'-'+clock(m.end),m.raw,m.room,r.credits,r.link,r.note]);
+  }
+  const db=rows.length?catalog([[header,...rows]]):{courses:new Map(),validRows:0,issues:[],skippedSheets:0,unknownWeeks:0};
+  const locked={};
+  for(const [code,items] of groups){
+    const list=[...items.values()];
+    const course=db.courses.get(code)||{code,title:list[0].title,credits:list[0].credits,options:[]};
+    // Do not make up an hour for an internship or project. Such a class
+    // may be explicitly pinned, but cannot collide with timed meetings.
+    for(const r of list)if(!r.meetings.length&&!r.link){
+      course.options.push({code,ids:[r.id],label:r.id,meetings:[],untimed:r});
+    }
+    course.options=course.options.filter(o=>o.ids.every(id=>!dktcUnavailable(items.get(id))));
+    const registered=list.filter(r=>r.success);
+    if(registered.length){
+      const option=course.options.find(o=>registered.length===o.ids.length&&registered.every(r=>o.ids.includes(r.id)));
+      if(option){option.registered=true;locked[code]=option.label;}
+      else db.issues.push(code+' · Kiểm tra nhóm lớp đã đăng ký và mã lớp kèm.');
+    }
+    if(course.options.length)db.courses.set(code,course);
+    else db.courses.delete(code);
+  }
+  db.dktc={records,locked};
+  return db;
+}
+function summarizeDktc(records){
+  return {
+    count:records.length,courses:new Set(records.map(r=>r.code)).size,
+    success:records.filter(r=>r.success).length,closed:records.filter(r=>r.closed).length,
+    full:records.filter(r=>r.full).length,untimed:records.filter(r=>!r.meetings.length).length
+  };
+}
+const lastGridKey='timeking:dktc:v1';
+function dktcPaste(){
+  modal('Nhập bảng lớp ĐKTC',`<p class="copy">Trên <a href="https://e.hust.edu.vn/dktc/" target="_blank" rel="noopener noreferrer">ĐKTC HUST</a>, mở <b>Bước 1 · Chọn lớp</b>. Bôi đen các bảng cần dùng, từ cột số thứ tự đến sĩ số, rồi sao chép và dán bên dưới.</p>
+    <label class="formlabel" for="dktcText">Bảng lớp đã sao chép</label>
+    <textarea id="dktcText" autofocus spellcheck="false" autocomplete="off" maxlength="3000000" placeholder="Dán bảng bằng Ctrl + V"></textarea>
+    <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. TimeKing xử lý dữ liệu trong trình duyệt.</small>
+    <div id="dktcSummary" role="status"></div>
+    <label class="dktcRemember"><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
+    button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Nhập vào lịch</button>');
+  let db;
+  const area=$('dktcText'),apply=$('loadDktc');
+  area.oninput=()=>{
+    apply.disabled=true;
+    const summary=$('dktcSummary');
+    if(!area.value.trim()){summary.replaceChildren();return;}
+    try{
+      db=dktcCatalog(readDktcGrid(area.value));
+      const s=summarizeDktc(db.dktc.records);
+      summary.innerHTML=`<div class="notice"><b>${s.courses} học phần · ${s.count} lớp · ${db.validRows} buổi</b><br>${s.success} đã đăng ký · ${s.closed} đã đóng · ${s.full} hết chỗ · ${s.untimed} chưa có giờ<br>Thay lịch đang soạn và ghim các lớp đã đăng ký thành công. Lịch đã lưu được giữ nguyên.</div>`;
+      apply.disabled=false;
+    }catch(error){summary.textContent=error.message;}
+  };
+  apply.onclick=()=>{
+    const save=$('dktcKeep').checked;
+    try{
+      if(save){
+        db.registrationSource=Date.now();
+        sessionStorage.setItem(lastGridKey,JSON.stringify({records:db.dktc.records,id:db.registrationSource}));
+      }else sessionStorage.removeItem(lastGridKey);
+    }catch{toast('Không thể lưu bản nhập khi tải lại thẻ này.');}
+    closeModal();openDktc(db);
+  };
+}
+function openDktc(db){
+  const s=summarizeDktc(db.dktc.records);
+  setSource(db,'ĐKTC · '+s.count+' lớp');
+  pins={...db.dktc.locked};selected=Object.keys(pins);
+  resetStudio('hybrid');compute();
+  toast(`Đã nhập ${s.count} lớp. Ghim ${selected.length} học phần đã đăng ký. Liên kết “Bảng ĐKTC” hiển thị tất cả lớp.`);
+}
+function startPlanner(){
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(lastGridKey));
+    const records=Array.isArray(saved)?saved:saved?.records;
+    if(records?.length){
+      const db=dktcCatalog(records);
+      db.registrationSource=saved.id;
+      openDktc(db);return;
+    }
+  }catch{}
+  demo();
+}
+function dktcBrowse(){
+  const data=database.dktc.records,s=summarizeDktc(data);
+  modal('Bảng ĐKTC · '+s.count+' lớp',`<div id="dktcView">
+    <p class="copy">${s.courses} học phần · ${s.success} đã đăng ký · ${s.closed} đã đóng · ${s.full} hết chỗ · ${s.untimed} chưa có giờ</p>
+    <div class="dktcFilters"><input id="dktcSearch" type="search" placeholder="Mã lớp, học phần, ghi chú…" aria-label="Tìm trong bảng ĐKTC">
+      <select id="dktcFilter" class="field" aria-label="Lọc lớp ĐKTC"><option value="all">Tất cả lớp</option><option value="success">Đã đăng ký</option><option value="open">Còn chỗ</option><option value="closed">Đã đóng</option><option value="full">Hết chỗ</option><option value="untimed">Chưa có giờ</option></select></div>
+    <small id="dktcFound" role="status"></small><div id="dktcRows"></div>
+    <small>Trạng thái và sĩ số tại lúc sao chép. Lớp đóng hoặc hết chỗ chỉ để tra cứu. Kiểm tra điều kiện trên ĐKTC trước khi chọn.</small>
+    </div>`,button('dktcPaste','Nhập bảng mới')+button('close','Đóng','btn primary'));
+  const show=()=>{
+    const q=key($('dktcSearch').value),filter=$('dktcFilter').value;
+    const filtered=data.filter(r=>(!q||key([r.id,r.code,r.title,r.note,r.kind].join(' ')).includes(q))&&
+      (filter==='all'||(filter==='open'?!r.success&&!dktcUnavailable(r):filter==='untimed'?!r.meetings.length:r[filter])));
+    $('dktcFound').textContent=filtered.length+' / '+data.length+' lớp';
+    const box=$('dktcRows');
+    box.innerHTML=filtered.map(r=>{
+      const status=r.success?'Đã đăng ký':r.closed?'Đã đóng':r.full?'Hết chỗ':r.status;
+      const options=byCode(r.code)?.options.filter(o=>o.ids.includes(r.id))||[];
+      const cls=r.success?'registered':dktcUnavailable(r)?'unavailable':'';
+      return `<article class="dktcRow">
+        <div><strong>${esc(r.code)} · ${esc(r.title)}</strong><small>${esc(r.kind)} · ${esc(r.note)}${r.link?' · Kèm '+esc(r.link):''}</small>
+        ${r.meetings.map(m=>`<small>${esc(describe(m))} · Tuần ${esc(m.raw||'chưa rõ')}</small>`).join('')||'<small>Chưa có giờ học</small>'}</div>
+        <div><b class="${cls}">${esc(status)}</b><small>${esc(r.seats)}</small></div>
+        <div>${button('dktcCopy',esc(r.id)+icon('copy',15),'regCode',`data-id="${esc(r.id)}" title="Sao chép mã lớp"`)}
+        ${!options.length||r.success?'':button('dktcFind','Xem trong lịch','textbtn',`data-id="${esc(r.id)}"`)}</div>
+      </article>`;
+    }).join('')||'<p class="notice">Không có lớp phù hợp.</p>';
+    box.scrollTop=0;
+  };
+  $('dktcSearch').oninput=show;$('dktcFilter').onchange=show;show();
+}
+const dktcActions={
+  dktcPaste,dktcBrowse,
+  dktcFind:id=>{closeModal();home();setWide(false);searchField.value=id;searchField.oninput();searchField.focus();},
+  dktcCopy:async id=>{
+    try{await navigator.clipboard.writeText(id);$('dktcFound').textContent='Đã sao chép mã lớp '+id;}
+    catch{$('dktcFound').textContent='Mã lớp '+id+' · Nhấn Ctrl + C để sao chép';$('dktcSearch').value=id;$('dktcSearch').select();}
+  }
+};
+
+'use strict';
 function courseDetails(code){
   const c=byCode(code);
   const current=chosenPlan().find(o=>o.code===code)?.label;
@@ -2522,15 +3154,14 @@ function confirmSave(){
   const title=clean($('planName').value);
   if(!title){$('planName').focus();return;}
   const saved=getSaved();
-  saved.unshift({id:Date.now(),title,sample,filename,session:database.session,pins,prefs,mode,filled,selection:selected.map(byCode),
+  saved.unshift({id:Date.now(),title,sample,filename,session:database.session,registrationSource:registrationSource(),pins,prefs,mode,filled,selection:selected.map(byCode),
     active:Object.fromEntries(chosenPlan().map(o=>[o.code,o.label]))});
   if(persist(saved)){closeModal();$('savedN').textContent=saved.length;toast('Đã lưu “'+title+'” trên thiết bị này.');}
 }
 function savedPage(){
   if(fix)finishFix();
   const saved=getSaved();
-  $('editor').hidden=true;$('library').hidden=false;
-  $('savedTab').classList.add('active');$('editorTab').classList.remove('active');$('savedN').textContent=saved.length||'';
+  showPage('library');$('savedN').textContent=saved.length||'';
   $('library').innerHTML=`<div class="headline"><h1>Lịch đã lưu</h1>${button('home',icon('calendar')+'Soạn lịch','btn primary')}</div>`+
     (!saved.length?emptyBlock('Chưa có lịch đã lưu','Chọn phương án phù hợp rồi nhấn Lưu lịch.','home','Soạn lịch'):
     '<div class="savedgrid">'+saved.map((s,i)=>`<article class="panel savedcard"><div class="between"><h2>${esc(s.title)}</h2>${button('delete',icon('trash'),'iconbtn',`data-index="${i}" aria-label="Xóa lịch"`)}</div>
@@ -2543,7 +3174,7 @@ function restore(index){
   sample=s.sample;filename=s.filename;pins=s.pins;prefs={...defaultPrefs(),...s.prefs};selected=s.selection.map(c=>c.code);
   if(sample) database=catalog([demoRows]);
   else if(!s.session||database.session!==s.session) {
-    database={courses:new Map(s.selection.map(c=>[c.code,c])),validRows:s.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,issues:[],skippedSheets:0,unknownWeeks:0};
+    database={courses:new Map(s.selection.map(c=>[c.code,c])),registrationSource:s.registrationSource||s.session||s.id,validRows:s.selection.flatMap(c=>c.options.flatMap(o=>o.meetings)).length,issues:[],skippedSheets:0,unknownWeeks:0};
     toast('Đã mở các môn đã lưu. Tải lại tệp gốc để chọn thêm môn khác.');
   }
   resetStudio(s.mode||'auto');filled=!!s.filled;home();compute(s.active);
@@ -2587,6 +3218,8 @@ function help(){
     <p class="copy">Bật <b>Đổi lớp</b> để kéo môn đến ô xanh hoặc chạm lần lượt vào môn và giờ mới. Ô đỏ báo trùng lịch hoặc ngoài khung giờ bạn chọn. Khi đổi lớp, cả nhóm buổi học và lớp kèm sẽ thay đổi cùng nhau cho toàn kỳ. Môn đã đổi được ghim, các môn khác giữ nguyên. Dùng Ctrl + Z để hoàn tác, Ctrl + Y để làm lại rồi chọn Xong.</p>
     <h3>4. So sánh và lưu</h3>
     <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
+    <h3>5. Đăng ký nhanh</h3>
+    <p class="copy">Mở QLĐT, nhấn mã lớp trong TimeKing để sao chép và tìm lớp bên QLĐT. Đánh dấu các môn đã chọn để gom thành một lượt. Mỗi lần xác nhận, hãy nhập OTP 6 số trực tiếp trên QLĐT. Đối chiếu kết quả rồi đánh dấu những môn thành công. Nếu hết chỗ, chọn mã bị đầy để xem lớp thay thế phù hợp với lịch cả kỳ.</p>
     <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
 }
 function renderTheme(dark){
@@ -2601,12 +3234,13 @@ function run(){
 }
 let pairNext=false;
 const actions={
+  ...registerActions,...dktcActions,
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
   chooseGroup:(slot,i)=>{const option=fix.slots[+slot].choices[i];closeModal();commitMove(option);},
   undo:()=>stepFix(-1),redo:()=>stepFix(1),
-  home,help,saved:savedPage,close:closeModal,source:sourceInfo,add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
+  home,help,saved:savedPage,close:closeModal,source:()=>database.dktc?dktcBrowse():sourceInfo(),add:addCourses,save:savePlan,confirmSave,config,run,plans:showPlans,
   export:exportDialog,csv:exportCSV,print:()=>{closeModal();window.print();},copy:copyClasses,
   theme:()=>{const dark=!document.documentElement.classList.contains('dark');renderTheme(dark);try{localStorage.setItem('tkTheme',dark?'dark':'light');}catch{}},
   sheet:()=>{pairNext=false;$('sheetFile').click();},sheetAndPics:()=>{pairNext=true;$('sheetFile').click();},
@@ -2637,6 +3271,7 @@ const actions={
   empty:()=>{closeModal();selected=[];pins={};prefs=defaultPrefs();resetStudio();home();compute();},
   demo:()=>{closeModal();demo();}
 };
+$('register').addEventListener('click',openPortalWindow);
 document.addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');
   if(!b||b.disabled)return;
@@ -2660,17 +3295,19 @@ for(const id of ['sheetFile','imageFile'])$(id).onchange=e=>{
   pairNext=false;pendingImages=[];if(files.length)processFiles(files);
 };
 document.addEventListener('paste',e=>{
+  if(!$('register').hidden)return;
   const files=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));
   if(files.length){e.preventDefault();processFiles(files);}
 });
 document.addEventListener('dragover',e=>{
   if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();
+  if(!$('register').hidden)return;
   const isPic=e.dataTransfer.items[0]?.type.startsWith('image/');
   $(isPic?'picDrop':'sheetDrop').classList.add('over');
 });
 function endDrag(){for(const el of document.querySelectorAll('.over'))el.classList.remove('over');}
 document.addEventListener('dragleave',endDrag);
-document.addEventListener('drop',e=>{e.preventDefault();endDrag();if(e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+document.addEventListener('drop',e=>{e.preventDefault();endDrag();if($('register').hidden&&e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
 $('subjects').addEventListener('pointerover',e=>{
   const code=e.target.closest('.subject')?.dataset.course;
   document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));
@@ -2679,7 +3316,7 @@ $('subjects').addEventListener('pointerleave',()=>document.querySelectorAll('.ev
 media.addEventListener('change',()=>{if(!manualView&&!fix){view=media.matches?'list':'grid';renderCalendar();}renderStudio();});
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon,['down','plus'].includes(el.dataset.icon)?16:18));
 try{renderTheme(localStorage.getItem('tkTheme')==='dark');}catch{renderTheme(false);}
-demo();
+startPlanner();
 </script>
 </body>
 </html>
