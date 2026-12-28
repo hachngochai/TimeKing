@@ -16,9 +16,10 @@ header,button,.toolbar,.headline,.dayhead,.hours,.midday,.rule,.fixHelp,
 .courseIcon,.tile,svg{
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
 }
-.tile,.courseIcon,.dayhead,.regHeads,.fixHelp{position:relative}
-.tile::after,.courseIcon::after,.dayhead::after,.regHeads::after,.fixHelp::after{
-  content:'';position:absolute;inset:0;user-select:none;-webkit-user-select:none;border-radius:inherit
+/* .fixHelp uses display:contents on mobile, so it must not host an absolute overlay. */
+.tile,.courseIcon,.dayhead,.regHeads{position:relative}
+.tile::after,.courseIcon::after,.dayhead::after,.regHeads::after{
+  content:'';position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;border-radius:inherit
 }
 button svg,.tile svg,.courseIcon svg,svg[aria-hidden=true],.previewPics img{
   pointer-events:none;-webkit-user-drag:none
