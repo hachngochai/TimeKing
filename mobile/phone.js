@@ -1,4 +1,4 @@
-let screenName='',dayOffset=0,filterWeek=0;
+let screenName='',dayOffset=0,filterWeek=0,dayStamp='';
 const tabs=[
   ['today','today','clock','Hôm nay'],['editor','home','calendar','Lịch'],
   ['scan','photoEnrollment','scan','Quét ảnh'],['register','register','bolt','Đăng ký'],
@@ -40,6 +40,7 @@ function agendaRows(){
 const vnTime=()=>new Date(Date.now()+7*3600000);
 function renderToday(){
   const {rows,source,act}=agendaRows(),now=vnTime();
+  dayStamp=now.toISOString().slice(0,10);
   const day=(now.getUTCDay()+6)%7,dayIndex=(day+dayOffset+7)%7;
   dayOffset=dayIndex-day;
   const days=Array.from({length:7},(_,i)=>new Date(+now+(i-day)*86400000));
@@ -67,7 +68,7 @@ function renderToday(){
       `<div class="freeDay">${icon('coffee',28)}<b>${!rows.length?'Thêm lịch học của bạn':'Chưa có buổi học theo bộ lọc'}</b>
       <small>${!rows.length?'Quét ảnh ĐKTC hoặc mở tệp thời khóa biểu.':'Chọn ngày khác để xem các buổi trong tuần.'}</small></div>`}</div>
     ${untimed?button('enrollment',untimed+' lớp chưa có giờ học '+icon('right',16),'textbtn missingTime'):''}
-    <h2>Truy cập nhanh</h2>${phoneMenu([['enrollment','calendar','Lịch đã đăng ký'],['sheet','sheet','Nhập thời khóa biểu'],['routes','route','Bản đồ bản đang soạn']])}`;
+    <h2>Truy cập nhanh</h2>${phoneMenu([['enrollment','calendar','Lịch đã đăng ký'],['sheet','sheet','Nhập thời khóa biểu'],['routes','route','Bản đồ lịch đang soạn']])}`;
   if($('phoneWeek'))$('phoneWeek').onchange=e=>{filterWeek=+e.target.value;renderToday();};
 }
 function goMobile(page){
@@ -94,6 +95,15 @@ if(window.TKApp)window.TKApp.addListener('backButton',()=>{
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&screenName==='today')renderToday();
 });
+document.addEventListener('click',e=>{
+  const link=e.target.closest('a[target="_blank"]');
+  if(!window.TKNative||!link)return;
+  e.preventDefault();
+  window.TKNative.portal({url:link.href}).catch(()=>toast('Không mở được trang của trường. Kiểm tra trình duyệt trên máy.'));
+});
+setInterval(()=>{
+  if(!document.hidden&&screenName==='today'&&vnTime().toISOString().slice(0,10)!==dayStamp)goMobile('today');
+},60000);
 startPlanner();
 showPage('today');
 resumeAccount();

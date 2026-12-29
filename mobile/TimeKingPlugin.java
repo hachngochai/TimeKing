@@ -23,7 +23,6 @@ import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ExecutorService;
-import org.json.JSONObject;
 
 @CapacitorPlugin(name = "TimeKing")
 public class TimeKingPlugin extends Plugin {
@@ -48,6 +47,18 @@ public class TimeKingPlugin extends Plugin {
             data.put("displayName", user.getDisplayName());
         }
         call.resolve(data);
+    }
+
+    @PluginMethod public void portal(PluginCall call) {
+        String url=call.getString("url","");
+        if(!url.equals("https://e.hust.edu.vn/dktc/") && !url.equals("https://qldt.hust.edu.vn/students")){
+            call.reject("portal");return;
+        }
+        try{
+            getActivity().startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+                .addCategory(Intent.CATEGORY_BROWSABLE));
+            call.resolve();
+        }catch(Exception e){call.reject("portal");}
     }
 
     @PluginMethod public void login(PluginCall call) {
