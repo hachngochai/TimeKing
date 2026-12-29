@@ -5,6 +5,7 @@ on:
     paths: ['mobile/**', '.github/workflows/android-beta.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   browser:
     runs-on: ubuntu-latest
@@ -24,6 +25,7 @@ jobs:
           node test.mjs
           node browser-test.mjs
   android:
+    if: "!startsWith(github.event.head_commit.message, 'Retest Android Beta 1 ')"
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -72,6 +74,7 @@ jobs:
   device:
     runs-on: ubuntu-latest
     needs: android
+    if: always() && !cancelled() && (needs.android.result == 'success' || startsWith(github.event.head_commit.message, 'Retest Android Beta 1 '))
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
@@ -82,14 +85,37 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: actions/download-artifact@v5
+        if: needs.android.result == 'success'
         with:
           name: TimeKing-Beta
           path: mobile/out
+      # Re-run device checks on the exact signed APK when fixing the test runner.
+      - uses: actions/download-artifact@v5
+        if: needs.android.result == 'skipped'
+        with:
+          name: TimeKing-Beta
+          run-id: 52506068448
+          github-token: ${{ github.token }}
+          path: mobile/out
+      - name: Verify the pinned Beta 1 binary
+        if: needs.android.result == 'skipped'
+        working-directory: mobile/out
+        run: |
+          echo "09d951e31a4072832aa20fd9529bb8a45700eb77c7dd9b493c5fa8b83b4ef8d7  TimeKing-1.0.0-beta.1.apk" | sha256sum -c -
+          sha256sum -c TimeKing-1.0.0-beta.1.apk.sha256
       - name: Install and start signed APK on Android 15
         working-directory: mobile
         run: bash emulator.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Verified-TimeKing-Beta
+          path: |
+            mobile/out/*.apk
+            mobile/out/*.sha256
+          retention-days: 7
+          if-no-files-found: error
   publish:
-    if: github.ref == 'refs/heads/android-beta' && startsWith(github.event.head_commit.message, 'Release Android Beta 1 ')
+    if: always() && !cancelled() && needs.browser.result == 'success' && needs.device.result == 'success' && github.ref == 'refs/heads/android-beta' && (startsWith(github.event.head_commit.message, 'Release Android Beta 1 ') || startsWith(github.event.head_commit.message, 'Retest Android Beta 1 '))
     needs: [browser, device]
     runs-on: ubuntu-latest
     permissions:
@@ -97,7 +123,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          name: TimeKing-Beta
+          name: Verified-TimeKing-Beta
           path: out
       - name: Publish verified APK as pre-release
         env:

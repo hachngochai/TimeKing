@@ -2,9 +2,18 @@
 # A fresh Android virtual device. No account, credentials or imported user files.
 set -euo pipefail
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 image="system-images;android-35;google_apis;x86_64"
-sdkmanager --install "emulator" "platform-tools" "$image" > "$RUNNER_TEMP/sdk-install.log"
+sdkmanager --install "$image" > "$RUNNER_TEMP/sdk-install.log"
 echo no | avdmanager create avd --name TimeKingTest --package "$image" --device pixel_6
+if [[ ! -f "$ANDROID_AVD_HOME/TimeKingTest.ini" ]]; then
+  ini=$(find "$HOME" "$RUNNER_TEMP" -name TimeKingTest.ini -print -quit)
+  if [[ -z "$ini" ]]; then avdmanager list avd;exit 1;fi
+  export ANDROID_AVD_HOME="$(dirname "$ini")"
+fi
+emulator -list-avds
 if [[ ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
 adb start-server
 emulator -avd TimeKingTest -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 &
