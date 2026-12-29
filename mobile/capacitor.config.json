@@ -1,0 +1,15 @@
+{
+  "appId": "com.hachngochai.timeking",
+  "appName": "TimeKing",
+  "webDir": "www",
+  "backgroundColor": "#f6f7fb",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

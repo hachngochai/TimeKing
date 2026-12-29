@@ -1,0 +1,10 @@
+android/
+www/
+out/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+google-services.json
+local.properties
