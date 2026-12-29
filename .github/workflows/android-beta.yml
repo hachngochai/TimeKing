@@ -26,6 +26,7 @@ jobs:
           node test/planner.mjs
           node test/sync.mjs
           node test/account.mjs
+          node test/photo.mjs
       - name: Install Capacitor and check the Android SDK
         working-directory: mobile
         run: |
@@ -34,10 +35,8 @@ jobs:
           if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" ]]; then
             "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
           fi
-      - name: Verify Android toolchain
+      - name: Compile Android app with bundled UI
         working-directory: mobile
         run: |
-          mkdir -p www
-          cp ../index.html www/
-          npx --no-install cap add android
+          npm run prepare:android
           cd android && bash gradlew --no-daemon :app:assembleRelease
