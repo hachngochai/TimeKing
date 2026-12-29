@@ -1,9 +1,25 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
+import {readFileSync} from 'node:fs';
 import {chromium} from 'playwright-core';
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try {
+  for(const width of [390,1280]){
+    const trial=await browser.newPage({viewport:{width,height:844}});
+    const requests=[];
+    trial.on('request',r=>{if(/^https?:/.test(r.url()))requests.push(r.url());});
+    await trial.goto(pathToFileURL(resolve('index.html')).href);
+    await trial.addScriptTag({content:readFileSync('test/photo-ui.js','utf8')});
+    console.log(width,await trial.evaluate(()=>testPhotoUI()));
+    assert.deepEqual(requests,[]);
+    await trial.reload();
+    await trial.click('#enrollment');
+    assert.match(await trial.innerText('.photoReceipt'),/Đã duyệt/);
+    assert.match(await trial.innerText('#enrollAgenda'),/CC3030/);
+    assert.match(await trial.innerText('#enrollAgenda'),/BB2020/);
+    await trial.close();
+  }
   const page=await browser.newPage({viewport:{width:1440,height:950}});
   page.setDefaultTimeout(7000);
   const errors=[];
@@ -16,6 +32,7 @@ try {
   await click('register');
   const regCourse=code=>page.locator(`.regItem[data-course="${code}"]`);
   assert.equal(await page.locator('.regItem').count(),6);
+  assert.equal(await page.locator('.regItem .idle').count(),6);
   assert.equal(await page.locator('.regPortal').getAttribute('href'),'https://qldt.hust.edu.vn/students');
   assert.match(await page.innerText('.regOtp'),/Mỗi lần xác nhận cần OTP 6 số/);
   assert.equal(await page.locator('#register input').count(),0);
@@ -24,10 +41,13 @@ try {
   await regCourse('IT1110').locator('.regStar').click();
   assert.equal(await page.locator('.regItem').first().getAttribute('data-course'),'IT1110');
   for(const code of ['IT1110','MI1111'])await regCourse(code).locator('.regMark').click();
+  assert.equal(await page.locator('.regItem .pending').count(),2);
+  assert.equal(await page.locator('.regItem .approved').count(),0);
   await click('regReview');
   assert(await page.isDisabled('#regApply'));
   await page.locator('#regResults label').filter({hasText:'IT1110'}).locator('input').check();
   await page.click('#regApply');
+  assert.equal(await page.locator('.regItem .approved').count(),1);
   assert.equal(await page.locator('.regItem.done').count(),1);
   assert.equal(await page.locator('.regItem.ready').count(),1);
   await page.reload();await click('register');

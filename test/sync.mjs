@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import worker from '../worker.mjs';
+import './photo.mjs';
 const file=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
 const src=['data','campus','planner','dktc','enrollment','cloud'].map(n=>file('src/'+n+'.js')).join('\n');
 const {readDktcGrid,enrollmentDiff,dktcCatalog,readBoard,encodeBoard,cloudDriver}=new Function('window',src+

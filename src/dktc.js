@@ -90,7 +90,7 @@ function dktcPaste(){
     <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. ${account?'Khi nhập, bảng lớp sẽ được đồng bộ vào tài khoản TimeKing.':'TimeKing xử lý dữ liệu trong trình duyệt.'}</small>
     <div id="dktcSummary" role="status"></div>
     <label class="dktcRemember" ${account?'hidden':''}><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
-    button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Nhập vào lịch</button>');
+    button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Duyệt và nhập</button>');
   let db;
   const area=$('dktcText'),apply=$('loadDktc');
   area.oninput=()=>{

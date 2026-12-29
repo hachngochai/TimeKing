@@ -1,9 +1,21 @@
-#dktcPaste,#enrollment{display:flex;justify-self:start;min-height:30px;grid-column:1/-1}
+#dktcPaste,#enrollment{min-height:34px;font-size:.825rem}
+.sources{gap:5px 8px;padding:10px 12px}
+.sources .drop{min-height:42px;background:var(--tint);border:1px solid var(--line)}
+.sources .drop:hover,.sources .over{border-color:var(--accent);background:var(--light)}
+.sources .tile{background:transparent;width:21px;height:22px}
+.programRow:has(select:disabled){display:none}
+#modes svg,.stats svg{display:none}
+.headline{padding:15px 0}
+.regNote{padding:7px 12px;margin-bottom:10px}
+.registerTools .boardName{overflow:hidden;text-overflow:ellipsis}
+.registerTools .btn{height:36px;padding-inline:13px;color:var(--accent);background:var(--light);border-color:transparent}
+.registerTools .textbtn{min-height:34px}
 #account{max-width:145px}
 #accountLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profileStrip{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 16px;background:var(--surface);padding:12px 16px;border:1px solid var(--line);border-radius:12px}
 .profileStrip .textbtn{max-width:100%;overflow-wrap:anywhere}
 .profileStrip small{margin-right:auto;flex:1 1 160px}
+.profileStrip.registerTools{padding:8px 14px;margin-bottom:12px}
 #modalBody .profileStrip{border:none;margin:10px 0 0;padding:0}
 #enrollWeek{width:auto;max-width:46%}
 #enrollText{min-height:110px}
@@ -23,6 +35,12 @@
   .profileStrip{padding:12px;gap:12px}
   .profileStrip small{flex-basis:100%;order:3}
   .profileStrip .btn{width:100%;order:4}
+  .profileStrip.registerTools{gap:4px 8px;justify-content:space-between;padding:7px 10px}
+  .registerTools .btn,.registerTools .textbtn{font-size:.81rem;gap:4px;white-space:normal}
+  .registerTools .btn{width:auto;order:0;padding:0 8px}
+  .registerTools .boardName{flex-basis:100%;justify-content:start;min-height:24px}
+  .registerTools small{font-size:.76rem}
+  .registerTools svg{display:none}
   .enrolled{grid-template-columns:1fr;gap:1px}
 }
 @media(max-width:380px){#account{max-width:85px}.topright{gap:2px}.topright .help{display:none}}
@@ -44,16 +62,20 @@ dialog:has(#dktcView){width:min(860px,95vw)}
 .dktcRow .unavailable{color:var(--sub)}
 .dktcRow .textbtn{font-size:.8rem}
 @media(max-width:960px){
-  #dktcPaste{flex:none;min-height:34px}
-  .sources{flex-wrap:wrap}
-  .sources .drop{min-width:112px}
+  .sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .sources .drop{min-width:0;min-height:36px;padding:0 4px}
+  #lookup:has(select:disabled){grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .sources .drop{min-width:42%}
-  .sources .between{margin-left:auto}
+  .sources{grid-template-columns:1fr 1fr;gap:2px 8px;padding:8px 10px 4px}
+  .sources .textbtn{justify-self:center}
   .dktcFilters{grid-template-columns:minmax(0,1fr) 114px}
   .dktcFilters select.field{font-size:.82rem;padding-left:6px;padding-right:22px}
   .dktcRow{grid-template-columns:minmax(0,1fr) 100px;gap:6px 9px;padding-right:0}
   .dktcRow>div:first-child{grid-column:1/-1}
   .dktcRow>div:nth-child(2){display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .registerTools .btn{width:100%}
+  .sources .textbtn{font-size:.8rem}
 }

@@ -559,7 +559,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 .regNote{background:var(--light);color:var(--accent);border-radius:10px;padding:11px 16px;font-size:.875rem;line-height:1.55;margin-bottom:var(--gap)}
 .regNote button{text-decoration:underline}
 .regSide{position:sticky;top:12px;padding:var(--edge);display:grid;gap:14px}
-.regSide .between>strong{color:var(--green);font-size:1.15rem}
+.regSide .between>strong{color:var(--ink);font-size:.92rem}
 .regSide progress{display:block;appearance:none;border:0;border-radius:9px;width:100%;height:8px;background:var(--faint);overflow:hidden;accent-color:var(--green)}
 .regSide progress::-webkit-progress-bar{background:var(--faint)}
 .regSide progress::-webkit-progress-value{background:var(--green);border-radius:9px}
@@ -570,8 +570,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 .regBatchList span{text-align:right;color:var(--sub);overflow-wrap:anywhere}
 .regSide .textbtn{justify-self:center;color:var(--sub);font-size:.81rem}
 .regPrompt,.regOtp{font-size:.885rem;line-height:1.55;color:var(--sub)}
-.regOtp{background:var(--light);color:var(--accent);display:flex;align-items:flex-start;gap:9px;border-radius:11px;padding:14px}
-.regOtp p{color:var(--ink);margin-top:4px;font-size:.85rem}
+.regOtp{display:flex;align-items:center;gap:7px;font-size:.81rem}
 .regSide>.btn{width:100%}
 .regStageAll{color:var(--accent);font-size:.86rem}
 .regTabs{padding:14px var(--edge);gap:5px;display:flex;flex-wrap:wrap}
@@ -582,7 +581,7 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 .regHeads,.regItem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 134px;align-items:center;gap:10px;padding:14px var(--edge)}
 .regHeads{background:var(--tint);border-block:1px solid var(--line);color:var(--sub);font-size:.8rem;font-weight:600;padding-block:11px}
 .regHeads span:last-child{text-align:center}
-.regItem{min-height:92px}
+.regItem{min-height:76px;padding-block:9px}
 .regItem+.regItem{border-top:1px solid var(--faint)}
 .regCourse{display:flex;align-items:center;gap:10px;font-size:.93rem;line-height:1.4;overflow-wrap:anywhere}
 .regCourse small{margin-top:3px}
@@ -590,15 +589,14 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
 .regStar[aria-pressed=true]{color:#dc8b11}
 .regStar[aria-pressed=true] svg{fill:#ffcf55}
 .regCodes,.regControls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
-.regControls{flex-direction:column}
+.regControls{flex-direction:column;gap:0}
 .regCode{border-radius:9px;border:1px solid var(--line);gap:7px;height:auto;min-height:39px;padding:7px 10px;max-width:100%;background:var(--tint);overflow-wrap:anywhere}
 .regCode b{font-size:1rem;letter-spacing:.025em}
 .regCode span{font-size:.75rem;color:var(--sub)}
 .regCode svg,.regCode:hover{color:var(--accent)}
 .regCode:hover{border-color:var(--accent);background:var(--light)}
-.regMark{height:36px;padding:0 10px;width:100%;border-radius:9px;font-size:.85rem;gap:6px}
-.ready .regMark{color:var(--accent);background:var(--light);border-color:transparent}
-.done .regMark{color:var(--green);background:var(--mint);border-color:transparent}
+.regMark{min-height:36px;border-radius:9px;font-size:.85rem}
+.regMark:hover .reviewState{outline:1px solid currentColor}
 .full .regMark{color:var(--danger)}
 .regFull{color:var(--sub);font-size:.8rem;padding:2px 5px}
 .full .regFull,.regFull:hover{color:var(--accent)}
@@ -645,7 +643,8 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .regItem{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:9px;border-top:1px solid var(--faint)}
   .regControls{grid-column:2;grid-row:1/3;align-self:center}
   .regCourse,.regCodes{grid-column:1}
-  .regMark{width:auto;padding:0 9px;font-size:.8rem;gap:4px}
+  .regMark{font-size:.8rem}
+  .regItem .reviewState{font-size:.72rem;padding:6px 7px}
   .regCode{min-height:36px;padding:6px 8px}
   .regCode b{font-size:.92rem}
   .regStar{width:26px}
@@ -661,8 +660,8 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .regBatchList{display:flex;gap:8px;flex-wrap:wrap}
   .regBatchList .between{background:var(--light);padding:4px 7px;border-radius:6px;font-size:.8rem}
   .regBatchList span{display:none}
-  .regSide .regOtp{padding:8px 10px;gap:7px;font-size:.83rem}
-  .regOtp p,.regPrompt{font-size:.8rem}
+  .regSide .regOtp{font-size:.78rem}
+  .regPrompt{font-size:.8rem}
   .regSide .textbtn{align-self:center;min-height:24px}
   .regNote{font-size:.8rem;margin-bottom:12px}
   .regGrid{gap:12px}
@@ -679,12 +678,24 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .regCourse{font-size:.9rem}
 }
 
-#dktcPaste,#enrollment{display:flex;justify-self:start;min-height:30px;grid-column:1/-1}
+#dktcPaste,#enrollment{min-height:34px;font-size:.825rem}
+.sources{gap:5px 8px;padding:10px 12px}
+.sources .drop{min-height:42px;background:var(--tint);border:1px solid var(--line)}
+.sources .drop:hover,.sources .over{border-color:var(--accent);background:var(--light)}
+.sources .tile{background:transparent;width:21px;height:22px}
+.programRow:has(select:disabled){display:none}
+#modes svg,.stats svg{display:none}
+.headline{padding:15px 0}
+.regNote{padding:7px 12px;margin-bottom:10px}
+.registerTools .boardName{overflow:hidden;text-overflow:ellipsis}
+.registerTools .btn{height:36px;padding-inline:13px;color:var(--accent);background:var(--light);border-color:transparent}
+.registerTools .textbtn{min-height:34px}
 #account{max-width:145px}
 #accountLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .profileStrip{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:0 0 16px;background:var(--surface);padding:12px 16px;border:1px solid var(--line);border-radius:12px}
 .profileStrip .textbtn{max-width:100%;overflow-wrap:anywhere}
 .profileStrip small{margin-right:auto;flex:1 1 160px}
+.profileStrip.registerTools{padding:8px 14px;margin-bottom:12px}
 #modalBody .profileStrip{border:none;margin:10px 0 0;padding:0}
 #enrollWeek{width:auto;max-width:46%}
 #enrollText{min-height:110px}
@@ -704,6 +715,12 @@ dialog:has(.routeLayout){width:min(930px,96vw)}
   .profileStrip{padding:12px;gap:12px}
   .profileStrip small{flex-basis:100%;order:3}
   .profileStrip .btn{width:100%;order:4}
+  .profileStrip.registerTools{gap:4px 8px;justify-content:space-between;padding:7px 10px}
+  .registerTools .btn,.registerTools .textbtn{font-size:.81rem;gap:4px;white-space:normal}
+  .registerTools .btn{width:auto;order:0;padding:0 8px}
+  .registerTools .boardName{flex-basis:100%;justify-content:start;min-height:24px}
+  .registerTools small{font-size:.76rem}
+  .registerTools svg{display:none}
   .enrolled{grid-template-columns:1fr;gap:1px}
 }
 @media(max-width:380px){#account{max-width:85px}.topright{gap:2px}.topright .help{display:none}}
@@ -725,19 +742,92 @@ dialog:has(#dktcView){width:min(860px,95vw)}
 .dktcRow .unavailable{color:var(--sub)}
 .dktcRow .textbtn{font-size:.8rem}
 @media(max-width:960px){
-  #dktcPaste{flex:none;min-height:34px}
-  .sources{flex-wrap:wrap}
-  .sources .drop{min-width:112px}
+  .sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .sources .drop{min-width:0;min-height:36px;padding:0 4px}
+  #lookup:has(select:disabled){grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .sources .drop{min-width:42%}
-  .sources .between{margin-left:auto}
+  .sources{grid-template-columns:1fr 1fr;gap:2px 8px;padding:8px 10px 4px}
+  .sources .textbtn{justify-self:center}
   .dktcFilters{grid-template-columns:minmax(0,1fr) 114px}
   .dktcFilters select.field{font-size:.82rem;padding-left:6px;padding-right:22px}
   .dktcRow{grid-template-columns:minmax(0,1fr) 100px;gap:6px 9px;padding-right:0}
   .dktcRow>div:first-child{grid-column:1/-1}
   .dktcRow>div:nth-child(2){display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 }
+@media(max-width:380px){
+  .registerTools .btn{width:100%}
+  .sources .textbtn{font-size:.8rem}
+}
+
+/* Approval is independent of whether a class already exists. */
+:root{--review-red:#af2036;--review-rose:#fff0f1;--review-gold:#795000;--review-yellow:#fff3c7;--review-green:#086548}
+:root.dark{--review-red:#ffabb2;--review-rose:#482431;--review-gold:#ffda73;--review-yellow:#453819;--review-green:#85edc0}
+.reviewState{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;border-radius:20px;padding:5px 9px;font-size:.76rem;line-height:1.3;font-weight:650}
+.reviewState:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.reviewState.idle{color:var(--review-red);background:var(--review-rose)}
+.reviewState.pending{color:var(--review-gold);background:var(--review-yellow)}
+.reviewState.pending:before{background:#e8ad00}
+.reviewState.approved{color:var(--review-green);background:var(--mint)}
+.regItem .reviewState{white-space:nowrap}
+.photoReceipt{display:flex;gap:9px;align-items:center;line-height:1.5;margin-bottom:16px;font-size:.87rem}
+.photoReceipt .reviewState{flex:none}
+dialog:has(#photoImport){width:min(940px,96vw)}
+#photoImport{font-size:.91rem}
+.photoHead,#photoStatus,.photoHead label,.photoCheck{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.photoHead{justify-content:space-between;margin-bottom:10px}
+#photoStatus{font-size:.86rem}
+#photoTerm{width:105px;padding:7px 10px}
+#photoTerm[readonly]{background:var(--tint)}
+.photoLayout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:22px;margin-top:16px}
+.photoSource{display:grid;gap:10px;position:sticky;top:0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.photoPick{display:flex;flex-direction:column;gap:6px;padding:28px 10px;color:var(--accent);border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--light);border-radius:13px}
+.photoPick:hover{border-color:var(--accent)}
+.photoPick.compact{flex-direction:row;padding:9px}
+.photoPick.compact small,#photoImages:empty,#photoAbsent:empty,#photoError:empty{display:none}
+#photoImages{display:grid;gap:8px;max-height:38dvh;overflow:auto}
+.photoThumb{overflow:auto;max-height:36dvh;border:1px solid var(--line);border-radius:10px}
+.photoZoom{display:block;cursor:zoom-in;width:100%}
+.photoZoom canvas{display:block;width:100%;height:auto}
+.photoZoom[aria-pressed=true]{width:max-content;min-width:100%;cursor:zoom-out}
+.photoZoom[aria-pressed=true] canvas{width:auto;min-width:100%}
+#photoDeep{justify-self:start;padding:4px}
+.photoRemove{font-size:.78rem;color:var(--sub);padding:6px 2px}
+#photoError,.photoDetail.warn{color:var(--danger);font-size:.85rem}
+.photoResults{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.photoResults .copy{margin-top:6px;font-size:.85rem}
+.photoRow,#photoAbsent{padding:13px;margin-top:12px;background:var(--tint);border:1px solid var(--line);border-radius:12px}
+.photoRow:has(:checked){border-color:var(--accent)}
+.photoMatch{color:var(--accent);font-size:.85rem}
+.photoMatch.attention{color:var(--review-gold)}
+.photoRow button{color:var(--sub);font-size:.81rem;flex:none;min-height:26px}
+.photoFields{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:7px 0}
+.photoFields label{font-size:.81rem;color:var(--sub);min-width:0}
+.photoExtra summary{cursor:pointer;color:var(--accent);font-size:.81rem;padding:4px 0}
+.photoFields input[type=text]{margin:3px 0 1px;padding:8px 9px;color:var(--ink);font-variant-numeric:tabular-nums}
+.photoCheck{font-weight:600;font-size:.88rem;margin-top:7px;cursor:pointer;min-height:30px}
+.photoCheck input{margin:0}
+.photoCheck:has(:disabled){color:var(--sub);cursor:default}
+#photoAbsent{font-size:.83rem;color:var(--sub)}
+#photoUnseen:not(:empty){margin-top:10px}
+#photoSummary{margin-right:auto;align-self:center;flex:1 1 240px;font-size:.88rem;font-weight:600;line-height:1.45}
+#photoSummary small{margin-top:3px}
+@media(max-width:730px){
+  .photoLayout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .photoSource{position:static}
+  .photoResults{padding:13px 0 0;border:0;border-top:1px solid var(--line)}
+  .photoFields input[type=text]{font-size:1rem}
+  .photoPick{padding:16px 8px}
+  #photoSummary{flex-basis:100%}
+  .photoRow{padding:10px}
+  .photoHead,#photoStatus{gap:6px}
+  .photoReceipt{align-items:start}
+}
+@media(max-width:380px){
+  #modalFoot:has(#photoSave){gap:6px;padding-inline:10px}
+  #modalFoot:has(#photoSave) .btn{font-size:.85rem;padding-inline:9px}
+}
+@media(max-height:610px){.photoSource{position:static}}
 </style>
 </head>
 <body>
@@ -780,17 +870,15 @@ dialog:has(#dktcView){width:min(860px,95vw)}
     </section>
     <div class="workspace">
       <aside>
-        <section class="panel sources">
-          <div class="between"><h2>Nhập dữ liệu</h2><button class="textbtn" data-act="template"><i data-icon="download"></i>Tệp mẫu</button></div>
+        <section class="panel sources" aria-label="Nhập dữ liệu">
           <input id="sheetFile" hidden type="file" accept=".xlsx,.csv,.tsv,.xlsm">
           <input id="imageFile" hidden type="file" accept="image/png,image/jpeg,image/webp" multiple>
           <button id="sheetDrop" class="drop" data-act="sheet"></button>
-          <button id="picDrop" class="drop" data-act="pic">
+          <button id="picDrop" class="drop" data-act="pic" title="Đọc mã học phần từ ảnh hoặc dán bằng Ctrl + V">
             <span class="tile purple"><i data-icon="scan"></i></span>
-            <span><strong>Ảnh mã HP</strong><small>Hoặc Ctrl + V</small></span>
-            <i data-icon="upload"></i>
+            <span><strong>Ảnh mã HP</strong></span>
           </button>
-          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
+          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán ĐKTC</button>
           <button id="enrollment" class="textbtn" data-act="enrollment"><i data-icon="calendar"></i>Lịch đã đăng ký</button>
           <div id="sourceNote"></div>
         </section>
@@ -1506,16 +1594,18 @@ function csvOutput(rows) {
 
 'use strict';
 // Bộ nhận dạng cục bộ cho ảnh chụp màn hình, không cần tải mô hình.
-function binaryImage(rgba,w,h) {
+function binaryImage(rgba,w,h,readRow=false) {
   const pix=new Uint8Array(w*h);
-  let total=0;
+  let total=0,peak=0;
   for(let i=0;i<pix.length;i++) {
     const p=4*i;
     pix[i]=(rgba[p]*3+rgba[p+1]*6+rgba[p+2])/10;
     total+=pix[i];
+    if(pix[i]>peak)peak=pix[i];
   }
-  const dark=total/pix.length<115;
-  const cutoff=dark?120:Math.min(184,total/pix.length-26);
+  const mean=total/pix.length,dark=mean<115;
+  // A tighter edge threshold separates adjacent digits, especially light text on dark tables.
+  const cutoff=dark?(readRow?Math.min(186,mean+.72*(peak-mean)):120):Math.min(readRow?148:184,mean-26);
   for(let i=0;i<pix.length;i++) pix[i]=dark?+(pix[i]>cutoff):+(pix[i]<cutoff);
   return pix;
 }
@@ -1565,7 +1655,7 @@ function runs(n,active) {
   }
   return out;
 }
-function readPixels(pix,w,h,letters) {
+function readPixels(pix,w,h,letters,readRow=false) {
   // Xóa đường kẻ bảng dài trước khi phân dòng, rồi tách từng ký tự.
   for(let y=0;y<h;y++) {
     const row=y*w;
@@ -1583,6 +1673,7 @@ function readPixels(pix,w,h,letters) {
   function decode(group) {
     if(group.length<4||group.length>12||group.some(g=>!g || g.aspect>1.8))return;
     if(Math.min(...group.map(g=>g.height))<Math.max(...group.map(g=>g.height))*.64)return;
+    if(readRow)return readRegistrationWord(group,letters);
     let word='',cost=0;
     for(let i=0;i<group.length;i++){
       let min=Infinity,which='';
@@ -1608,11 +1699,35 @@ function readPixels(pix,w,h,letters) {
       return false;
     });
     let group=[],prev=-1;
-    for(const [a,b] of columns) {
-      if(a-prev>size*.61){decode(group);group=[];}
-      group.push(glyph(pix,w,a,top,b,bottom));prev=b;
+    const words=[];
+    function finish(){
+      const word=decode(group);
+      if(word)words.push(word);
+      group=[];
     }
-    decode(group);
+    // Scaled screenshots can join neighbouring glyphs at their edges.
+    // Only cut wide components where a thin vertical seam actually exists.
+    function append(a,b){
+      const width=b-a;
+      if(readRow&&width>size*1.24&&width<size*5){
+        let split=0,best=size*.38;
+        const margin=Math.ceil(size*.49);
+        for(let x=a+margin;x<b-margin;x++){
+          let ink=0;
+          for(let y=top;y<bottom;y++)ink+=pix[y*w+x];
+          const score=ink+Math.abs((a+b)/2-x)*.18;
+          if(score<best){best=score;split=x;}
+        }
+        if(split){append(a,split);append(split,b);return;}
+      }
+      group.push(glyph(pix,w,a,top,b,bottom));
+    }
+    for(const [a,b] of columns) {
+      if(a-prev>size*(readRow ? .45 : .61))finish();
+      append(a,b);prev=b;
+    }
+    finish();
+    if(words.length)results.push(words.join(' '));
   }
   return results.join('\n');
 }
@@ -1628,10 +1743,10 @@ async function prepareImage(file) {
   ctx.drawImage(image,0,0,canvas.width,canvas.height);image.close();
   return canvas;
 }
-function quickScan(canvas) {
+function quickScan(canvas,readRow=false) {
   const w=canvas.width,h=canvas.height;
-  const pix=binaryImage(canvas.getContext('2d').getImageData(0,0,w,h).data,w,h);
-  return readPixels(pix,w,h,glyphTemplates());
+  const pix=binaryImage(canvas.getContext('2d').getImageData(0,0,w,h).data,w,h,readRow);
+  return readPixels(pix,w,h,glyphTemplates(),readRow);
 }
 function loadRecognitionEngine() {
   if(window.Tesseract) return Promise.resolve();
@@ -1644,22 +1759,23 @@ function loadRecognitionEngine() {
     document.head.appendChild(tag);
   });
 }
-async function fullScan(canvases,progress,isCancelled) {
-  let worker,timer;
+async function fullScan(canvases,progress,isCancelled,pageMode='11') {
+  let worker,timer,finished=false;
   try {
     const job=async()=>{
       await loadRecognitionEngine();
-      if(isCancelled())return '';
+      if(finished||isCancelled())return '';
       worker=await Tesseract.createWorker('eng',1,{
         workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',
         corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',
         langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
         logger:m=>{if(m.status==='recognizing text')progress(Math.round(m.progress*100)+'%');}
       });
-      await worker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});
+      if(finished||isCancelled()){worker.terminate();worker=null;return '';}
+      await worker.setParameters({tessedit_pageseg_mode:pageMode,preserve_interword_spaces:'1'});
       const output=[];
       for(const canvas of canvases) {
-        if(isCancelled()) break;
+        if(finished||isCancelled()) break;
         const r=await worker.recognize(canvas);
         output.push(r.data.text);
       }
@@ -1668,7 +1784,7 @@ async function fullScan(canvases,progress,isCancelled) {
     return await Promise.race([job(),new Promise((_,reject)=>{
       timer=setTimeout(()=>reject(Error('Quét kỹ quá lâu. Hãy thử ảnh nhỏ hơn hoặc nhập mã thủ công.')),90000);
     })]);
-  } finally {clearTimeout(timer);if(worker)worker.terminate();}
+  } finally {finished=true;clearTimeout(timer);if(worker)worker.terminate();}
 }
 
 'use strict';
@@ -1837,7 +1953,7 @@ function render(){
   $('sample').textContent=filename;
   $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':database.dktc?'Xem tất cả lớp đã nhập từ ĐKTC':filename;
   $('sheetDrop').classList.toggle('loaded',!sample);
-  $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong><small>Excel, CSV</small></span>`;
+  $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong></span>`;
   $('sheetDrop').title=sample?'Tải thời khóa biểu Excel hoặc CSV':filename;
   $('sourceNote').innerHTML=sample||database.dktc?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
   const unscheduled=chosenPlan().filter(o=>o.untimed).map(o=>o.code);
@@ -2756,9 +2872,7 @@ function registrationCountdown(when,now=Date.now()){
 
 let registration,registrationId,registrationTimer,regFilter='all';
 const regStoreKey=()=> 'timeking:register:v1:'+registrationId;
-function openRegistration(){
-  if(fix)finishFix();
-  cancelPreview();
+function loadRegistration(){
   if(registrationId!==registrationSource()||!registration){
     registrationId=registrationSource();
     registration=freshRegistration();
@@ -2770,6 +2884,11 @@ function openRegistration(){
       if(saved?.marks&&saved.full&&Array.isArray(saved.stars)&&typeof saved.opens==='string')registration=saved;
     }catch{}
   }
+}
+function openRegistration(){
+  if(fix)finishFix();
+  cancelPreview();
+  loadRegistration();
   regFilter='all';
   showPage('register');
   renderRegistration();
@@ -2813,7 +2932,7 @@ function registrationRow({option:o,status,star}){
     button('regCopy',`${kind?'<span>'+esc(kind)+'</span>':''}<b>${esc(id)}</b>${icon('copy',15)}`,'regCode',
       `data-id="${esc(id)}" title="Sao chép mã lớp ${esc(id)}" aria-label="Sao chép mã lớp ${esc(id)}"`)).join('');
   const title=done?'Sửa kết quả':ready?'Bỏ khỏi lượt này':full?'Bỏ báo hết chỗ':'Đánh dấu đã chọn trên QLĐT';
-  const mark=done?'Đã đăng ký':ready?'Đã chọn':full?'Hết chỗ':'Đánh dấu';
+  const mark=progressLabel(status);
   return `<article class="regItem ${status}" data-course="${code}">
     <div class="regCourse">
       ${button('regStar',icon('star',19),'iconbtn regStar',`data-id="${code}" aria-pressed="${star}" aria-label="Ưu tiên ${code}" title="Đưa môn ưu tiên lên đầu"`)}
@@ -2822,9 +2941,9 @@ function registrationRow({option:o,status,star}){
     </div>
     <div class="regCodes">${codeButtons}</div>
     <div class="regControls">
-      ${button('regMark',icon(full?'undo':ready||done?'check':'square',16)+mark,'btn regMark',
-        `data-id="${code}" aria-label="${title} · ${code}" title="${title}" aria-pressed="${ready||done}"`)}
-      ${done?'':button('regFull',full?'Xem lớp khác':'Hết chỗ?','textbtn regFull',`data-id="${code}"`)}
+      ${button('regMark',mark,'regMark',
+        `data-id="${code}" aria-label="${progressText(status)} · ${title} · ${code}" title="${title}" aria-pressed="${ready||done}"`)}
+      ${done?'':button('regFull',full?'Hết chỗ · Xem lớp khác':'Hết chỗ?','textbtn regFull',`data-id="${code}"`)}
     </div>
   </article>`;
 }
@@ -2841,43 +2960,43 @@ function renderRegistration(){
       (database.dktc?button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp'):'');
     return;
   }
-  const tabs=[['all','Tất cả',rows.length],['todo','Cần chọn',pending],['ready','Đã chọn',ready.length],['done','Đã đăng ký',done]];
+  const tabs=[['all','Tất cả',rows.length],['todo','Cần chọn',pending],['ready','Đã chọn',ready.length],['done','Đã duyệt',done]];
   const visible=rows.filter(r=>regFilter==='all'||r.status===regFilter||(regFilter==='todo'&&r.status==='full'));
   const timer=registrationCountdown(registration.opens);
   root.innerHTML=`<section class="headline">
     <div>
       <div class="row"><h1>Đăng ký nhanh</h1><span class="badge" title="${esc(filename)}">${esc(filename)}</span></div>
-      <div class="stats"><span>${icon('layers',16)}${rows.length} học phần</span><span>${icon('calendar',16)}Toàn học kỳ</span></div>
+      ${sample?'<small>Mã lớp mẫu chỉ để thử.</small>':''}
     </div>
     <div class="row regLinks">
       ${button('regDate',icon('clock',17)+`<span id="regClock">${timer||'Đặt giờ mở'}</span>`,'btn',`title="Giờ Việt Nam · ${esc(registration.opens.replace('T',' '))}"`)}
       ${portalLink()}
     </div>
   </section>
-  ${sample||missing.length?`<div class="regNote">${sample?'Mã lớp mẫu chỉ để thử. Hãy tải tệp học kỳ trước khi đăng ký. ':''}${missing.length?'Chưa xếp '+missing.join(', ')+'. ':''}${button('home','Về soạn lịch','textbtn')}</div>`:''}
-  ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} Trạng thái khi nhập bảng. Kiểm tra lại trên cổng trường trước khi gửi.</div>`:''}
+  ${missing.length?`<div class="regNote">Chưa xếp ${missing.join(', ')}. ${button('home','Về soạn lịch','textbtn')}</div>`:''}
+  ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} · Kiểm tra chỗ trống trên ĐKTC.</div>`:''}
   ${profileStrip()}
   <div class="regGrid">
     <section class="panel regList">
       <div class="regTabs" role="group" aria-label="Lọc tiến độ">
         ${tabs.map(([id,label,n])=>button('regFilter',label+' <b>'+n+'</b>','',`data-id="${id}" aria-pressed="${regFilter===id}"`)).join('')}
       </div>
-      <div class="regHeads"><span>Học phần</span><span>Nhấn mã để sao chép</span><span>Trạng thái</span></div>
+      <div class="regHeads"><span>Học phần</span><span>Nhấn mã để sao chép</span><span>Nhấn để cập nhật</span></div>
       ${visible.map(registrationRow).join('')||`<div class="empty"><p>Không có môn ở trạng thái này.</p>${button('regFilter','Xem tất cả','textbtn','data-id="all"')}</div>`}
-      <small class="regTip">${icon('star',15)} Đánh dấu sao để đưa môn ưu tiên lên đầu. Nhấn mã lớp để sao chép.</small>
+      <small class="regTip">Nhấn mã để sao chép, nhấn trạng thái để cập nhật. Gắn sao để ưu tiên.</small>
       ${plan.some(o=>o.ids.length>1)?'<small class="regLinked">Nếu cần lớp TN, hãy chọn TN trước. Khi LT và BT có mã riêng, chỉ chọn mã BT theo hướng dẫn của trường.</small>':''}
     </section>
     <section class="panel regSide">
-      <div class="between"><h2>Tiến độ đăng ký</h2><strong>${done}/${rows.length}</strong></div>
+      <div class="between" role="status"><h2>Tiến độ đăng ký</h2><strong>${done}/${rows.length} đã duyệt</strong></div>
       <progress value="${done}" max="${rows.length}" aria-label="Số học phần đã đăng ký"></progress>
-      <div class="between regBatch"><h3>Lượt này</h3><span class="number">${ready.length} môn</span></div>
+      ${ready.length?`<div class="between regBatch"><h3>Lượt này</h3><span class="number">${ready.length} môn</span></div>`:''}
       ${ready.length?`<div class="regBatchList">${ready.map(({option:o})=>`<div class="between"><b>${o.code}</b><span>${esc(o.label)}</span></div>`).join('')}</div>`:
-        `<p class="regPrompt">${done===rows.length?'Bạn đã đánh dấu thành công tất cả các môn trong danh sách.':remaining?'Chọn lớp trên QLĐT rồi đánh dấu từng môn hoặc cả nhóm tại đây.':'Các môn còn lại đã hết chỗ. Nhấn “Xem lớp khác” để tìm lớp dự phòng.'}</p>`}
+        `<p class="regPrompt">${done===rows.length?'Đã duyệt tất cả học phần.':remaining?'Chọn lớp trên QLĐT rồi nhấn trạng thái bên cạnh mã lớp.':'Các lớp còn lại đã hết chỗ. Hãy xem lớp dự phòng.'}</p>`}
       ${remaining>1&&(regFilter==='all'||regFilter==='todo')?button('regStageAll',icon('layers',16)+'Đánh dấu '+remaining+' môn'+(ready.length?' còn lại':''),'btn regStageAll'):''}
-      <div class="regOtp">${icon('shield',20)}<div><strong>Mỗi lần xác nhận cần OTP 6 số</strong><p>Kiểm tra cả nhóm rồi nhập mã từ Authenticator trực tiếp trên QLĐT.</p></div></div>
+      <div class="regOtp">${icon('shield',16)}<span>Mỗi lần xác nhận cần OTP 6 số. Chỉ nhập trên QLĐT.</span></div>
       ${button('regReview',icon('check',17)+'Đối chiếu kết quả','btn primary',ready.length?'':'disabled')}
-      <small>Tiến độ tự đánh dấu${account?' trong bảng riêng':' trong thẻ này'}. Dùng Lịch đã đăng ký để kiểm tra kết quả từ ĐKTC.</small>
-      ${button('regReset','Đặt lại tiến độ','textbtn')}
+      <small>Bạn tự duyệt kết quả. TimeKing không gửi đăng ký.</small>
+      ${done||ready.length||pending!==remaining?button('regReset','Đặt lại tiến độ','textbtn'):''}
     </section>
   </div>`;
   if(focused?.act){
@@ -3083,7 +3202,7 @@ function dktcPaste(){
     <small>Chỉ dán bảng lớp. Không nhập mật khẩu, OTP hoặc mã QR. ${account?'Khi nhập, bảng lớp sẽ được đồng bộ vào tài khoản TimeKing.':'TimeKing xử lý dữ liệu trong trình duyệt.'}</small>
     <div id="dktcSummary" role="status"></div>
     <label class="dktcRemember" ${account?'hidden':''}><input type="checkbox" id="dktcKeep" checked> Giữ bản nhập khi tải lại thẻ này</label>`,
-    button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Nhập vào lịch</button>');
+    button('close','Hủy')+'<button class="btn primary" id="loadDktc" disabled>Duyệt và nhập</button>');
   let db;
   const area=$('dktcText'),apply=$('loadDktc');
   area.oninput=()=>{
@@ -3195,26 +3314,30 @@ function enrollmentList(rows,w=0){
     .filter(({m})=>!w||!weeksOf(m.raw).length||weeksOf(m.raw).includes(w))
     .sort((a,b)=>a.m.day-b.m.day||a.m.start-b.m.start);
   const item=({r,m})=>`<div class="enrolled"><b>${m?clock(m.start)+'–'+clock(m.end):'Chưa xếp giờ'}</b>
-    <div><strong>${esc(r.code)} · ${esc(r.title)}</strong>
+    <div><strong>${esc(r.code)}${r.title===r.code?'':' · '+esc(r.title)}</strong>
     <small>Lớp ${esc(r.id)} · ${esc(r.kind)}${m?' · '+esc(m.room||'Chưa rõ phòng')+' · Tuần '+esc(m.raw||'chưa rõ'):''}</small></div></div>`;
   const unscheduled=rows.filter(r=>!r.meetings.length);
   return timed.map((pair,i)=>(timed[i-1]?.m.day!==pair.m.day?'<h3>'+dayName(pair.m.day)+'</h3>':'')+item(pair)).join('')+
     (w&&!timed.length?'<p class="copy">Tuần này chưa có buổi học xác định.</p>':'')+
     (unscheduled.length?'<h3>Chưa có giờ học</h3>'+unscheduled.map(r=>item({r})).join(''):'');
 }
-function showEnrollment(){
-  const {rows,term,at}=currentEnrollment();
+function showEnrollment(receipt=''){
+  const {rows,term,at,reviewedCount}=currentEnrollment();
+  if(!receipt&&reviewedCount)receipt='Lần đối chiếu ảnh gần nhất · '+reviewedCount+' lớp';
   const {credits,count}=enrollmentDiff([],rows);
   const weeks=[...new Set(rows.flatMap(r=>r.meetings.flatMap(m=>weeksOf(m.raw))))].sort((a,b)=>a-b);
   const matching=sample?[]:chosenPlan().filter(o=>o.ids.length&&o.ids.every(id=>rows.some(r=>r.code===o.code&&r.id===id)));
   modal('Lịch đã đăng ký',rows.length?`<div id="enrollView">
+    ${receipt?'<div class="photoReceipt" role="status">'+progressLabel('done')+esc(receipt)+'</div>':''}
     <div class="between"><strong>${count} học phần · ${credits} tín chỉ</strong><select id="enrollWeek" aria-label="Lọc tuần đã đăng ký" class="field"><option value="0">Cả học kỳ</option>
     ${weeks.map(n=>`<option value="${n}">Tuần ${n}</option>`).join('')}</select></div>
     <small>${term?'Kỳ '+esc(term)+' · ':''}${at?'Cập nhật '+new Date(at).toLocaleString('vi-VN'):'Theo bảng ĐKTC đang mở'} · Chỉ tính lớp thành công</small>
+    ${rows.some(r=>!r.credits)?'<small>Có môn chưa rõ hoặc không tính tín chỉ.</small>':''}
     <div id="enrollAgenda">${enrollmentList(rows)}</div>
     ${matching.length?`<button class="textbtn" id="enrollMark">Đánh dấu đã đăng ký cho ${matching.length} học phần trùng mã lớp</button>`:''}
     </div>`:`<p class="copy">Lịch này chỉ hiển thị các lớp đã đăng ký thành công trên ĐKTC. Bạn có thể kiểm tra lịch theo tuần mà vẫn giữ phương án đang soạn.</p>`,
-    button('close','Đóng')+(rows.length?'<button class="btn" id="enrollPlan">Soạn từ lịch này</button>':'')+button('syncEnrollment','Cập nhật từ ĐKTC','btn primary'));
+    button('close','Đóng')+(rows.length?'<button class="btn" id="enrollPlan">Soạn từ lịch này</button>':'')+
+    button('photoEnrollment',icon('scan',17)+'Đối chiếu ảnh')+button('syncEnrollment','Cập nhật từ ĐKTC','btn primary'));
   if(!rows.length)return;
   $('enrollWeek').onchange=e=>$('enrollAgenda').innerHTML=enrollmentList(rows,+e.target.value);
   if(matching.length)$('enrollMark').onclick=()=>{
@@ -3296,6 +3419,369 @@ window.addEventListener('message',event=>{
 });
 
 'use strict';
+// Keep numeric class IDs separate from course codes, and only pair words on the same line.
+function readRegistrationWord(group,letters){
+  const chars=group.map(g=>{
+    const best=[{cost:Infinity},{cost:Infinity}];
+    for(const [c,samples] of Object.entries(letters)){
+      const i=Number(/\d/.test(c));
+      for(const sample of samples){
+        const cost=shapeGap(g,sample);
+        if(cost<best[i].cost)best[i]={c,cost};
+      }
+    }
+    return best;
+  });
+  const digit=([a,d])=>d.cost<=a.cost+.018;
+  const number=chars.every(digit);
+  const prefix=number?0:chars.findIndex((pair,i)=>i>=2&&digit(pair));
+  if(prefix<0||prefix>6)return;
+  const result=chars.map((pair,i)=>pair[Number(i>=prefix&&(number||i<chars.length-1||digit(pair)))]);
+  if(result.some(x=>x.cost>.29)||result.reduce((s,x)=>s+x.cost,0)/result.length>.195)return;
+  return result.map(x=>x.c).join('');
+}
+
+function photoCandidates(text,courses){
+  const rows=[];
+  for(const line of text.split(/\r?\n/)){
+    // Extended OCR sometimes captures result labels. Never treat their absence as proof.
+    if(/chua chon|chua dang ky|that bai|da huy|khong thanh cong|het cho|\b(mssv|otp|email|password)\b|@/.test(fold(line)))continue;
+    const tokens=line.toUpperCase().replace(/\b([A-Z]{2,5})[ _.-]+(\d{3,5}[A-Z]?)\b/g,
+      (s,a,b)=>courses.has(a+b)||b.length===4?a+b:s).match(/[A-Z0-9]+/g)||[];
+    const codes=tokens.filter(s=>courses.has(s)||/^[A-Z]{2,6}\d{3,6}[A-Z]{0,2}$/.test(s));
+    if(!codes.length)continue;
+    const ids=[...new Set(tokens.filter(s=>/^\d{4,12}$/.test(s)))];
+    for(const code of new Set(codes)){
+      const id=ids.length===1&&codes.length===1?ids[0]:'';
+      rows.push({code,id});
+    }
+  }
+  return rows;
+}
+
+// Index just the fields that can enter an enrollment. Never copy notes, raw OCR,
+// teacher names, image data or file names. Demo classes are not a source of metadata.
+const photoKey=r=>r.code+'-'+r.id;
+function photoIndex(previous,db){
+  const exact=new Map(previous.map(r=>[photoKey(r),r]));
+  const catalog=new Map(),owners=new Map(),courses=new Map();
+  function add(r){
+    const {id,code,title,credits,kind,link}=r;
+    const meetings=r.meetings.map(({day,start,end,raw,room})=>({day,start,end,raw,room}));
+    const entry={code,id,title,credits,kind,link,meetings};
+    catalog.set(photoKey(r),entry);
+    if(!courses.has(code))courses.set(code,new Map());
+    courses.get(code).set(id,entry);
+    if(!owners.has(id))owners.set(id,new Set());
+    owners.get(id).add(code);
+  }
+  if(db?.dktc)db.dktc.records.forEach(add);
+  else if(db)for(const c of db.courses.values())for(const option of c.options)for(const id of option.ids){
+    if(catalog.has(photoKey({code:c.code,id})))continue;
+    const meetings=option.meetings.filter(m=>m.id===id),kind=meetings[0]?.kind||'';
+    const lecture=option.meetings.find(m=>['lt','lythuyet'].includes(key(m.kind)))?.id;
+    add({code:c.code,id,title:c.title,credits:c.credits,meetings,kind,link:lecture&&lecture!==id?lecture:''});
+  }
+  previous.forEach(add);
+  return {previous,exact,catalog,owners,courses};
+}
+
+function photoDiff(index,drafts){
+  const {previous,exact,catalog,owners,courses}=index;
+  const seen=new Set(),found=new Set();
+  const items=drafts.map(d=>{
+    const code=normCode(d.code),id=clean(d.id),k=photoKey({code,id});
+    const old=exact.get(k),source=catalog.get(k);
+    const related=previous.filter(r=>r.code===code);
+    const course=related[0]||courses.get(code)?.values().next().value;
+    const title=clean(d.title)||course?.title||code;
+    const credits=clean(d.credits).replace(',','.');
+    let error='';
+    if(!/^[A-Z]{1,8}\d[A-Z\d]{1,12}$/.test(code))error='Kiểm tra mã học phần.';
+    else if(!/^\d{4,12}$/.test(id))error='Cần mã lớp từ 4 đến 12 chữ số.';
+    else if(owners.has(id)&&!owners.get(id).has(code))error='Mã lớp này thuộc '+[...owners.get(id)].join(', ')+'. Kiểm tra lại.';
+    else if(seen.has(id))error='Trùng mã lớp trong bản xem trước. Hãy sửa hoặc bỏ dòng này.';
+    else if(!source&&credits&&(!/^\d{1,2}(\.\d)?$/.test(credits)||+credits>30))error='Kiểm tra số tín chỉ (0–30).';
+    if(!error){seen.add(id);found.add(k);}
+    const record=old||confirmedRows([{...source,code,id,success:true,
+      title:source?.title||title,credits:source?.credits??(credits?+credits:course?.credits||0),
+      kind:source?.kind||'Chưa rõ loại lớp',link:source?.link||'',meetings:source?.meetings||[]}])[0];
+    return {error,old,source,record,related,checked:!!d.checked&&!error};
+  });
+  const chosen=items.filter(x=>x.checked);
+  const added=chosen.filter(x=>!x.old).map(x=>x.record);
+  // Image import has no removal path. Exact matches keep their original metadata in full.
+  return {items,chosen,added,rows:previous.concat(added),absent:previous.filter(r=>!found.has(photoKey(r)))};
+}
+
+function photoApprovedGroups(plan,diff){
+  const present=new Set(diff.rows.map(photoKey));
+  const approved=new Set(diff.chosen.map(x=>photoKey(x.record)));
+  return plan.filter(o=>{
+    const keys=o.ids.map(id=>photoKey({code:o.code,id}));
+    return keys.some(k=>approved.has(k))&&keys.every(k=>present.has(k));
+  });
+}
+
+'use strict';
+
+const progressText=state=>state==='done'?'Đã duyệt':state==='todo'?'Chưa thao tác':'Đang thực hiện';
+function progressLabel(state){
+  const label=progressText(state);
+  return `<span class="reviewState ${state==='done'?'approved':state==='todo'?'idle':'pending'}">${label}</span>`;
+}
+
+async function savePhotoReview(diff,term,groups){
+  if(!diff.chosen.length)throw Error('Hãy chọn ít nhất một lớp hợp lệ.');
+  const next={rows:diff.rows,term,at:Date.now(),reviewedCount:diff.chosen.length};
+  let marks,warning='';
+  if(groups.length){
+    loadRegistration();
+    marks=structuredClone(registration);
+    for(const o of groups)marks.marks[regKey(o)]='done';
+  }
+  if(account){
+    if(cloud.error==='board-conflict')throw Error(boardMessage({code:cloud.error}));
+    const progress=marks?{...account.progress,[registrationId]:marks}:account.progress;
+    try{encodeBoard({...snapshotBoard(),progress,confirmed:next});}
+    catch(e){throw Error(boardMessage(e));}
+    account.progress=progress;
+  }else{
+    try{sessionStorage.setItem(enrollmentKey,JSON.stringify(next));}
+    catch{throw Error('Không lưu được lịch trong thẻ này. Kiểm tra dung lượng và quyền lưu của trình duyệt.');}
+    if(marks)try{sessionStorage.setItem(regStoreKey(),JSON.stringify(marks));}
+    catch{warning='Tiến độ đánh dấu chỉ giữ đến khi tải lại.';}
+  }
+  confirmed=next;
+  if(marks){
+    registration=marks;
+    if(!$('register').hidden)renderRegistration();
+  }
+  if(!account)return 'Đã lưu trong thẻ này. '+warning;
+  const state=cloud;
+  queueSync();
+  await saveBoard(state);
+  if(state!==cloud)return '';
+  if(state.dirty||state.error)return 'Chưa đồng bộ lên máy chủ. '+boardMessage({code:state.error});
+  return 'Đã đồng bộ vào bảng riêng.';
+}
+
+function photoEnrollment(){
+  const previous=currentEnrollment(),index=photoIndex(previous.rows,sample?null:database);
+  const plan=sample?[]:chosenPlan();
+  const task=modal('Đối chiếu ảnh đăng ký',`<div id="photoImport">
+    <div class="photoHead">
+      <div role="status" aria-live="polite" id="photoStatus"></div>
+      <label>Học kỳ <input id="photoTerm" type="text" inputmode="numeric" maxlength="5" placeholder="5 chữ số" value="${esc(previous.term)}" ${previous.term?'readonly':''}></label>
+    </div>
+    <p class="copy">Chỉ chụp lớp thành công cùng kỳ. Giữ mã học phần và mã lớp trên một hàng, cắt bỏ thông tin cá nhân.</p>
+    <div class="photoLayout">
+      <section class="photoSource">
+        <input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden multiple>
+        <button id="photoPick" class="photoPick">${icon('scan',26)}<b>Chọn ảnh màn hình</b><small>Hoặc kéo thả, dán ảnh · PNG, JPG, WebP<br>Tối đa 3 ảnh, 16 MB mỗi ảnh</small></button>
+        <div id="photoImages"></div>
+        <button class="textbtn" id="photoDeep" hidden>${icon('search',16)}Quét kỹ hơn (cần mạng)</button>
+        <small>Ảnh ở lại trên máy. ${account?'Chỉ đồng bộ lớp đã duyệt.':'Lịch khách lưu trong thẻ này.'}</small>
+        <p id="photoError" role="alert"></p>
+      </section>
+      <section class="photoResults" aria-label="Xem trước kết quả">
+        <div class="between"><h3>Xem trước</h3><button class="textbtn" id="photoAdd">${icon('plus',16)}Thêm dòng</button></div>
+        <p class="copy">So với ảnh và tích từng lớp cần lưu.</p>
+        <div id="photoRows"></div>
+        <div id="photoAbsent"></div>
+        <small id="photoUnseen"></small>
+      </section>
+    </div>
+  </div>`,`<div id="photoSummary" role="status"></div>`+button('close','Hủy')+'<button class="btn primary" disabled id="photoSave">Xác nhận và lưu</button>');
+  const picker=$('photoFile'),list=$('photoRows'),term=$('photoTerm'),save=$('photoSave'),deep=$('photoDeep');
+  const live=()=>dialogId===task;
+  const images=[];
+  let busy=false,started=false;
+  const status=message=>{
+    if(live())$('photoStatus').innerHTML=progressLabel(started?'ready':'todo')+'<span>'+esc(message)+'</span>';
+  };
+  const error=message=>{$('photoError').textContent=message;};
+  const fields=row=>({
+    code:row.querySelector('.pCode').value,id:row.querySelector('.pId').value,
+    title:row.querySelector('.pTitle').value,credits:row.querySelector('.pCredits').value,
+    checked:row.querySelector('input[type=checkbox]').checked
+  });
+  function refresh(){
+    const rows=[...list.children],diff=photoDiff(index,rows.map(fields));
+    let existing=0,invalid=0;
+    diff.items.forEach(({old,source,record:r,related,error:issue},i)=>{
+      const row=rows[i],box=row.querySelector('input[type=checkbox]');
+      const badge=row.querySelector('.photoMatch');
+      const same=related.map(v=>v.id).join(', ');
+      if(issue){box.checked=false;invalid++;}
+      else if(old)existing++;
+      box.disabled=!!issue||busy;
+      const partial=issue&&/^[A-Z]{1,8}\d[A-Z\d]{1,12}$/.test(r.code)&&!r.id;
+      badge.textContent=partial?(same?'Đã có môn':'Chưa có môn')+' · Thiếu mã lớp':
+        issue?'Cần kiểm tra':old?'Đã có':same?'Đã có môn · Khác lớp':'Chưa có';
+      badge.classList.toggle('attention',!!issue||!!same&&!old);
+      row.querySelector('.photoExtra').hidden=!!source;
+      const details=row.querySelector('.photoDetail');
+      const schedule=r.meetings.map(m=>describe(m)+(m.raw?' · Tuần '+m.raw:'')).join(' / ');
+      const info=[r.title!==r.code?r.title:'Chưa rõ tên',r.credits?r.credits+' TC':'Chưa rõ tín chỉ',
+        schedule||'Chưa có giờ học'].join(' · ');
+      const option=plan.find(o=>o.code===r.code);
+      const warning=!option?'':option.ids.includes(r.id)?'Khớp bản soạn. ':'Khác lớp đang soạn '+option.label+'. ';
+      const hint=partial&&(same||option?.label);
+      details.textContent=issue?issue+(hint?(same?' Đã lưu lớp ':' Đang soạn lớp ')+hint+'.':''):
+        (old?'Giữ nguyên. ':same?'Giữ cả lớp cũ '+same+'. ':'')+warning+info;
+      details.classList.toggle('warn',!!issue);
+      box.setAttribute('aria-label','Chọn lớp '+r.code+' '+r.id+' để duyệt');
+    });
+    const groups=photoApprovedGroups(plan,diff);
+    const absent=$('photoAbsent');
+    absent.textContent=started&&diff.absent.length?'Giữ nguyên lớp cũ chưa thấy trong ảnh · '+diff.absent.map(r=>r.code+' / '+r.id).join(', '):'';
+    const unseen=plan.filter(o=>!previous.rows.some(r=>r.code===o.code)&&!diff.items.some(x=>!x.error&&x.record.code===o.code));
+    $('photoUnseen').textContent=started&&unseen.length?'Đang soạn, chưa thấy trong ảnh · '+unseen.map(o=>o.code).join(', '):'';
+    const termOK=(!term.value||/^\d{5}$/.test(term.value))&&(!previous.term||term.value===previous.term);
+    const summary=$('photoSummary');
+    const counts=`${existing} đã có · ${rows.length-existing-invalid} lớp mới`+(invalid?' · '+invalid+' cần sửa':'');
+    summary.textContent=!termOK?'Kiểm tra lại mã kỳ gồm 5 chữ số.':rows.length?counts:'Giữ nguyên bản soạn và các lớp đã lưu.';
+    if(diff.chosen.length&&termOK){
+      const line=document.createElement('small');
+      line.textContent=`Chọn ${diff.chosen.length} · Thêm ${diff.added.length} · ${groups.length?'Duyệt '+groups.length+' nhóm khớp · ':''}Không xóa lớp`;
+      summary.append(line);
+    }
+    save.disabled=busy||!termOK||!diff.chosen.length;
+    return {diff,groups};
+  }
+  function add(d={}){
+    const row=document.createElement('article');
+    row.className='photoRow';
+    row.innerHTML=`<div class="between"><strong class="photoMatch"></strong>
+      <button class="textbtn" title="Bỏ dòng khỏi bản xem trước">Bỏ dòng</button></div>
+      <div class="photoFields">
+        <label>Mã học phần<input class="pCode" type="text" maxlength="21" autocomplete="off" spellcheck="false"></label>
+        <label>Mã lớp<input class="pId" type="text" maxlength="12" inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <details class="photoExtra"><summary>Bổ sung tên môn và tín chỉ</summary><div class="photoFields">
+        <label>Tên môn (nếu biết)<input class="pTitle" type="text" maxlength="140" autocomplete="off"></label>
+        <label>Tín chỉ<input class="pCredits" type="text" maxlength="4" inputmode="decimal" autocomplete="off"></label>
+      </div></details>
+      <small class="photoDetail"></small>
+      <label class="photoCheck"><input type="checkbox">Chọn để duyệt</label>`;
+    row.querySelector('.pCode').value=d.code||'';
+    row.querySelector('.pId').value=d.id||'';
+    row.querySelector('button').onclick=()=>{row.remove();refresh();};
+    row.oninput=e=>{
+      if(e.target.type!=='checkbox')row.querySelector('input[type=checkbox]').checked=false;
+      if(e.target.matches('.pCode')){
+        row.querySelector('.pTitle').value='';row.querySelector('.pCredits').value='';
+      }
+      refresh();
+    };
+    list.append(row);
+    return row;
+  }
+  function lock(on){
+    busy=on;list.inert=on;
+    for(const el of [picker,deep,$('photoPick'),$('photoAdd'),term])el.disabled=on;
+    refresh();
+  }
+  function appendResults(text){
+    const seen=new Set([...list.children].map(row=>photoKey(fields(row))));
+    const results=photoCandidates(text,index.courses);
+    let count=0;
+    for(const r of results){
+      if(seen.has(photoKey(r)))continue;
+      if(list.childElementCount>=60)throw Error('Chỉ xem trước 60 dòng mỗi lần. Hãy kiểm tra phần còn thiếu trong lượt sau.');
+      add(r);seen.add(photoKey(r));count++;
+    }
+    if(!results.length)return 'Không đọc được mã học phần. Hãy cắt sát hai cột mã, dùng ảnh rõ hơn, quét kỹ hoặc thêm dòng.';
+    const duplicate=results.length-count;
+    return duplicate?'Đã bỏ qua '+duplicate+' dòng trùng trong bản xem trước.':'';
+  }
+  function showImage(canvas){
+    images.push(canvas);
+    const zoom=document.createElement('button');
+    zoom.className='photoZoom';zoom.setAttribute('aria-label','Phóng to hoặc thu nhỏ ảnh');
+    zoom.setAttribute('aria-pressed','false');
+    zoom.append(canvas);
+    zoom.onclick=()=>zoom.setAttribute('aria-pressed',zoom.getAttribute('aria-pressed')!=='true');
+    const frame=document.createElement('div'),holder=document.createElement('div');
+    const remove=document.createElement('button');
+    remove.className='textbtn photoRemove';remove.textContent='Bỏ ảnh, giữ các dòng';
+    remove.onclick=()=>{
+      if(busy)return;
+      images.splice(images.indexOf(canvas),1);frame.remove();
+      if(!images.length){
+        deep.hidden=true;
+        $('photoPick').classList.remove('compact');
+        $('photoPick').querySelector('b').textContent='Chọn ảnh màn hình';
+      }
+      error('');status('Đã bỏ ảnh. Các dòng vẫn được giữ.');
+    };
+    holder.className='photoThumb';holder.append(zoom);frame.append(holder,remove);$('photoImages').append(frame);
+    deep.hidden=false;deep.title='Cần mạng để tải bộ nhận diện. Ảnh vẫn được xử lý tại máy.';
+    $('photoPick').classList.add('compact');
+    $('photoPick').querySelector('b').textContent='Thêm ảnh';
+  }
+  async function scan(files){
+    if(busy||!files.length)return;
+    started=true;lock(true);error('');
+    const issues=[];
+    try{
+      for(const [i,file] of files.entries()){
+        if(images.length>=3){issues.push('Đã đủ 3 ảnh. Bỏ bớt ảnh để đọc tiếp, các dòng vẫn được giữ.');break;}
+        if(!/^image\/(png|jpeg|webp)$/i.test(file.type)||!file.size||file.size>16*1024*1024){
+          issues.push('Ảnh '+(i+1)+' phải là PNG, JPG hoặc WebP, không rỗng và tối đa 16 MB.');continue;
+        }
+        status('Đang đọc ảnh '+(i+1)+' / '+files.length+'…');
+        let canvas;
+        try{canvas=await prepareImage(file);}
+        catch{issues.push('Không mở được ảnh '+(i+1)+'. Thử chụp lại hoặc xuất sang PNG.');}
+        if(!live())return;
+        if(!canvas)continue;
+        showImage(canvas);
+        await new Promise(resolve=>setTimeout(resolve,0));
+        if(!live())return;
+        const message=appendResults(quickScan(canvas,true));
+        if(message)issues.push('Ảnh '+(i+1)+' · '+message);
+      }
+    }catch(e){issues.push(e.message||'Không quét được ảnh. Hãy thử nhập thủ công.');}
+    finally{if(live()){
+      error(issues.join(' '));lock(false);
+      status(list.childElementCount?'Hãy kiểm tra từng dòng.':'Chưa có kết quả.');
+    }}
+  }
+  picker.acceptFiles=scan;
+  picker.onchange=()=>{const files=[...picker.files];picker.value='';scan(files);};
+  $('photoPick').onclick=()=>picker.click();
+  $('photoAdd').onclick=()=>{
+    if(list.childElementCount>=60)return error('Tối đa 60 dòng mỗi lượt.');
+    started=true;status('Kiểm tra mã trước khi duyệt.');
+    const row=add();refresh();row.querySelector('.pCode').focus();
+  };
+  term.oninput=()=>{
+    for(const box of list.querySelectorAll('input[type=checkbox]'))box.checked=false;
+    refresh();
+  };
+  deep.onclick=async()=>{
+    lock(true);error('');status('Đang tải bộ nhận diện…');
+    try{
+      const text=await fullScan(images,p=>status('Đang quét kỹ · '+p),()=>!live(),'6');
+      if(live())error(appendResults(text));
+    }catch{if(live())error('Quét kỹ thất bại. Kiểm tra kết nối, thử lại hoặc thêm dòng. Bản xem trước vẫn được giữ.');}
+    finally{if(live()){lock(false);status('Kiểm tra mã trước khi duyệt.');}}
+  };
+  save.onclick=async()=>{
+    const {diff,groups}=refresh();
+    if(save.disabled)return;
+    lock(true);error('');status('Đang lưu các lớp đã chọn…');
+    try{
+      const message=await savePhotoReview(diff,term.value,groups);
+      if(live()&&message)showEnrollment(`${diff.chosen.length} lớp · Thêm ${diff.added.length} · Giữ ${previous.rows.length} lớp cũ. ${message}`);
+    }catch(e){if(live()){lock(false);status('Chưa lưu được.');error(e.message);}}
+  };
+  refresh();status('');
+}
+
+'use strict';
 const boardEndpoint='https://timeking-api.kiostore.workers.dev/v1';
 function encodeBoard(value){
   const json=JSON.stringify(value);
@@ -3368,11 +3854,11 @@ async function prepareGoogle(){
 const resumeKey='timeking:member:v1';
 let account=null,accountBusy=false,cloud=null,restoring=false;
 function profileStrip(){
-  return `<div class="profileStrip">
-    ${button('account',icon('cap',18)+esc(account?account.title:'Bảng cá nhân'),'textbtn')}
-    <small id="regCloud">${esc(account?$('cloudState').textContent:'Đăng nhập để đồng bộ giữa các thiết bị')}</small>
+  return `<div class="profileStrip registerTools">
+    ${account?button('account',esc(account.title),'textbtn boardName')+'<small id="regCloud">'+esc($('cloudState').textContent)+'</small>':''}
     ${button('enrollment',icon('calendar',16)+'Lịch đã đăng ký','textbtn')}
-    ${button('syncEnrollment','Cập nhật từ ĐKTC','btn')}</div>`;
+    ${button('syncEnrollment','Dán ĐKTC','textbtn')}
+    ${button('photoEnrollment',icon('scan',17)+'Đối chiếu ảnh','btn')}</div>`;
 }
 function setCloudState(message){
   for(const id of ['cloudState','regCloud','profileStatus'])if($(id))$(id).textContent=message;
@@ -3715,6 +4201,7 @@ function help(){
     <h3>4. So sánh và lưu</h3>
     <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
     <h3>5. Đăng ký nhanh</h3>
+    <p class="copy">Chọn Đối chiếu ảnh để đọc mã học phần và mã lớp trên cùng một hàng. So với ảnh gốc, sửa các mã, tích từng lớp thành công rồi xác nhận lưu. Các lớp cũ và bản đang soạn được giữ nguyên.</p>
     <p class="copy">Mở QLĐT, nhấn mã lớp trong TimeKing để sao chép và tìm lớp bên QLĐT. Đánh dấu các môn đã chọn để gom thành một lượt. Mỗi lần xác nhận, hãy nhập OTP 6 số trực tiếp trên QLĐT. Đối chiếu kết quả rồi đánh dấu những môn thành công. Nếu hết chỗ, chọn mã bị đầy để xem lớp thay thế phù hợp với lịch cả kỳ.</p>
     <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
 }
@@ -3730,7 +4217,7 @@ function run(){
 }
 let pairNext=false;
 const actions={
-  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),
+  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),photoEnrollment,
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
@@ -3791,19 +4278,28 @@ for(const id of ['sheetFile','imageFile'])$(id).onchange=e=>{
   pairNext=false;pendingImages=[];if(files.length)processFiles(files);
 };
 document.addEventListener('paste',e=>{
-  if(!$('register').hidden)return;
   const files=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));
+  if($('photoImport')){
+    if(files.length){e.preventDefault();$('photoFile').acceptFiles(files);}
+    return;
+  }
+  if(!$('register').hidden)return;
   if(files.length){e.preventDefault();processFiles(files);}
 });
 document.addEventListener('dragover',e=>{
   if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();
-  if(!$('register').hidden)return;
+  if(!$('register').hidden||$('photoImport'))return;
   const isPic=e.dataTransfer.items[0]?.type.startsWith('image/');
   $(isPic?'picDrop':'sheetDrop').classList.add('over');
 });
 function endDrag(){for(const el of document.querySelectorAll('.over'))el.classList.remove('over');}
 document.addEventListener('dragleave',endDrag);
-document.addEventListener('drop',e=>{e.preventDefault();endDrag();if($('register').hidden&&e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+document.addEventListener('drop',e=>{
+  e.preventDefault();endDrag();
+  if(!e.dataTransfer.files.length)return;
+  if($('photoImport'))$('photoFile').acceptFiles([...e.dataTransfer.files]);
+  else if($('register').hidden)processFiles(e.dataTransfer.files);
+});
 $('subjects').addEventListener('pointerover',e=>{
   const code=e.target.closest('.subject')?.dataset.course;
   document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));

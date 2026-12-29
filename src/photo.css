@@ -1,0 +1,68 @@
+/* Approval is independent of whether a class already exists. */
+:root{--review-red:#af2036;--review-rose:#fff0f1;--review-gold:#795000;--review-yellow:#fff3c7;--review-green:#086548}
+:root.dark{--review-red:#ffabb2;--review-rose:#482431;--review-gold:#ffda73;--review-yellow:#453819;--review-green:#85edc0}
+.reviewState{display:inline-flex;align-items:center;gap:6px;width:max-content;max-width:100%;border-radius:20px;padding:5px 9px;font-size:.76rem;line-height:1.3;font-weight:650}
+.reviewState:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.reviewState.idle{color:var(--review-red);background:var(--review-rose)}
+.reviewState.pending{color:var(--review-gold);background:var(--review-yellow)}
+.reviewState.pending:before{background:#e8ad00}
+.reviewState.approved{color:var(--review-green);background:var(--mint)}
+.regItem .reviewState{white-space:nowrap}
+.photoReceipt{display:flex;gap:9px;align-items:center;line-height:1.5;margin-bottom:16px;font-size:.87rem}
+.photoReceipt .reviewState{flex:none}
+dialog:has(#photoImport){width:min(940px,96vw)}
+#photoImport{font-size:.91rem}
+.photoHead,#photoStatus,.photoHead label,.photoCheck{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.photoHead{justify-content:space-between;margin-bottom:10px}
+#photoStatus{font-size:.86rem}
+#photoTerm{width:105px;padding:7px 10px}
+#photoTerm[readonly]{background:var(--tint)}
+.photoLayout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:22px;margin-top:16px}
+.photoSource{display:grid;gap:10px;position:sticky;top:0;min-width:0;grid-template-columns:minmax(0,1fr)}
+.photoPick{display:flex;flex-direction:column;gap:6px;padding:28px 10px;color:var(--accent);border:1.5px dashed color-mix(in srgb,var(--accent) 55%,var(--line));background:var(--light);border-radius:13px}
+.photoPick:hover{border-color:var(--accent)}
+.photoPick.compact{flex-direction:row;padding:9px}
+.photoPick.compact small,#photoImages:empty,#photoAbsent:empty,#photoError:empty{display:none}
+#photoImages{display:grid;gap:8px;max-height:38dvh;overflow:auto}
+.photoThumb{overflow:auto;max-height:36dvh;border:1px solid var(--line);border-radius:10px}
+.photoZoom{display:block;cursor:zoom-in;width:100%}
+.photoZoom canvas{display:block;width:100%;height:auto}
+.photoZoom[aria-pressed=true]{width:max-content;min-width:100%;cursor:zoom-out}
+.photoZoom[aria-pressed=true] canvas{width:auto;min-width:100%}
+#photoDeep{justify-self:start;padding:4px}
+.photoRemove{font-size:.78rem;color:var(--sub);padding:6px 2px}
+#photoError,.photoDetail.warn{color:var(--danger);font-size:.85rem}
+.photoResults{border-left:1px solid var(--line);padding-left:20px;min-width:0}
+.photoResults .copy{margin-top:6px;font-size:.85rem}
+.photoRow,#photoAbsent{padding:13px;margin-top:12px;background:var(--tint);border:1px solid var(--line);border-radius:12px}
+.photoRow:has(:checked){border-color:var(--accent)}
+.photoMatch{color:var(--accent);font-size:.85rem}
+.photoMatch.attention{color:var(--review-gold)}
+.photoRow button{color:var(--sub);font-size:.81rem;flex:none;min-height:26px}
+.photoFields{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin:7px 0}
+.photoFields label{font-size:.81rem;color:var(--sub);min-width:0}
+.photoExtra summary{cursor:pointer;color:var(--accent);font-size:.81rem;padding:4px 0}
+.photoFields input[type=text]{margin:3px 0 1px;padding:8px 9px;color:var(--ink);font-variant-numeric:tabular-nums}
+.photoCheck{font-weight:600;font-size:.88rem;margin-top:7px;cursor:pointer;min-height:30px}
+.photoCheck input{margin:0}
+.photoCheck:has(:disabled){color:var(--sub);cursor:default}
+#photoAbsent{font-size:.83rem;color:var(--sub)}
+#photoUnseen:not(:empty){margin-top:10px}
+#photoSummary{margin-right:auto;align-self:center;flex:1 1 240px;font-size:.88rem;font-weight:600;line-height:1.45}
+#photoSummary small{margin-top:3px}
+@media(max-width:730px){
+  .photoLayout{grid-template-columns:minmax(0,1fr);gap:16px}
+  .photoSource{position:static}
+  .photoResults{padding:13px 0 0;border:0;border-top:1px solid var(--line)}
+  .photoFields input[type=text]{font-size:1rem}
+  .photoPick{padding:16px 8px}
+  #photoSummary{flex-basis:100%}
+  .photoRow{padding:10px}
+  .photoHead,#photoStatus{gap:6px}
+  .photoReceipt{align-items:start}
+}
+@media(max-width:380px){
+  #modalFoot:has(#photoSave){gap:6px;padding-inline:10px}
+  #modalFoot:has(#photoSave) .btn{font-size:.85rem;padding-inline:9px}
+}
+@media(max-height:610px){.photoSource{position:static}}

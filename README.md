@@ -14,7 +14,7 @@ Công cụ soạn thời khóa biểu cho sinh viên Đại học Bách khoa Hà
 6. Dùng **Ctrl + Z** để hoàn tác, **Ctrl + Y** để làm lại hoặc dùng hai nút trên bảng. Chọn **Xong** để giữ lớp đã đổi và quay về chế độ xem ban đầu. Môn đã đổi sẽ được ghim. Có thể bỏ ghim bằng cách nhấn vào học phần.
 7. Chuyển phương án và xem từng tuần. Dùng **Lưu lịch** để giữ lại trên trình duyệt này. Trong **Xuất lịch** có thể tải CSV, in thành PDF hoặc sao chép mã lớp.
 
-Để thử nhanh, bấm **Tệp mẫu**, mở lại CSV vừa tải và nhập các mã MI1111, IT1110, PH1111, CH1010, FL1101, SSH1111. Mã lớp, phòng và lịch đi kèm chỉ là ví dụ.
+Để thử nhanh, chọn **Hướng dẫn → Tải tệp mẫu**, mở lại CSV vừa tải và nhập các mã MI1111, IT1110, PH1111, CH1010, FL1101, SSH1111. Mã lớp, phòng và lịch đi kèm chỉ là ví dụ.
 
 ## Xếp lớp trực tiếp
 
@@ -29,7 +29,7 @@ Trên điện thoại, nhấn **Học phần** để mở danh sách. Trong **Đ
 ## Nhập bảng lớp từ ĐKTC
 
 1. Mở [ĐKTC HUST](https://e.hust.edu.vn/dktc/) và chọn **Bước 1 · Chọn lớp**. Sao chép các bảng lớp đang hiển thị, gồm cột số thứ tự đến sĩ số. Chỉ sao chép bảng lớp.
-2. Trên TimeKing, chọn **Soạn lịch → Dán bảng ĐKTC**, dán bảng và kiểm tra số học phần, lớp và buổi trước khi chọn **Nhập vào lịch**. Tùy chọn giữ bản nhập lưu các trường của bảng lớp trong thẻ trình duyệt hiện tại. Tắt tùy chọn khi dùng máy chung.
+2. Trên TimeKing, chọn **Soạn lịch → Dán ĐKTC**, dán bảng và kiểm tra số học phần, lớp và buổi trước khi chọn **Duyệt và nhập**. Tùy chọn giữ bản nhập lưu các trường của bảng lớp trong thẻ trình duyệt hiện tại. Tắt tùy chọn khi dùng máy chung.
 3. Bấm **Bảng ĐKTC** để tìm theo mã, tên học phần hoặc ghi chú. Lớp đã đăng ký thành công được ghim nếu xác định được nhóm lớp. Lớp đóng hoặc hết chỗ chỉ dùng để tra cứu, trừ lớp bạn đã đăng ký thành công. Lớp chưa có giờ vẫn được liệt kê và không chiếm ô trên lịch.
 
 Trạng thái và sĩ số phản ánh thời điểm sao chép. Muốn cập nhật toàn bộ nguồn lớp, hãy dán bảng mới. Dữ liệu cá nhân không được đưa vào mã nguồn trang web.
@@ -42,6 +42,16 @@ Mở **Đăng ký nhanh → Lịch đã đăng ký** để xem các lớp thành
 2. Xem các lớp mới, đổi giờ hoặc vắng mặt trong lần nhập này. Mặc định giữ lớp cũ để tránh mất dữ liệu khi chỉ sao chép một phần. Chỉ chọn bỏ lớp vắng mặt sau khi đã kiểm tra đủ bảng và đúng học kỳ. Khi đổi kỳ, cần xác nhận thay lịch.
 3. Nhấn **Cập nhật lịch riêng**. Bản đang soạn giữ nguyên. Có thể đánh dấu các nhóm trùng đủ mã lớp trong Đăng ký nhanh, hoặc chọn **Soạn từ lịch này** để thay nguồn đang soạn bằng các lớp thành công. Hãy lưu phương án cần giữ trước khi thay nguồn.
 
+### Đối chiếu ảnh đăng ký
+
+1. Từ **Đăng ký nhanh** hoặc **Lịch đã đăng ký**, chọn **Đối chiếu ảnh**. Chụp riêng các lớp thành công trong cùng học kỳ, giữ mã lớp và mã học phần trên cùng hàng. Cắt bỏ thông tin tài khoản. Chọn, kéo thả hoặc dán tối đa 3 ảnh PNG, JPG, WebP, mỗi ảnh tối đa 16 MB.
+2. So ảnh với các dòng **Đã có**, **Chưa có** hoặc **Khác lớp**. Nhấn ảnh để phóng to. Sửa mã, thêm dòng thiếu, bỏ dòng sai hoặc bổ sung tên và tín chỉ nếu chưa có dữ liệu. **Quét kỹ hơn** tải bộ nhận diện qua mạng khi cần. Cả hai chế độ đều xử lý ảnh trên máy.
+3. Tích từng lớp thành công và chọn **Xác nhận và lưu**. Sửa một dòng sẽ bỏ tích dòng đó. Đỏ là **Chưa thao tác**, vàng là **Đang thực hiện**, xanh là **Đã duyệt**. Duyệt trong TimeKing không gửi đăng ký hay xác minh kết quả với trường.
+
+Ảnh chỉ giúp đọc cặp mã. Kiểm tra bằng mắt vì chữ nhỏ, hàng bị cắt, mã lớp kèm hoặc cột lẫn nhau có thể làm sai kết quả. Lớp trùng và lớp vắng trong ảnh giữ nguyên. Nếu cùng môn khác lớp, cả hai lớp được giữ khi bạn chọn thêm. Muốn thay lớp hoặc đổi kỳ, dùng bảng ĐKTC đầy đủ. Giờ, phòng và tuần lấy từ lớp khớp trong nguồn đang mở, trừ dữ liệu mẫu. Nếu không tìm thấy lịch, lớp được ghi vào mục chưa có giờ.
+
+Lịch khách lưu trong thẻ đang dùng. Với tài khoản cá nhân, các lớp đã duyệt đồng bộ cùng bảng riêng. Ảnh, tên tệp ảnh và văn bản nhận diện thô không được lưu trong bảng. Chỉ nhóm khớp đủ mã lớp mới được đánh dấu đã duyệt trong Đăng ký nhanh. Bản đang soạn được giữ nguyên. Muốn xếp lại từ kết quả, chọn **Soạn từ lịch này**.
+
 ### Chuyển từ thẻ ĐKTC bằng tiện ích Chrome hoặc Edge
 
 Tiện ích trong thư mục `extension/` là tùy chọn cho máy tính. Tại trang quản lý tiện ích, bật chế độ dành cho nhà phát triển và chọn **Tải tiện ích đã giải nén** rồi chọn thư mục `extension/`. Tải lại [TimeKing](https://hachngochai.github.io/TimeKing/). Mở đúng một thẻ TimeKing trong cùng cửa sổ với ĐKTC.
@@ -52,7 +62,7 @@ Tại ĐKTC, mở Bước 1, bỏ bộ lọc, mở các bảng cần lấy và b
 
 1. Mở thời khóa biểu từ tệp của học kỳ hoặc mở lịch đã lưu. Chọn **Đăng ký nhanh**. Bảng lấy các môn đã xếp của cả kỳ, kể cả khi bạn đang xem một tuần. Các môn chưa xếp được liệt kê riêng.
 2. Chọn **Đặt giờ mở** nếu cần đếm ngược theo giờ Việt Nam. Đánh dấu sao cho các môn ưu tiên. Nhấn **Mở QLĐT** để mở [cổng sinh viên HUST](https://qldt.hust.edu.vn/students) ở cửa sổ hoặc thẻ riêng tùy trình duyệt.
-3. Nhấn một mã lớp để sao chép. Tìm và chọn lớp trên QLĐT, sau đó nhấn **Đánh dấu** ở môn tương ứng trong TimeKing. Có thể gom nhiều môn vào một lượt. Đối chiếu các lớp kèm theo [hướng dẫn đăng ký của HUST](https://storage.googleapis.com/hust-files/info-portal/2026-12-16_08-24-22/HD%20DK%20lop%20hoc%20ky%2020262-V2.20261216.pdf).
+3. Nhấn một mã lớp để sao chép. Tìm và chọn lớp trên QLĐT, sau đó nhấn **Chưa thao tác** ở môn tương ứng trong TimeKing. Có thể gom nhiều môn vào một lượt. Đối chiếu các lớp kèm theo [hướng dẫn đăng ký của HUST](https://storage.googleapis.com/hust-files/info-portal/2026-12-16_08-24-22/HD%20DK%20lop%20hoc%20ky%2020262-V2.20261216.pdf).
 4. Nếu đã chọn cả nhóm bên QLĐT, dùng nút **Đánh dấu … môn** để gom nhanh. Các môn đã đăng ký hoặc đã báo hết chỗ sẽ được bỏ qua.
 5. **Mỗi lần xác nhận đăng ký, nhập OTP 6 số từ Authenticator trực tiếp trên QLĐT.** TimeKing không nhận OTP, truy cập tài khoản hay gửi đăng ký. Dùng **Đối chiếu kết quả** và chỉ tích các môn đã thành công trên QLĐT. Những môn còn lại giữ trạng thái đã chọn để bạn xử lý tiếp.
 6. Nếu lớp đầy, nhấn **Hết chỗ?**, chọn đúng mã hết chỗ rồi chọn **Đổi & ghim** hoặc **Ghi hết chỗ**. TimeKing lọc các nhóm khác theo lịch cả kỳ, chương trình, giờ học và mã bạn báo đầy. Hãy kiểm tra sĩ số thực tế và chọn lại lớp trên QLĐT. Thay đổi lịch trong TimeKing không thay đổi đăng ký trên cổng trường.
@@ -116,7 +126,7 @@ node test/sync.mjs
 node test/account.mjs
 ```
 
-Kiểm thử trình duyệt dùng Chrome và Playwright Core.
+Kiểm thử trình duyệt dùng Chrome và Playwright Core. Bài thử đối chiếu ảnh tạo PNG từ dữ liệu giả trong bộ nhớ, không dùng ảnh chụp thật.
 
 ```sh
 npm install --ignore-scripts --no-save --no-package-lock playwright-core@1.56.1

@@ -2,11 +2,11 @@
 const resumeKey='timeking:member:v1';
 let account=null,accountBusy=false,cloud=null,restoring=false;
 function profileStrip(){
-  return `<div class="profileStrip">
-    ${button('account',icon('cap',18)+esc(account?account.title:'Bảng cá nhân'),'textbtn')}
-    <small id="regCloud">${esc(account?$('cloudState').textContent:'Đăng nhập để đồng bộ giữa các thiết bị')}</small>
+  return `<div class="profileStrip registerTools">
+    ${account?button('account',esc(account.title),'textbtn boardName')+'<small id="regCloud">'+esc($('cloudState').textContent)+'</small>':''}
     ${button('enrollment',icon('calendar',16)+'Lịch đã đăng ký','textbtn')}
-    ${button('syncEnrollment','Cập nhật từ ĐKTC','btn')}</div>`;
+    ${button('syncEnrollment','Dán ĐKTC','textbtn')}
+    ${button('photoEnrollment',icon('scan',17)+'Đối chiếu ảnh','btn')}</div>`;
 }
 function setCloudState(message){
   for(const id of ['cloudState','regCloud','profileStatus'])if($(id))$(id).textContent=message;

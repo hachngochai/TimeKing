@@ -110,6 +110,7 @@ function help(){
     <h3>4. So sánh và lưu</h3>
     <p class="copy">Nhấn số phương án để xem danh sách. Lưu lịch vào trình duyệt, xuất CSV, in PDF hoặc sao chép mã lớp.</p>
     <h3>5. Đăng ký nhanh</h3>
+    <p class="copy">Chọn Đối chiếu ảnh để đọc mã học phần và mã lớp trên cùng một hàng. So với ảnh gốc, sửa các mã, tích từng lớp thành công rồi xác nhận lưu. Các lớp cũ và bản đang soạn được giữ nguyên.</p>
     <p class="copy">Mở QLĐT, nhấn mã lớp trong TimeKing để sao chép và tìm lớp bên QLĐT. Đánh dấu các môn đã chọn để gom thành một lượt. Mỗi lần xác nhận, hãy nhập OTP 6 số trực tiếp trên QLĐT. Đối chiếu kết quả rồi đánh dấu những môn thành công. Nếu hết chỗ, chọn mã bị đầy để xem lớp thay thế phù hợp với lịch cả kỳ.</p>
     <div class="notice">Lịch mẫu là dữ liệu giả lập. Hãy đối chiếu mã lớp, loại lớp, tuần, nhóm và điều kiện đăng ký trên hệ thống của trường. Không gửi mật khẩu vào TimeKing. Quét kỹ cần tải Tesseract.js từ mạng, quá trình đọc ảnh diễn ra trên thiết bị.</div>`,button('demo','Xem lịch mẫu')+button('close','Đã hiểu','btn primary'));
 }
@@ -125,7 +126,7 @@ function run(){
 }
 let pairNext=false;
 const actions={
-  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),
+  ...registerActions,...dktcActions,...accountActions,enrollment:()=>showEnrollment(),syncEnrollment:()=>syncEnrollment(),photoEnrollment,
   ...studioActions,routes:showRoutes,walk:()=>prioritizeWalk(),
   fix:()=>fix?finishFix():enterFix(),
   pickFix:code=>pickFix(code,true),chooseSlot:(_,index)=>chooseSlot(index),
@@ -186,19 +187,28 @@ for(const id of ['sheetFile','imageFile'])$(id).onchange=e=>{
   pairNext=false;pendingImages=[];if(files.length)processFiles(files);
 };
 document.addEventListener('paste',e=>{
-  if(!$('register').hidden)return;
   const files=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));
+  if($('photoImport')){
+    if(files.length){e.preventDefault();$('photoFile').acceptFiles(files);}
+    return;
+  }
+  if(!$('register').hidden)return;
   if(files.length){e.preventDefault();processFiles(files);}
 });
 document.addEventListener('dragover',e=>{
   if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();
-  if(!$('register').hidden)return;
+  if(!$('register').hidden||$('photoImport'))return;
   const isPic=e.dataTransfer.items[0]?.type.startsWith('image/');
   $(isPic?'picDrop':'sheetDrop').classList.add('over');
 });
 function endDrag(){for(const el of document.querySelectorAll('.over'))el.classList.remove('over');}
 document.addEventListener('dragleave',endDrag);
-document.addEventListener('drop',e=>{e.preventDefault();endDrag();if($('register').hidden&&e.dataTransfer.files.length)processFiles(e.dataTransfer.files);});
+document.addEventListener('drop',e=>{
+  e.preventDefault();endDrag();
+  if(!e.dataTransfer.files.length)return;
+  if($('photoImport'))$('photoFile').acceptFiles([...e.dataTransfer.files]);
+  else if($('register').hidden)processFiles(e.dataTransfer.files);
+});
 $('subjects').addEventListener('pointerover',e=>{
   const code=e.target.closest('.subject')?.dataset.course;
   document.querySelectorAll('.event').forEach(el=>el.classList.toggle('lit',el.dataset.id===code));

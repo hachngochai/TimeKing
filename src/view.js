@@ -98,7 +98,7 @@ function render(){
   $('sample').textContent=filename;
   $('sample').title=sample?'Đang xem lịch minh họa. Nhấn để xem dữ liệu.':database.dktc?'Xem tất cả lớp đã nhập từ ĐKTC':filename;
   $('sheetDrop').classList.toggle('loaded',!sample);
-  $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong><small>Excel, CSV</small></span>`;
+  $('sheetDrop').innerHTML=`<span class="tile">${icon('sheet')}</span><span><strong>${sample?'Tải lịch':'Đổi tệp'}</strong></span>`;
   $('sheetDrop').title=sample?'Tải thời khóa biểu Excel hoặc CSV':filename;
   $('sourceNote').innerHTML=sample||database.dktc?'':button('source',`${database.validRows} buổi · ${database.issues.length||database.unknownWeeks||database.skippedSheets?'Xem lưu ý':'Chi tiết tệp'}`,'textbtn');
   const unscheduled=chosenPlan().filter(o=>o.untimed).map(o=>o.code);

@@ -33,7 +33,9 @@ function app(){
   const api=new Function('document','window','matchMedia','sessionStorage','localStorage','setInterval','setTimeout','location',
     code+'\nreturn {connectAccount, getSaved,persist,openRegistration,refreshRegistration,actions,save:()=>saveBoard(cloud),'+
     'check:()=>checkBoard(true),cloud:()=>cloud,reg:()=>registration,board:()=>snapshotBoard(),demo,showEnrollment,closeModal,'+
-    'importGrid:text=>openDktc(dktcCatalog(readDktcGrid(text))),state:()=>account};')(
+    'importGrid:text=>openDktc(dktcCatalog(readDktcGrid(text))),state:()=>account,'+
+    'review:drafts=>{const diff=photoDiff(photoIndex(currentEnrollment().rows,database),drafts);'+
+    'return savePhotoReview(diff,"20251",photoApprovedGroups(chosenPlan(),diff));}};')(
       document,{addEventListener:noop},()=>({matches:false,addEventListener:noop}),session,local,noop,noop,{reload:noop});
   return {api,session,local};
 }
@@ -88,3 +90,31 @@ assert.equal(a.api.cloud().error,'board-conflict');
 assert.equal(a.api.getSaved()[0].title,'Stale');
 assert.equal(JSON.parse(shared.get('A').body).saved[0].title,'Newest');
 console.log('PASS compiled app, guest isolation, consent, registration progress, resume, remote refresh, conflict preservation');
+const user=app();
+user.api.importGrid(row);
+await user.api.connectAccount(google('photo'),false,true);
+user.api.openRegistration();
+user.api.actions.regConfirmReset();
+assert.deepEqual(user.api.reg().marks,{});
+const drafts=[{code:'AA1010',id:'100001',checked:true},
+  {code:'CC3030',id:'100005',title:'Lab',checked:true,raw:'unrelated text',image:'pixel data',filename:'personal.png'},
+  {code:'DD4040',id:'100006',checked:false}];
+assert.match(await user.api.review(drafts),/Đã đồng bộ/);
+const stored=shared.get('photo').body;
+assert.doesNotMatch(stored,/personal.png|pixel data|unrelated text|DD4040/);
+assert.deepEqual(Object.values(user.api.reg().marks),['done']);
+assert.equal(user.session.getItem('timeking:confirmed:v1'),null);
+const mobile=app();
+await mobile.api.connectAccount(google('photo'),true);
+const remote=mobile.api.board();
+assert.equal(remote.confirmed.term,'20251');
+assert.equal(remote.confirmed.reviewedCount,2);
+assert.deepEqual(remote.confirmed.rows.map(r=>r.code),['AA1010','CC3030']);
+assert.deepEqual(remote.workspace.selected,['AA1010']);
+assert.deepEqual(remote.progress,user.api.board().progress);
+assert.equal(b.api.board().confirmed,null);
+await mobile.api.review([{code:'EE5050',id:'100007',checked:true}]);
+assert.match(await user.api.review([{code:'FF6060',id:'100008',checked:true}]),/Chưa đồng bộ/);
+assert.doesNotMatch(shared.get('photo').body,/FF6060/);
+assert.match(shared.get('photo').body,/EE5050/);
+console.log('PASS approved image rows and progress across mock devices, no raw image in cloud, concurrent change preserved');

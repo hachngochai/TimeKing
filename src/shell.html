@@ -49,17 +49,15 @@
     </section>
     <div class="workspace">
       <aside>
-        <section class="panel sources">
-          <div class="between"><h2>Nhập dữ liệu</h2><button class="textbtn" data-act="template"><i data-icon="download"></i>Tệp mẫu</button></div>
+        <section class="panel sources" aria-label="Nhập dữ liệu">
           <input id="sheetFile" hidden type="file" accept=".xlsx,.csv,.tsv,.xlsm">
           <input id="imageFile" hidden type="file" accept="image/png,image/jpeg,image/webp" multiple>
           <button id="sheetDrop" class="drop" data-act="sheet"></button>
-          <button id="picDrop" class="drop" data-act="pic">
+          <button id="picDrop" class="drop" data-act="pic" title="Đọc mã học phần từ ảnh hoặc dán bằng Ctrl + V">
             <span class="tile purple"><i data-icon="scan"></i></span>
-            <span><strong>Ảnh mã HP</strong><small>Hoặc Ctrl + V</small></span>
-            <i data-icon="upload"></i>
+            <span><strong>Ảnh mã HP</strong></span>
           </button>
-          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán bảng ĐKTC</button>
+          <button id="dktcPaste" class="textbtn" data-act="dktcPaste"><i data-icon="copy"></i>Dán ĐKTC</button>
           <button id="enrollment" class="textbtn" data-act="enrollment"><i data-icon="calendar"></i>Lịch đã đăng ký</button>
           <div id="sourceNote"></div>
         </section>

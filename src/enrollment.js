@@ -26,26 +26,30 @@ function enrollmentList(rows,w=0){
     .filter(({m})=>!w||!weeksOf(m.raw).length||weeksOf(m.raw).includes(w))
     .sort((a,b)=>a.m.day-b.m.day||a.m.start-b.m.start);
   const item=({r,m})=>`<div class="enrolled"><b>${m?clock(m.start)+'–'+clock(m.end):'Chưa xếp giờ'}</b>
-    <div><strong>${esc(r.code)} · ${esc(r.title)}</strong>
+    <div><strong>${esc(r.code)}${r.title===r.code?'':' · '+esc(r.title)}</strong>
     <small>Lớp ${esc(r.id)} · ${esc(r.kind)}${m?' · '+esc(m.room||'Chưa rõ phòng')+' · Tuần '+esc(m.raw||'chưa rõ'):''}</small></div></div>`;
   const unscheduled=rows.filter(r=>!r.meetings.length);
   return timed.map((pair,i)=>(timed[i-1]?.m.day!==pair.m.day?'<h3>'+dayName(pair.m.day)+'</h3>':'')+item(pair)).join('')+
     (w&&!timed.length?'<p class="copy">Tuần này chưa có buổi học xác định.</p>':'')+
     (unscheduled.length?'<h3>Chưa có giờ học</h3>'+unscheduled.map(r=>item({r})).join(''):'');
 }
-function showEnrollment(){
-  const {rows,term,at}=currentEnrollment();
+function showEnrollment(receipt=''){
+  const {rows,term,at,reviewedCount}=currentEnrollment();
+  if(!receipt&&reviewedCount)receipt='Lần đối chiếu ảnh gần nhất · '+reviewedCount+' lớp';
   const {credits,count}=enrollmentDiff([],rows);
   const weeks=[...new Set(rows.flatMap(r=>r.meetings.flatMap(m=>weeksOf(m.raw))))].sort((a,b)=>a-b);
   const matching=sample?[]:chosenPlan().filter(o=>o.ids.length&&o.ids.every(id=>rows.some(r=>r.code===o.code&&r.id===id)));
   modal('Lịch đã đăng ký',rows.length?`<div id="enrollView">
+    ${receipt?'<div class="photoReceipt" role="status">'+progressLabel('done')+esc(receipt)+'</div>':''}
     <div class="between"><strong>${count} học phần · ${credits} tín chỉ</strong><select id="enrollWeek" aria-label="Lọc tuần đã đăng ký" class="field"><option value="0">Cả học kỳ</option>
     ${weeks.map(n=>`<option value="${n}">Tuần ${n}</option>`).join('')}</select></div>
     <small>${term?'Kỳ '+esc(term)+' · ':''}${at?'Cập nhật '+new Date(at).toLocaleString('vi-VN'):'Theo bảng ĐKTC đang mở'} · Chỉ tính lớp thành công</small>
+    ${rows.some(r=>!r.credits)?'<small>Có môn chưa rõ hoặc không tính tín chỉ.</small>':''}
     <div id="enrollAgenda">${enrollmentList(rows)}</div>
     ${matching.length?`<button class="textbtn" id="enrollMark">Đánh dấu đã đăng ký cho ${matching.length} học phần trùng mã lớp</button>`:''}
     </div>`:`<p class="copy">Lịch này chỉ hiển thị các lớp đã đăng ký thành công trên ĐKTC. Bạn có thể kiểm tra lịch theo tuần mà vẫn giữ phương án đang soạn.</p>`,
-    button('close','Đóng')+(rows.length?'<button class="btn" id="enrollPlan">Soạn từ lịch này</button>':'')+button('syncEnrollment','Cập nhật từ ĐKTC','btn primary'));
+    button('close','Đóng')+(rows.length?'<button class="btn" id="enrollPlan">Soạn từ lịch này</button>':'')+
+    button('photoEnrollment',icon('scan',17)+'Đối chiếu ảnh')+button('syncEnrollment','Cập nhật từ ĐKTC','btn primary'));
   if(!rows.length)return;
   $('enrollWeek').onchange=e=>$('enrollAgenda').innerHTML=enrollmentList(rows,+e.target.value);
   if(matching.length)$('enrollMark').onclick=()=>{

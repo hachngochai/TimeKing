@@ -44,9 +44,7 @@ function registrationCountdown(when,now=Date.now()){
 
 let registration,registrationId,registrationTimer,regFilter='all';
 const regStoreKey=()=> 'timeking:register:v1:'+registrationId;
-function openRegistration(){
-  if(fix)finishFix();
-  cancelPreview();
+function loadRegistration(){
   if(registrationId!==registrationSource()||!registration){
     registrationId=registrationSource();
     registration=freshRegistration();
@@ -58,6 +56,11 @@ function openRegistration(){
       if(saved?.marks&&saved.full&&Array.isArray(saved.stars)&&typeof saved.opens==='string')registration=saved;
     }catch{}
   }
+}
+function openRegistration(){
+  if(fix)finishFix();
+  cancelPreview();
+  loadRegistration();
   regFilter='all';
   showPage('register');
   renderRegistration();
@@ -101,7 +104,7 @@ function registrationRow({option:o,status,star}){
     button('regCopy',`${kind?'<span>'+esc(kind)+'</span>':''}<b>${esc(id)}</b>${icon('copy',15)}`,'regCode',
       `data-id="${esc(id)}" title="Sao chép mã lớp ${esc(id)}" aria-label="Sao chép mã lớp ${esc(id)}"`)).join('');
   const title=done?'Sửa kết quả':ready?'Bỏ khỏi lượt này':full?'Bỏ báo hết chỗ':'Đánh dấu đã chọn trên QLĐT';
-  const mark=done?'Đã đăng ký':ready?'Đã chọn':full?'Hết chỗ':'Đánh dấu';
+  const mark=progressLabel(status);
   return `<article class="regItem ${status}" data-course="${code}">
     <div class="regCourse">
       ${button('regStar',icon('star',19),'iconbtn regStar',`data-id="${code}" aria-pressed="${star}" aria-label="Ưu tiên ${code}" title="Đưa môn ưu tiên lên đầu"`)}
@@ -110,9 +113,9 @@ function registrationRow({option:o,status,star}){
     </div>
     <div class="regCodes">${codeButtons}</div>
     <div class="regControls">
-      ${button('regMark',icon(full?'undo':ready||done?'check':'square',16)+mark,'btn regMark',
-        `data-id="${code}" aria-label="${title} · ${code}" title="${title}" aria-pressed="${ready||done}"`)}
-      ${done?'':button('regFull',full?'Xem lớp khác':'Hết chỗ?','textbtn regFull',`data-id="${code}"`)}
+      ${button('regMark',mark,'regMark',
+        `data-id="${code}" aria-label="${progressText(status)} · ${title} · ${code}" title="${title}" aria-pressed="${ready||done}"`)}
+      ${done?'':button('regFull',full?'Hết chỗ · Xem lớp khác':'Hết chỗ?','textbtn regFull',`data-id="${code}"`)}
     </div>
   </article>`;
 }
@@ -129,43 +132,43 @@ function renderRegistration(){
       (database.dktc?button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp'):'');
     return;
   }
-  const tabs=[['all','Tất cả',rows.length],['todo','Cần chọn',pending],['ready','Đã chọn',ready.length],['done','Đã đăng ký',done]];
+  const tabs=[['all','Tất cả',rows.length],['todo','Cần chọn',pending],['ready','Đã chọn',ready.length],['done','Đã duyệt',done]];
   const visible=rows.filter(r=>regFilter==='all'||r.status===regFilter||(regFilter==='todo'&&r.status==='full'));
   const timer=registrationCountdown(registration.opens);
   root.innerHTML=`<section class="headline">
     <div>
       <div class="row"><h1>Đăng ký nhanh</h1><span class="badge" title="${esc(filename)}">${esc(filename)}</span></div>
-      <div class="stats"><span>${icon('layers',16)}${rows.length} học phần</span><span>${icon('calendar',16)}Toàn học kỳ</span></div>
+      ${sample?'<small>Mã lớp mẫu chỉ để thử.</small>':''}
     </div>
     <div class="row regLinks">
       ${button('regDate',icon('clock',17)+`<span id="regClock">${timer||'Đặt giờ mở'}</span>`,'btn',`title="Giờ Việt Nam · ${esc(registration.opens.replace('T',' '))}"`)}
       ${portalLink()}
     </div>
   </section>
-  ${sample||missing.length?`<div class="regNote">${sample?'Mã lớp mẫu chỉ để thử. Hãy tải tệp học kỳ trước khi đăng ký. ':''}${missing.length?'Chưa xếp '+missing.join(', ')+'. ':''}${button('home','Về soạn lịch','textbtn')}</div>`:''}
-  ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} Trạng thái khi nhập bảng. Kiểm tra lại trên cổng trường trước khi gửi.</div>`:''}
+  ${missing.length?`<div class="regNote">Chưa xếp ${missing.join(', ')}. ${button('home','Về soạn lịch','textbtn')}</div>`:''}
+  ${database.dktc?`<div class="regNote">${button('dktcBrowse','Bảng ĐKTC · '+database.dktc.records.length+' lớp','textbtn')} · Kiểm tra chỗ trống trên ĐKTC.</div>`:''}
   ${profileStrip()}
   <div class="regGrid">
     <section class="panel regList">
       <div class="regTabs" role="group" aria-label="Lọc tiến độ">
         ${tabs.map(([id,label,n])=>button('regFilter',label+' <b>'+n+'</b>','',`data-id="${id}" aria-pressed="${regFilter===id}"`)).join('')}
       </div>
-      <div class="regHeads"><span>Học phần</span><span>Nhấn mã để sao chép</span><span>Trạng thái</span></div>
+      <div class="regHeads"><span>Học phần</span><span>Nhấn mã để sao chép</span><span>Nhấn để cập nhật</span></div>
       ${visible.map(registrationRow).join('')||`<div class="empty"><p>Không có môn ở trạng thái này.</p>${button('regFilter','Xem tất cả','textbtn','data-id="all"')}</div>`}
-      <small class="regTip">${icon('star',15)} Đánh dấu sao để đưa môn ưu tiên lên đầu. Nhấn mã lớp để sao chép.</small>
+      <small class="regTip">Nhấn mã để sao chép, nhấn trạng thái để cập nhật. Gắn sao để ưu tiên.</small>
       ${plan.some(o=>o.ids.length>1)?'<small class="regLinked">Nếu cần lớp TN, hãy chọn TN trước. Khi LT và BT có mã riêng, chỉ chọn mã BT theo hướng dẫn của trường.</small>':''}
     </section>
     <section class="panel regSide">
-      <div class="between"><h2>Tiến độ đăng ký</h2><strong>${done}/${rows.length}</strong></div>
+      <div class="between" role="status"><h2>Tiến độ đăng ký</h2><strong>${done}/${rows.length} đã duyệt</strong></div>
       <progress value="${done}" max="${rows.length}" aria-label="Số học phần đã đăng ký"></progress>
-      <div class="between regBatch"><h3>Lượt này</h3><span class="number">${ready.length} môn</span></div>
+      ${ready.length?`<div class="between regBatch"><h3>Lượt này</h3><span class="number">${ready.length} môn</span></div>`:''}
       ${ready.length?`<div class="regBatchList">${ready.map(({option:o})=>`<div class="between"><b>${o.code}</b><span>${esc(o.label)}</span></div>`).join('')}</div>`:
-        `<p class="regPrompt">${done===rows.length?'Bạn đã đánh dấu thành công tất cả các môn trong danh sách.':remaining?'Chọn lớp trên QLĐT rồi đánh dấu từng môn hoặc cả nhóm tại đây.':'Các môn còn lại đã hết chỗ. Nhấn “Xem lớp khác” để tìm lớp dự phòng.'}</p>`}
+        `<p class="regPrompt">${done===rows.length?'Đã duyệt tất cả học phần.':remaining?'Chọn lớp trên QLĐT rồi nhấn trạng thái bên cạnh mã lớp.':'Các lớp còn lại đã hết chỗ. Hãy xem lớp dự phòng.'}</p>`}
       ${remaining>1&&(regFilter==='all'||regFilter==='todo')?button('regStageAll',icon('layers',16)+'Đánh dấu '+remaining+' môn'+(ready.length?' còn lại':''),'btn regStageAll'):''}
-      <div class="regOtp">${icon('shield',20)}<div><strong>Mỗi lần xác nhận cần OTP 6 số</strong><p>Kiểm tra cả nhóm rồi nhập mã từ Authenticator trực tiếp trên QLĐT.</p></div></div>
+      <div class="regOtp">${icon('shield',16)}<span>Mỗi lần xác nhận cần OTP 6 số. Chỉ nhập trên QLĐT.</span></div>
       ${button('regReview',icon('check',17)+'Đối chiếu kết quả','btn primary',ready.length?'':'disabled')}
-      <small>Tiến độ tự đánh dấu${account?' trong bảng riêng':' trong thẻ này'}. Dùng Lịch đã đăng ký để kiểm tra kết quả từ ĐKTC.</small>
-      ${button('regReset','Đặt lại tiến độ','textbtn')}
+      <small>Bạn tự duyệt kết quả. TimeKing không gửi đăng ký.</small>
+      ${done||ready.length||pending!==remaining?button('regReset','Đặt lại tiến độ','textbtn'):''}
     </section>
   </div>`;
   if(focused?.act){
